@@ -49,13 +49,14 @@ export default function MonthlyPicks() {
       </div>
 
       <div className="md:grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-end md:gap-10">
-        {/* ── Título y tema destacado ── */}
-        <div>
+        {/* ── Título y tema destacado ── (el título se mide con el ancho de
+            esta columna, así nunca se corta) */}
+        <div className="@container">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-ds-red px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] shadow-[0_0_24px_rgba(229,9,20,0.55)]">
             <Sparkles size={13} /> Recomendaciones del mes
           </p>
           <h2 id="mes-titulo" className="mt-3 font-display font-bold uppercase leading-[0.85] tracking-tight">
-            <span className="block text-[clamp(3rem,15.5vw,8.5rem)]">{MONTHLY.month}</span>
+            <span className="block text-[clamp(2.5rem,16.5cqw,8.5rem)]">{MONTHLY.month}</span>
             <span className="block text-[clamp(1.6rem,7vw,3rem)] text-white/35">{MONTHLY.year}</span>
           </h2>
           <p className="mt-3 max-w-md text-[15px] text-white/75">{MONTHLY.intro}</p>
