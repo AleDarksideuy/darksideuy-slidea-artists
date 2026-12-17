@@ -87,6 +87,8 @@ export default function Navigation({ product: TU_SEMANA }: { product: ProductLin
   const showLogo = !isHome || pastHero;
   /* En celular, las fichas de artista tienen su propia barra arriba */
   const showMobileLogo = isHome && pastHero;
+  /* Darkside Radio tiene sus propias pestañas abajo en celular */
+  const inRadio = pathname.startsWith("/radio");
 
   return (
     <>
@@ -112,6 +114,7 @@ export default function Navigation({ product: TU_SEMANA }: { product: ProductLin
           "Expediente" en un celular de 360 px */}
       <nav
         aria-label="Principal"
+        hidden={inRadio}
         className="fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
       >
         <ul className="grid grid-cols-5 rounded-2xl border border-white/10 bg-black/80 p-1 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl">

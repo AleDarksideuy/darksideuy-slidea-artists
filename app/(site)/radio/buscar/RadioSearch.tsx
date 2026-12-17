@@ -1,18 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 
 import { latestReleases, matchesGenre, normalize, radioArtists, radioGenres, radioTracks } from "../../data/radio";
-import { Kicker, Rail, ReleaseCard, SectionHead, StationCard, TrackList } from "../ui";
+import { ArtistCircle, Rail, ReleaseCard, SectionTitle, TrackList } from "../ui";
 
 /* ═══════════════════════════════════════════════════════════════
-   BUSCAR SEÑAL
-   Estaciones (artistas), temas y lanzamientos. Sin texto: los
-   géneros. /radio/buscar?genero=Rock filtra por género.
+   BUSCAR
+   Artistas, temas y lanzamientos. Sin texto: las categorías por
+   género. /radio/buscar?genero=Rock filtra por género.
    ═══════════════════════════════════════════════════════════════ */
+
+/* Tonos de Darkside para las categorías (del rojo al bordó y grises) */
+const TONES = ["#E50914", "#8E1B2C", "#B4233A", "#5B1220", "#3A3A40", "#C2410C", "#7F1D1D", "#52525B"];
 
 export default function RadioSearch() {
   const params = useSearchParams();
@@ -26,9 +30,7 @@ export default function RadioSearch() {
     const inGenre = (text: string) => !genre || matchesGenre(text, genre);
     return {
       artists: radioArtists.filter(
-        (a) =>
-          inGenre(a.artist.category) &&
-          (!q || hit(a.artist.name, a.artist.legalName, a.artist.category, a.artist.city, a.artist.country, a.freq, ...(a.artist.projects ?? []).map((p) => p.name)))
+        (a) => inGenre(a.artist.category) && (!q || hit(a.artist.name, a.artist.legalName, a.artist.category, a.artist.city, a.artist.country, ...(a.artist.projects ?? []).map((p) => p.name)))
       ),
       tracks: radioTracks.filter((t) => inGenre(t.genre) && (!q || hit(t.title, t.artist, t.genre))),
       releases: latestReleases.filter((r) => inGenre(r.genre ?? "") && (!q || hit(r.release, r.artist, r.genre))),
@@ -37,78 +39,83 @@ export default function RadioSearch() {
 
   const searching = q.length > 0 || !!genre;
   const empty = !results.artists.length && !results.tracks.length && !results.releases.length;
+  /* Una portada para cada categoría */
+  const coverFor = (g: string) => radioTracks.find((t) => matchesGenre(t.genre, g))?.cover ?? radioArtists.find((a) => matchesGenre(a.artist.category, g))?.artist.avatar;
 
   return (
-    <div className="pt-6 md:pt-10">
-      <Kicker>Buscar señal</Kicker>
-      <label className="relative mt-2 block">
+    <div className="pt-3 md:pt-2">
+      <h1 className="font-display text-[1.75rem] font-bold leading-tight md:text-4xl">Buscar</h1>
+      <label className="relative mt-4 block max-w-2xl">
         <span className="sr-only">Buscar en Darkside Radio</span>
-        <Search size={20} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ds-red-soft" />
+        <Search size={20} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-black/60" />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Artista, tema, género o frecuencia"
+          placeholder="Artistas, temas o géneros"
           enterKeyHint="search"
-          className="h-14 w-full rounded-2xl border border-ds-red/25 bg-black/70 pl-12 pr-4 font-mono text-[15px] text-white shadow-[inset_0_0_30px_rgba(229,9,20,0.1)] outline-none placeholder:text-white/35 focus:border-ds-red/70"
+          className="h-12 w-full rounded-xl bg-white pl-12 pr-4 text-[16px] text-black outline-none placeholder:text-black/50 focus:ring-2 focus:ring-ds-red"
         />
       </label>
 
       {genre && (
         <div className="mt-4 flex items-center gap-2">
-          <span className="font-mono text-xs uppercase tracking-[0.15em] text-white/50">Género</span>
-          <button
-            onClick={() => router.replace("/radio/buscar")}
-            className="flex min-h-9 items-center gap-1.5 rounded-full bg-ds-red px-3 font-mono text-xs uppercase tracking-[0.12em]"
-          >
-            {genre} <X size={14} />
+          <button onClick={() => router.replace("/radio/buscar")} className="flex min-h-9 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-black">
+            {genre} <X size={15} />
           </button>
         </div>
       )}
 
       {!searching ? (
-        <section className="mt-10">
-          <SectionHead kicker="Explorar" title="Por género" />
-          <ul className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
-            {radioGenres.map((g) => {
-              const n = radioArtists.filter((a) => matchesGenre(a.artist.category, g)).length + radioTracks.filter((t) => matchesGenre(t.genre, g)).length;
+        <section className="mt-8">
+          <SectionTitle title="Explorar géneros" />
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {radioGenres.map((g, i) => {
+              const cover = coverFor(g);
               return (
-                <li key={g}>
-                  <Link href={`/radio/buscar?genero=${encodeURIComponent(g)}`} className="flex min-h-[56px] items-center justify-between gap-3 px-1 transition md:hover:bg-white/[0.04]">
-                    <span className="font-display text-lg font-bold uppercase">{g}</span>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-white/40">{n} en Darkside</span>
-                  </Link>
-                </li>
+                <Link
+                  key={g}
+                  href={`/radio/buscar?genero=${encodeURIComponent(g)}`}
+                  className="relative aspect-[16/10] overflow-hidden rounded-xl p-3 transition active:scale-[0.98] md:hover:brightness-110"
+                  style={{ background: TONES[i % TONES.length] }}
+                >
+                  <span className="relative z-10 font-display text-lg font-bold leading-tight">{g}</span>
+                  {cover && (
+                    <span className="absolute -bottom-2 -right-4 h-[70%] w-auto rotate-[22deg] overflow-hidden rounded-md shadow-[0_6px_20px_rgba(0,0,0,0.5)] aspect-square">
+                      <Image src={cover} alt="" fill sizes="90px" className="object-cover" />
+                    </span>
+                  )}
+                </Link>
               );
             })}
-          </ul>
+          </div>
         </section>
       ) : empty ? (
-        <p className="mt-14 text-center font-mono text-sm uppercase tracking-[0.15em] text-white/45">
-          Sin señal{query && <> para “{query}”</>}. Probá con otro nombre o género.
+        <p className="mt-14 text-center text-white/55">
+          No encontramos nada{query && <> para “{query}”</>}. Probá con otro nombre o género.
         </p>
       ) : (
         <>
+          {results.tracks.length > 0 && (
+            <section className="mt-8">
+              <SectionTitle title="Temas" />
+              <TrackList tracks={results.tracks} />
+            </section>
+          )}
           {results.artists.length > 0 && (
             <section className="mt-10">
-              <SectionHead kicker={`${results.artists.length} encontradas`} title="Estaciones" />
-              <Rail kind="station">
+              <SectionTitle title="Artistas" />
+              <Rail kind="circle">
                 {results.artists.map((a) => (
-                  <StationCard key={a.artist.slug} item={a} />
+                  <ArtistCircle key={a.artist.slug} item={a} />
                 ))}
               </Rail>
             </section>
           )}
-          {results.tracks.length > 0 && (
-            <section className="mt-10">
-              <SectionHead kicker={`${results.tracks.length} encontrados`} title="Temas" />
-              <TrackList tracks={results.tracks} />
-            </section>
-          )}
           {results.releases.length > 0 && (
             <section className="mt-10">
-              <SectionHead kicker="Spotlight" title="Lanzamientos" />
-              <Rail kind="release">
+              <SectionTitle title="Lanzamientos" />
+              <Rail kind="square">
                 {results.releases.map((r) => (
                   <ReleaseCard
                     key={r.id}

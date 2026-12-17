@@ -3,92 +3,53 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, Lock, Pause, Play, Radio as RadioIcon } from "lucide-react";
+import { Check, ChevronRight, Lock, Pause, Play, Plus } from "lucide-react";
 import { FaSpotify, FaYoutube } from "react-icons/fa";
 
 import type { Track } from "../data/discover";
-import { artistSlugForTrack, freqForTrack, type RadioArtist, type RadioPlaylist, type RadioRelease } from "../data/radio";
-import { usePresets } from "../lib/presets";
+import { artistSlugForTrack, type RadioArtist, type RadioPlaylist, type RadioRelease } from "../data/radio";
+import { useLibrary } from "../lib/library";
 import { useMusic } from "../music/MusicProvider";
 
 /* ═══════════════════════════════════════════════════════════════
    PIEZAS DE DARKSIDE RADIO 2.0
-   El lenguaje es el de la radio de la home: pantalla LED roja,
-   frecuencias, el dial con sus rayitas, "en el aire" y presets.
-   Se usan en /radio, en los portales y en la sección de la home.
-   Pensadas primero para celular (carriles que se deslizan con el
-   dedo); en escritorio pasan a grilla.
+   Con la línea de las apps de música: carátulas grandes con el título
+   debajo, artistas en círculo, listas de temas limpias y el rojo de
+   Darkside como color de acento. Pensadas primero para celular
+   (carriles que se deslizan con el dedo); en escritorio, grilla.
    ═══════════════════════════════════════════════════════════════ */
 
-/* ── Tipografía y señales ── */
+/* ── Títulos ── */
 
-export function Kicker({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={`font-mono text-[11px] uppercase tracking-[0.25em] text-ds-red-soft ${className}`}>{children}</p>;
-}
-
-/* Frecuencia en LED rojo, como la pantalla de la radio */
-export function Led({ freq, className = "" }: { freq: string; className?: string }) {
-  return (
-    <span className={`font-mono font-bold tabular-nums text-ds-red-soft [text-shadow:0_0_12px_rgba(229,9,20,0.75)] ${className}`}>
-      {freq}
-      <span className="ml-1 text-[0.55em] font-normal">FM</span>
-    </span>
+export function SectionTitle({ title, subtitle, href }: { title: string; subtitle?: string; href?: string }) {
+  const content = (
+    <>
+      <span className="min-w-0">
+        {subtitle && <span className="block text-xs font-medium uppercase tracking-wide text-white/50">{subtitle}</span>}
+        <span className="block truncate font-display text-[1.375rem] font-bold leading-tight md:text-2xl">{title}</span>
+      </span>
+      {href && <ChevronRight size={22} className="shrink-0 text-white/50" />}
+    </>
+  );
+  return href ? (
+    <Link href={href} className="mb-3 flex items-end justify-between gap-3 md:hover:[&>span:first-child>span:last-child]:underline">
+      {content}
+    </Link>
+  ) : (
+    <div className="mb-3 flex items-end justify-between gap-3">{content}</div>
   );
 }
 
-export function OnAir({ label = "En el aire" }: { label?: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-ds-red bg-black/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white backdrop-blur">
-      <span className="h-1.5 w-1.5 rounded-full bg-ds-red shadow-[0_0_8px_#E50914] motion-safe:animate-pulse" />
-      {label}
-    </span>
-  );
-}
-
-/* Rayitas del dial, como separador */
-export function DialTicks({ className = "" }: { className?: string }) {
-  return (
-    <div
-      aria-hidden
-      className={`h-3 ${className}`}
-      style={{
-        backgroundImage:
-          "repeating-linear-gradient(to right, rgba(255,255,255,0.35) 0 1px, transparent 1px 11px), repeating-linear-gradient(to right, rgba(229,9,20,0.8) 0 2px, transparent 2px 55px)",
-        backgroundSize: "auto 55%, auto 100%",
-        backgroundRepeat: "repeat-x",
-        backgroundPosition: "0 100%, 0 0",
-      }}
-    />
-  );
-}
-
-/* Encabezado de sección: etiqueta mono + título en mayúsculas */
-export function SectionHead({ kicker, title, href, hrefLabel = "Ver todo" }: { kicker: string; title: string; href?: string; hrefLabel?: string }) {
-  return (
-    <div className="mb-4 flex items-end justify-between gap-4">
-      <div className="min-w-0">
-        <Kicker>{kicker}</Kicker>
-        <h2 className="mt-1 font-display text-2xl font-bold uppercase leading-none md:text-3xl">{title}</h2>
-      </div>
-      {href && (
-        <Link href={href} className="flex shrink-0 items-center gap-1 pb-0.5 font-mono text-[11px] uppercase tracking-[0.15em] text-white/55 hover:text-white">
-          {hrefLabel} <ArrowRight size={13} />
-        </Link>
-      )}
-    </div>
-  );
-}
-
-/* Carril: en celular se desliza de costado (con imán), en escritorio es grilla */
-const RAIL_COLS = {
-  station: "auto-cols-[46%] sm:auto-cols-[31%] md:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]",
-  release: "auto-cols-[42%] sm:auto-cols-[28%] md:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]",
-  playlist: "auto-cols-[78%] sm:auto-cols-[46%] md:grid-cols-[repeat(auto-fill,minmax(16rem,1fr))]",
+/* Carril: en celular se desliza de costado, en escritorio es grilla */
+const RAIL = {
+  square: "auto-cols-[40%] sm:auto-cols-[28%] md:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]",
+  circle: "auto-cols-[34%] sm:auto-cols-[24%] md:grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))]",
+  wide: "auto-cols-[86%] sm:auto-cols-[60%] md:grid-cols-2 lg:grid-cols-3",
 };
-export function Rail({ kind, children }: { kind: keyof typeof RAIL_COLS; children: ReactNode }) {
+export function Rail({ kind, children }: { kind: keyof typeof RAIL; children: ReactNode }) {
   return (
     <div
-      className={`no-scrollbar -mx-4 grid snap-x snap-mandatory scroll-px-4 grid-flow-col gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:snap-none md:grid-flow-row md:overflow-visible md:px-0 ${RAIL_COLS[kind]}`}
+      className={`no-scrollbar -mx-4 grid snap-x snap-mandatory scroll-px-4 grid-flow-col gap-4 overflow-x-auto px-4 md:mx-0 md:snap-none md:grid-flow-row md:gap-5 md:overflow-visible md:px-0 ${RAIL[kind]}`}
     >
       {children}
     </div>
@@ -106,13 +67,26 @@ export function useQueueState(ids: string[]) {
   return { active, playing: active && isPlaying };
 }
 
-/* Botón rojo: reproduce una lista, o pausa si ya es la que suena */
-export function PlayButton({ ids, size = "md", label, text }: { ids: string[]; size?: "sm" | "md" | "lg"; label: string; text?: string }) {
+/* Botón de play: reproduce una lista, o pausa si ya es la que suena */
+export function PlayButton({
+  ids,
+  label,
+  size = "md",
+  variant = "red",
+  text,
+}: {
+  ids: string[];
+  label: string;
+  size?: "sm" | "md" | "lg";
+  variant?: "red" | "white";
+  text?: string;
+}) {
   const { playQueue, toggle } = useMusic();
   const { active, playing } = useQueueState(ids);
   if (!ids.length) return null;
-  const dims = size === "lg" ? "h-14 min-w-14" : size === "sm" ? "h-10 min-w-10" : "h-12 min-w-12";
-  const icon = size === "lg" ? 24 : size === "sm" ? 16 : 20;
+  const dims = size === "lg" ? "h-14 min-w-14" : size === "sm" ? "h-9 min-w-9" : "h-12 min-w-12";
+  const icon = size === "lg" ? 24 : size === "sm" ? 15 : 20;
+  const color = variant === "white" ? "bg-white text-black" : "bg-ds-red text-white";
   return (
     <button
       type="button"
@@ -123,18 +97,18 @@ export function PlayButton({ ids, size = "md", label, text }: { ids: string[]; s
         else playQueue(ids);
       }}
       aria-label={playing ? `Pausar ${label}` : `Reproducir ${label}`}
-      className={`${dims} relative z-10 flex shrink-0 items-center justify-center gap-2 rounded-full bg-ds-red text-white shadow-[0_0_30px_rgba(229,9,20,0.5)] transition active:scale-95 md:hover:brightness-110 ${text ? "px-5" : ""}`}
+      className={`${dims} ${color} relative z-10 flex shrink-0 items-center justify-center gap-2 rounded-full shadow-[0_6px_20px_rgba(0,0,0,0.4)] transition active:scale-95 md:hover:scale-105 ${text ? "px-6" : ""}`}
     >
       {playing ? <Pause size={icon} fill="currentColor" /> : <Play size={icon} fill="currentColor" className={text ? "" : "ml-0.5"} />}
-      {text && <span className="font-display text-sm font-bold uppercase tracking-[0.12em]">{playing ? "Pausar" : text}</span>}
+      {text && <span className="text-[15px] font-semibold">{playing ? "Pausa" : text}</span>}
     </button>
   );
 }
 
 /* Ecualizador del tema que suena */
-function Bars() {
+export function Bars({ className = "" }: { className?: string }) {
   return (
-    <span aria-hidden className="flex h-3.5 items-end gap-[2px]">
+    <span aria-hidden className={`flex h-3.5 items-end gap-[2px] ${className}`}>
       {[0, 1, 2].map((i) => (
         <span
           key={i}
@@ -146,242 +120,222 @@ function Bars() {
   );
 }
 
-/* Lista de temas ("rotación"). Tocar un tema reproduce la lista desde ahí. */
-export function TrackList({ tracks, showArtist = true }: { tracks: Track[]; showArtist?: boolean }) {
-  const { current, isPlaying, playQueue, toggle } = useMusic();
-  const ids = tracks.map((t) => t.id);
-  const play = (t: Track) => (current?.id === t.id ? toggle() : playQueue(ids, t.id));
-
+/* Un tema en una fila: carátula, título, artista */
+function TrackRow({ track, index, onPlay, showArtist = true, numbered = false }: { track: Track; index: number; onPlay: () => void; showArtist?: boolean; numbered?: boolean }) {
+  const { current, isPlaying } = useMusic();
+  const isCurrent = current?.id === track.id;
+  const slug = artistSlugForTrack(track.id);
   return (
-    <ol className="divide-y divide-white/[0.06]">
-      {tracks.map((t, i) => {
-        const isCurrent = current?.id === t.id;
-        const slug = artistSlugForTrack(t.id);
-        const freq = freqForTrack(t.id);
-        return (
-          <li key={t.id}>
-            <div
-              role="button"
-              tabIndex={0}
-              onClick={() => play(t)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  play(t);
-                }
-              }}
-              aria-label={`${isCurrent && isPlaying ? "Pausar" : "Reproducir"} ${t.title} de ${t.artist}`}
-              className={`group grid min-h-[64px] cursor-pointer grid-cols-[1.75rem_3rem_minmax(0,1fr)_auto] items-center gap-3 py-2 outline-none transition focus-visible:bg-white/[0.06] md:grid-cols-[2rem_3rem_minmax(0,1fr)_8rem_auto] md:rounded-lg md:px-2 md:hover:bg-white/[0.05] ${
-                isCurrent ? "md:bg-ds-red/[0.08]" : ""
-              }`}
-            >
-              <span className="flex justify-center font-mono text-xs tabular-nums text-white/40">
-                {isCurrent && isPlaying ? <Bars /> : String(i + 1).padStart(2, "0")}
-              </span>
-              <span className={`relative h-12 w-12 overflow-hidden rounded-lg ${isCurrent ? "ring-2 ring-ds-red" : ""}`}>
-                <Image src={t.cover} alt="" fill sizes="48px" className="object-cover" />
-                <span className="absolute inset-0 hidden items-center justify-center bg-black/50 md:group-hover:flex">
-                  {isCurrent && isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
-                </span>
-              </span>
-              <span className="min-w-0">
-                <span className={`block truncate font-semibold ${isCurrent ? "text-ds-red-soft" : ""}`}>{t.title}</span>
-                {showArtist && (
-                  <span className="block truncate text-sm text-white/55">
-                    {slug ? (
-                      <Link href={`/radio/artista/${slug}`} onClick={(e) => e.stopPropagation()} className="md:hover:text-white md:hover:underline">
-                        {t.artist}
-                      </Link>
-                    ) : (
-                      t.artist
-                    )}
-                  </span>
-                )}
-              </span>
-              <span className="hidden min-w-0 md:block">
-                {freq ? <Led freq={freq} className="text-xs" /> : <span className="font-mono text-xs uppercase text-white/35">{t.genre}</span>}
-              </span>
-              <span className="flex items-center gap-3 pr-1">
-                {t.spotify && (
-                  <a
-                    href={t.spotify}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    aria-label={`${t.title} en Spotify`}
-                    className="text-white/40 md:hover:text-[#1DB954]"
-                  >
-                    <FaSpotify size={15} />
-                  </a>
-                )}
-                <span className="font-mono text-xs tabular-nums text-white/40">{t.duration}</span>
-              </span>
-            </div>
-          </li>
-        );
-      })}
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onPlay}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onPlay();
+        }
+      }}
+      aria-label={`${isCurrent && isPlaying ? "Pausar" : "Reproducir"} ${track.title} de ${track.artist}`}
+      className="group flex min-h-[60px] cursor-pointer items-center gap-3 rounded-md py-1.5 outline-none transition focus-visible:bg-white/[0.08] md:px-2 md:hover:bg-white/[0.06]"
+    >
+      {numbered && <span className="w-5 shrink-0 text-center text-sm tabular-nums text-white/45">{index + 1}</span>}
+      <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-white/5">
+        <Image src={track.cover} alt="" fill sizes="48px" className="object-cover" />
+        {isCurrent && (
+          <span className="absolute inset-0 flex items-center justify-center bg-black/55">
+            {isPlaying ? <Bars /> : <Play size={16} fill="currentColor" />}
+          </span>
+        )}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className={`block truncate text-[15px] font-medium ${isCurrent ? "text-ds-red-soft" : ""}`}>{track.title}</span>
+        <span className="block truncate text-[13px] text-white/55">
+          {showArtist ? (
+            <>
+              {slug ? (
+                <Link href={`/radio/artista/${slug}`} onClick={(e) => e.stopPropagation()} className="md:hover:text-white md:hover:underline">
+                  {track.artist}
+                </Link>
+              ) : (
+                track.artist
+              )}
+              {" · "}
+            </>
+          ) : null}
+          {track.genre}
+        </span>
+      </span>
+      {track.spotify && (
+        <a
+          href={track.spotify}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          aria-label={`${track.title} en Spotify`}
+          className="hidden text-white/40 md:block md:hover:text-[#1DB954]"
+        >
+          <FaSpotify size={16} />
+        </a>
+      )}
+      <span className="shrink-0 text-xs tabular-nums text-white/45">{track.duration}</span>
+    </div>
+  );
+}
+
+/* Lista de temas. Tocar uno reproduce la lista desde ahí. */
+export function TrackList({ tracks, showArtist = true, numbered = false }: { tracks: Track[]; showArtist?: boolean; numbered?: boolean }) {
+  const { current, playQueue, toggle } = useMusic();
+  const ids = tracks.map((t) => t.id);
+  return (
+    <ol>
+      {tracks.map((t, i) => (
+        <li key={t.id}>
+          <TrackRow track={t} index={i} numbered={numbered} showArtist={showArtist} onPlay={() => (current?.id === t.id ? toggle() : playQueue(ids, t.id))} />
+        </li>
+      ))}
     </ol>
+  );
+}
+
+/* Selección rápida (como en YouTube Music): columnas de 4 temas que se
+   deslizan de costado en celular */
+export function QuickPicks({ tracks }: { tracks: Track[] }) {
+  const { current, playQueue, toggle } = useMusic();
+  const ids = tracks.map((t) => t.id);
+  const columns: Track[][] = [];
+  for (let i = 0; i < tracks.length; i += 4) columns.push(tracks.slice(i, i + 4));
+  return (
+    <div className="no-scrollbar -mx-4 grid snap-x snap-mandatory scroll-px-4 auto-cols-[88%] grid-flow-col gap-4 overflow-x-auto px-4 sm:auto-cols-[60%] md:mx-0 md:auto-cols-fr md:grid-cols-2 md:grid-flow-row md:gap-x-8 md:px-0">
+      {columns.map((col, c) => (
+        <ol key={c} className="snap-start">
+          {col.map((t, i) => (
+            <li key={t.id}>
+              <TrackRow track={t} index={c * 4 + i} onPlay={() => (current?.id === t.id ? toggle() : playQueue(ids, t.id))} />
+            </li>
+          ))}
+        </ol>
+      ))}
+    </div>
   );
 }
 
 /* ── Tarjetas ── */
 
-/* Estación (artista): foto vertical, frecuencia en LED y nombre de afiche */
-export function StationCard({ item }: { item: RadioArtist }) {
-  const { artist, displayName, tracks, freq } = item;
-  const { current, isPlaying } = useMusic();
-  const { presetNumber } = usePresets();
-  const preset = presetNumber(artist.slug);
-  const live = isPlaying && !!current && tracks.some((t) => t.id === current.id);
-
+/* Artista en círculo */
+export function ArtistCircle({ item }: { item: RadioArtist }) {
+  const { artist, displayName } = item;
   return (
-    <div className="group relative snap-start overflow-hidden rounded-2xl border border-white/10 bg-ds-ink">
-      <div className="relative aspect-[3/4]">
-        <Image src={artist.image} alt="" fill sizes="(max-width: 768px) 46vw, 220px" className="object-cover transition duration-500 md:group-hover:scale-105" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/95" />
-      </div>
-      <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
-        <span className="rounded-md bg-black/70 px-2 py-1 backdrop-blur">
-          <Led freq={freq} className="text-sm" />
-        </span>
-        {live ? (
-          <OnAir label="Al aire" />
-        ) : preset ? (
-          <span className="rounded-md border border-white/20 bg-black/60 px-1.5 py-0.5 font-mono text-[10px] text-white/80">P{preset}</span>
-        ) : null}
-      </div>
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3">
-        <div className="min-w-0">
-          <Link
-            href={`/radio/artista/${artist.slug}`}
-            className="block font-display text-lg font-bold uppercase leading-[0.95] after:absolute after:inset-0 after:content-[''] md:text-xl"
-          >
-            {displayName}
-          </Link>
-          <p className="mt-1 truncate font-mono text-[10px] uppercase tracking-[0.15em] text-white/55">{artist.city}</p>
-        </div>
-        {tracks.length > 0 && <PlayButton ids={tracks.map((t) => t.id)} size="sm" label={displayName} />}
-      </div>
-    </div>
+    <Link href={`/radio/artista/${artist.slug}`} className="group block snap-start text-center">
+      <span className="relative block aspect-square overflow-hidden rounded-full bg-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+        <Image src={artist.avatar || artist.image} alt="" fill sizes="(max-width: 768px) 34vw, 160px" className="object-cover transition duration-300 md:group-hover:scale-105" />
+      </span>
+      <span className="mt-2 block truncate text-sm font-semibold">{displayName}</span>
+      <span className="block truncate text-xs text-white/50">Artista</span>
+    </Link>
   );
 }
 
-/* Lanzamiento: portada, tipo y año en mono, título en mayúsculas */
+/* Carátula cuadrada con título debajo (lanzamientos y discografía) */
 export function ReleaseCard({ release, artistName, artistSlug }: { release: RadioRelease; artistName?: string; artistSlug?: string }) {
-  const meta = [release.type, release.year].filter(Boolean).join(" · ");
+  const href = release.spotify || release.youtube;
+  const sub = [release.type, release.year].filter(Boolean).join(" · ");
+  const cover = (
+    <span className="relative block aspect-square overflow-hidden rounded-lg bg-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+      {release.cover && <Image src={release.cover} alt={`Portada de ${release.title}`} fill sizes="(max-width: 768px) 40vw, 180px" className="object-cover transition duration-300 md:group-hover:scale-105" />}
+      {release.status && release.status !== "Lanzado" && (
+        <span className="absolute left-2 top-2 rounded bg-ds-red px-1.5 py-0.5 text-[10px] font-bold uppercase">{release.status}</span>
+      )}
+      {release.youtube && !release.spotify && (
+        <span className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white">
+          <FaYoutube size={14} />
+        </span>
+      )}
+      {release.spotify && (
+        <span className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-[#1DB954]">
+          <FaSpotify size={15} />
+        </span>
+      )}
+    </span>
+  );
   return (
-    <div className="snap-start">
-      <div className="relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-white/5">
-        {release.cover && <Image src={release.cover} alt={`Portada de ${release.title}`} fill sizes="(max-width: 768px) 42vw, 200px" className="object-cover" />}
-        {release.status && release.status !== "Lanzado" && (
-          <span className="absolute left-2 top-2 rounded-md bg-ds-red px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider">{release.status}</span>
-        )}
-        {(release.spotify || release.youtube) && (
-          <span className="absolute bottom-2 right-2 flex gap-1.5">
-            {release.spotify && (
-              <a
-                href={release.spotify}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${release.title} en Spotify`}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-white/85 backdrop-blur md:hover:text-[#1DB954]"
-              >
-                <FaSpotify size={16} />
-              </a>
-            )}
-            {release.youtube && (
-              <a
-                href={release.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${release.title} en YouTube`}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-white/85 backdrop-blur md:hover:text-ds-red"
-              >
-                <FaYoutube size={16} />
-              </a>
-            )}
-          </span>
-        )}
-      </div>
-      {meta && <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">{meta}</p>}
-      <p className="mt-0.5 line-clamp-2 font-display text-sm font-bold uppercase leading-tight md:text-base">{release.title}</p>
-      {artistName && (
-        <p className="truncate text-sm text-white/55">
-          {artistSlug ? (
+    <div className="group snap-start">
+      {href ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Escuchar ${release.title}`}>
+          {cover}
+        </a>
+      ) : (
+        cover
+      )}
+      <p className="mt-2 truncate text-sm font-semibold">{release.title}</p>
+      <p className="truncate text-xs text-white/50">
+        {artistName ? (
+          artistSlug ? (
             <Link href={`/radio/artista/${artistSlug}`} className="md:hover:text-white md:hover:underline">
               {artistName}
             </Link>
           ) : (
             artistName
-          )}
-        </p>
-      )}
+          )
+        ) : (
+          sub
+        )}
+        {artistName && sub ? ` · ${sub}` : ""}
+      </p>
     </div>
   );
 }
 
-/* Playlist: portadas en mosaico (o estática si está en preparación) */
+/* Playlist: carátula cuadrada (mosaico de portadas) con play encima */
 export function PlaylistCard({ playlist }: { playlist: RadioPlaylist }) {
   const ids = playlist.tracks.map((t) => t.id);
-  const { active } = useQueueState(ids);
-  const covers = [...new Set(playlist.tracks.map((t) => t.cover))].slice(0, 4);
-
+  const covers = [...new Set(playlist.tracks.map((t) => t.cover))];
   return (
-    <div
-      className={`relative flex snap-start items-center gap-4 overflow-hidden rounded-2xl border p-3 ${
-        active ? "border-ds-red/60 bg-ds-red/10" : playlist.soon ? "border-dashed border-white/15" : "border-white/10 bg-white/[0.04]"
-      }`}
-    >
-      <div className="relative shrink-0">
-      <div className="relative grid aspect-square w-24 grid-cols-2 overflow-hidden rounded-xl bg-black md:w-28">
+    <div className="group relative snap-start">
+      <span className="relative grid aspect-square grid-cols-2 overflow-hidden rounded-lg bg-[#1c1c1f] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
         {playlist.soon ? (
-          <>
-            <span aria-hidden className="radio-static absolute inset-0 opacity-40" />
-            <span className="absolute inset-0 flex items-center justify-center text-white/60">
-              <Lock size={22} />
-            </span>
-          </>
+          <span className="col-span-2 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-white/[0.08] to-transparent text-white/50">
+            <Lock size={24} />
+            <span className="text-xs font-medium">Próximamente</span>
+          </span>
         ) : covers.length >= 4 ? (
-          covers.map((c) => (
+          covers.slice(0, 4).map((c) => (
             <span key={c} className="relative">
-              <Image src={c} alt="" fill sizes="56px" className="object-cover" />
+              <Image src={c} alt="" fill sizes="90px" className="object-cover" />
             </span>
           ))
         ) : (
-          covers[0] && <Image src={covers[0]} alt="" fill sizes="112px" className="object-cover" />
+          <span className="relative col-span-2">
+            <Image src={covers[0]} alt="" fill sizes="180px" className="object-cover" />
+          </span>
         )}
-      </div>
-      {/* el play va sobre el mosaico: el título tiene todo el ancho */}
-      {!playlist.soon && (
-        <span className="absolute -bottom-1 -right-1">
-          <PlayButton ids={ids} size="sm" label={playlist.title} />
-        </span>
-      )}
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">{playlist.soon ? "En preparación" : `Playlist · ${playlist.tracks.length} temas`}</p>
-        <p className="mt-1 font-display text-lg font-bold uppercase leading-tight">{playlist.title}</p>
-        <p className="line-clamp-2 text-sm text-white/55">{playlist.subtitle}</p>
-      </div>
+        {!playlist.soon && (
+          <span className="absolute bottom-2 right-2 transition md:translate-y-1 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+            <PlayButton ids={ids} size="md" label={playlist.title} />
+          </span>
+        )}
+      </span>
+      <p className="mt-2 truncate text-sm font-semibold">{playlist.title}</p>
+      <p className="truncate text-xs text-white/50">{playlist.soon ? playlist.subtitle : `Playlist · ${playlist.tracks.length} temas`}</p>
     </div>
   );
 }
 
-/* Guardar la estación en los presets */
-export function PresetButton({ slug, name }: { slug: string; name: string }) {
-  const { presetNumber, togglePreset } = usePresets();
-  const n = presetNumber(slug);
+/* Seguir a un artista (queda en Tu biblioteca) */
+export function FollowButton({ slug, name }: { slug: string; name: string }) {
+  const { isFollowing, toggleFollow } = useLibrary();
+  const on = isFollowing(slug);
   return (
     <button
-      onClick={() => togglePreset(slug)}
-      aria-pressed={n > 0}
-      aria-label={n ? `Quitar ${name} de tus presets` : `Guardar ${name} en tus presets`}
-      className={`flex h-12 items-center gap-2 rounded-full border px-4 font-mono text-xs uppercase tracking-[0.15em] transition active:scale-95 ${
-        n ? "border-ds-red bg-ds-red/15 text-white" : "border-white/25 text-white/85 md:hover:border-white/60"
+      onClick={() => toggleFollow(slug)}
+      aria-pressed={on}
+      aria-label={on ? `Dejar de seguir a ${name}` : `Seguir a ${name}`}
+      className={`flex h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition active:scale-95 ${
+        on ? "border-white/25 bg-white/10" : "border-white/40 md:hover:border-white"
       }`}
     >
-      <RadioIcon size={16} className={n ? "text-ds-red" : ""} />
-      {n ? `Preset P${n}` : "Guardar preset"}
+      {on ? <Check size={16} /> : <Plus size={16} />}
+      {on ? "Siguiendo" : "Seguir"}
     </button>
   );
 }

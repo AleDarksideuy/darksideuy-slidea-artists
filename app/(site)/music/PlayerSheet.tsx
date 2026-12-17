@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
@@ -10,7 +11,10 @@ import Player from "./Player";
 /* El reproductor a pantalla completa, como en las apps de música.
    Se abre tocando el mini reproductor; se cierra con la flecha o Esc. */
 export default function PlayerSheet() {
-  const { sheetOpen, setSheetOpen } = useMusic();
+  const { sheetOpen: open, setSheetOpen } = useMusic();
+  /* En Darkside Radio (/radio) abre su propia pantalla "Reproduciendo" */
+  const pathname = usePathname();
+  const sheetOpen = open && !pathname.startsWith("/radio");
 
   useEffect(() => {
     if (!sheetOpen) return;
