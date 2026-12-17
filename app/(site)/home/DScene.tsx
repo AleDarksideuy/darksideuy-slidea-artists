@@ -217,5 +217,12 @@ export default function DScene({ on, visible, quality, onReady, onContextLost, o
     };
   }, [quality]);
 
-  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none block h-full w-full" />;
+  /* Difuminado de abajo hacia arriba: la base de la D se desvanece */
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden
+      className="pointer-events-none block h-full w-full [-webkit-mask-image:linear-gradient(to_top,transparent_6%,rgba(0,0,0,0.45)_26%,#000_62%)] [mask-image:linear-gradient(to_top,transparent_6%,rgba(0,0,0,0.45)_26%,#000_62%)]"
+    />
+  );
 }
