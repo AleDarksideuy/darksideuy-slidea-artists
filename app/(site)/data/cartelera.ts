@@ -29,6 +29,8 @@
      info     link a la publicación de Instagram, o a una sección de la
               home ("/#skaters-del-interior"). Opcional
      status   "agotado", "postergado" o "cancelado". Opcional
+     done     true: ya se hizo, pero sigue a la vista como la última
+              fecha (con la marca "Ya se hizo"). Opcional
 
    No inventar datos: si falta el día, va null; si falta el lugar, no va.
    Eventos de Skaters del Interior: respetar las reglas de la liga
@@ -52,6 +54,7 @@ export type CarteleraEvent = {
   entry?: { kind: "libre" } | { kind: "paga"; price?: number; link?: string };
   info?: string;
   status?: EventStatus;
+  done?: boolean;
 };
 
 export const EVENTS: CarteleraEvent[] = [
@@ -62,6 +65,7 @@ export const EVENTS: CarteleraEvent[] = [
     type: "Festival",
     city: "Mercedes, Soriano",
     info: "/#underfest",
+    done: true,
   },
   {
     id: "final-skaters-del-interior",

@@ -294,6 +294,11 @@ function EventCard({ event, state }: { event: CarteleraEvent; state: EventState 
             </Chip>
           )}
           {state === "next" && <Chip tone="red">Próxima fecha</Chip>}
+          {state === "done" && (
+            <Chip>
+              <Check size={12} aria-hidden /> Ya se hizo
+            </Chip>
+          )}
           {!event.date && <Chip>Fecha a confirmar</Chip>}
           {event.status && <Chip tone={cancelled ? "muted" : "red"}>{STATUS_LABEL[event.status]}</Chip>}
         </div>

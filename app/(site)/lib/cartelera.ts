@@ -57,7 +57,7 @@ export function whenLabel(event: CarteleraEvent) {
   return `${p.weekday} ${p.day} de ${p.month}${event.time ? `, ${event.time} h` : ""}`;
 }
 
-export type EventState = "today" | "next" | null;
+export type EventState = "today" | "next" | "done" | null;
 export type CarteleraGroup = { month: string; events: { event: CarteleraEvent; state: EventState }[] };
 
 /* Orden: por día; los "a confirmar" al final de su mes; después por hora */
@@ -69,14 +69,15 @@ const sortKey = (e: CarteleraEvent) => `${e.date ?? `${monthOf(e)}-99`} ${e.time
 export function buildCartelera(events: CarteleraEvent[], today: string | null): CarteleraGroup[] {
   const thisMonth = today?.slice(0, 7) ?? "";
   const upcoming = events
-    .filter((e) => !today || (e.date ? e.date >= today : monthOf(e) >= thisMonth))
+    .filter((e) => e.done || !today || (e.date ? e.date >= today : monthOf(e) >= thisMonth))
     .sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
 
   const states = new Map<string, EventState>();
+  for (const e of upcoming) if (e.done) states.set(e.id, "done");
   if (today) {
-    for (const e of upcoming) if (e.date === today && e.status !== "cancelado") states.set(e.id, "today");
-    if (!states.size) {
-      const next = upcoming.find((e) => e.date && e.status !== "cancelado");
+    for (const e of upcoming) if (!e.done && e.date === today && e.status !== "cancelado") states.set(e.id, "today");
+    if (![...states.values()].includes("today")) {
+      const next = upcoming.find((e) => !e.done && e.date && e.date >= today && e.status !== "cancelado");
       if (next) states.set(next.id, "next");
     }
   }
@@ -97,7 +98,7 @@ export function buildCartelera(events: CarteleraEvent[], today: string | null): 
 /* Link para agendar en Google Calendar (hora de Uruguay). Con hora, se
    agenda un bloque de 3 horas; sin hora, el día entero. */
 export function calendarUrl(event: CarteleraEvent, pageUrl: string) {
-  if (!event.date || event.status === "cancelado") return null;
+  if (!event.date || event.done || event.status === "cancelado") return null;
   const [y, m, d] = event.date.split("-").map(Number);
   const stamp = (date: Date, withTime: boolean) => {
     const pad = (n: number) => String(n).padStart(2, "0");
