@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Home, Library, Maximize2, Pause, Play, Search, Star, SkipBack, SkipForward } from "lucide-react";
+import { ChevronDown, Home, Library, Maximize2, Pause, Play, Radio, Search, SkipBack, SkipForward } from "lucide-react";
 import { FaSpotify } from "react-icons/fa";
 
 import { artistSlugForTrack, radioArtists } from "../data/radio";
@@ -130,7 +130,7 @@ function Brand() {
   return (
     <Link href="/spotlight" className="flex items-center gap-2" aria-label="Darkside Spotlight — inicio">
       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ds-red">
-        <Star size={16} fill="currentColor" />
+        <Radio size={17} />
       </span>
       <span className="font-display text-[17px] font-bold leading-none">
         Darkside <span className="text-ds-red">Spotlight</span>

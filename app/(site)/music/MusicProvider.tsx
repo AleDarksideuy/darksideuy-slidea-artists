@@ -70,10 +70,15 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   }, []);
 
   /* El análisis de audio se arma en el primer toque (los navegadores lo
-     exigen). Si falla, la música suena igual y las barras se simulan. */
+     exigen). Si falla, la música suena igual y las barras se simulan.
+     En celulares y tablets NO se arma: si el audio pasa por Web Audio,
+     el sistema lo corta al bloquear la pantalla o cambiar de app. Ahí
+     suena directo desde el <audio> (sigue con la pantalla bloqueada) y
+     las barras se simulan. */
   const ensureAnalyser = useCallback(() => {
     const el = audio.current;
     if (!el) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     try {
       if (!audioCtx.current) {
         const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -218,20 +223,51 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     setCurrentId(null);
   }, []);
 
-  /* Controles en la pantalla de bloqueo del celular */
+  /* Pantalla de bloqueo y centro de control del celular: tema, artista,
+     portada, play/pausa, anterior/siguiente y la barra de tiempo */
   useEffect(() => {
     if (!current || !("mediaSession" in navigator)) return;
-    navigator.mediaSession.metadata = new MediaMetadata({
+    const ms = navigator.mediaSession;
+    const src = new URL(encodeURI(current.cover), window.location.origin).href;
+    const type = src.endsWith(".webp") ? "image/webp" : src.endsWith(".png") ? "image/png" : "image/jpeg";
+    ms.metadata = new MediaMetadata({
       title: current.title,
       artist: current.artist,
-      album: "Darkside's Pick",
-      artwork: [{ src: current.cover, sizes: "512x512" }],
+      album: "Darkside Spotlight",
+      artwork: ["96x96", "192x192", "256x256", "512x512"].map((sizes) => ({ src, sizes, type })),
     });
-    navigator.mediaSession.setActionHandler("play", () => audio.current?.play());
-    navigator.mediaSession.setActionHandler("pause", () => audio.current?.pause());
-    navigator.mediaSession.setActionHandler("nexttrack", next);
-    navigator.mediaSession.setActionHandler("previoustrack", prev);
-  }, [current, next, prev]);
+    const set = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
+      try {
+        ms.setActionHandler(action, handler);
+      } catch {}
+    };
+    set("play", () => audio.current?.play().catch(() => {}));
+    set("pause", () => audio.current?.pause());
+    set("nexttrack", next);
+    set("previoustrack", prev);
+    set("seekto", (d) => {
+      if (typeof d.seekTime === "number") seek(d.seekTime);
+    });
+    set("seekbackward", (d) => audio.current && seek(audio.current.currentTime - (d.seekOffset ?? 10)));
+    set("seekforward", (d) => audio.current && seek(audio.current.currentTime + (d.seekOffset ?? 10)));
+    set("stop", close);
+  }, [current, next, prev, seek, close]);
+
+  /* Estado y barra de tiempo en la pantalla de bloqueo */
+  const syncPosition = useCallback(() => {
+    const el = audio.current;
+    if (!el || !("mediaSession" in navigator)) return;
+    navigator.mediaSession.playbackState = el.paused ? "paused" : "playing";
+    if (Number.isFinite(el.duration) && el.duration > 0) {
+      try {
+        navigator.mediaSession.setPositionState({
+          duration: el.duration,
+          playbackRate: el.playbackRate || 1,
+          position: Math.min(el.currentTime, el.duration),
+        });
+      } catch {}
+    }
+  }, []);
 
   const value = useMemo(
     () => ({
@@ -262,8 +298,16 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       <audio
         ref={audio}
         preload="none"
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
+        onPlay={() => {
+          setIsPlaying(true);
+          syncPosition();
+        }}
+        onPause={() => {
+          setIsPlaying(false);
+          syncPosition();
+        }}
+        onLoadedMetadata={syncPosition}
+        onSeeked={syncPosition}
         onEnded={next}
       />
     </MusicContext.Provider>

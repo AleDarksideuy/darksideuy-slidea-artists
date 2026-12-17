@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, Lock, Mic2, Sparkles, Star, Users, type LucideIcon } from "lucide-react";
+import { CalendarDays, Lock, Mic2, Radio, Sparkles, Users, type LucideIcon } from "lucide-react";
 
 import { requestPowerOn } from "../home/power";
 
@@ -16,7 +16,7 @@ const ITEMS: NavItem[] = [
   { id: "cartelera", label: "Cartelera", href: "/#cartelera", icon: CalendarDays },
   { id: "artists", label: "Artistas", href: "/#artists", icon: Users },
   /* Darkside Spotlight vive en /spotlight; en la home se marca con la sección Música */
-  { id: "darkside-pick", label: "Spotlight", href: "/spotlight", icon: Star },
+  { id: "darkside-pick", label: "Spotlight", href: "/spotlight", icon: Radio },
   { id: "llamado-artistas", label: "Llamado", href: "/#llamado-artistas", icon: Mic2 },
 ];
 /* El botón del producto lo arma el layout en el servidor: antes del
