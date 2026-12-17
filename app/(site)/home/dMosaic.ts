@@ -97,5 +97,15 @@ export async function drawMosaic(canvas: HTMLCanvasElement, photoWidth: number) 
     d[i + 2] = Math.max(0, Math.min(255, b));
   }
   ctx.putImageData(data, 0, 0);
+
+  /* Difuminado de abajo hacia arriba: las fotos se funden en negro con
+     un toque de rojo hacia la base de la D y se ven enteras arriba */
+  const fade = ctx.createLinearGradient(0, H, 0, H * 0.3);
+  fade.addColorStop(0, "rgba(8, 4, 5, 0.97)");
+  fade.addColorStop(0.25, "rgba(20, 4, 6, 0.8)");
+  fade.addColorStop(0.6, "rgba(20, 4, 6, 0.3)");
+  fade.addColorStop(1, "rgba(20, 4, 6, 0)");
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, W, H);
   return true;
 }
