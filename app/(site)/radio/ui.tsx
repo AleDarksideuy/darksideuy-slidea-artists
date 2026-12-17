@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Check, ChevronRight, Lock, Pause, Play, Plus } from "lucide-react";
 import { FaSpotify, FaYoutube } from "react-icons/fa";
 
 import type { Track } from "../data/discover";
 import { artistSlugForTrack, type RadioArtist, type RadioPlaylist, type RadioRelease } from "../data/radio";
+import { useCoverColor } from "../lib/color";
 import { useLibrary } from "../lib/library";
 import { useMusic } from "../music/MusicProvider";
 
@@ -18,6 +20,30 @@ import { useMusic } from "../music/MusicProvider";
    Darkside como color de acento. Pensadas primero para celular
    (carriles que se deslizan con el dedo); en escritorio, grilla.
    ═══════════════════════════════════════════════════════════════ */
+
+/* ── Movimiento ── */
+
+/* Sección que entra suave al aparecer en pantalla */
+export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.section
+      className={className}
+      initial={reduced ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay }}
+    >
+      {children}
+    </motion.section>
+  );
+}
+
+/* Variables de color para una portada: --c = "r, g, b" */
+export function useCoverVars(src?: string) {
+  const c = useCoverColor(src);
+  return { "--c": c } as CSSProperties;
+}
 
 /* ── Títulos ── */
 
@@ -137,11 +163,13 @@ function TrackRow({ track, index, onPlay, showArtist = true, numbered = false }:
         }
       }}
       aria-label={`${isCurrent && isPlaying ? "Pausar" : "Reproducir"} ${track.title} de ${track.artist}`}
-      className="group flex min-h-[60px] cursor-pointer items-center gap-3 rounded-md py-1.5 outline-none transition focus-visible:bg-white/[0.08] md:px-2 md:hover:bg-white/[0.06]"
+      className={`group relative flex min-h-[60px] cursor-pointer items-center gap-3 rounded-xl py-1.5 outline-none transition active:scale-[0.99] focus-visible:bg-white/[0.08] md:px-2 md:hover:bg-white/[0.06] ${
+        isCurrent ? "bg-gradient-to-r from-ds-red/[0.14] to-transparent md:px-2" : ""
+      } ${isCurrent ? "-mx-2 px-2" : ""}`}
     >
       {numbered && <span className="w-5 shrink-0 text-center text-sm tabular-nums text-white/45">{index + 1}</span>}
-      <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-white/5">
-        <Image src={track.cover} alt="" fill sizes="48px" className="object-cover" />
+      <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-white/5 shadow-[0_4px_14px_rgba(0,0,0,0.4)]">
+        <Image src={track.cover} alt="" fill sizes="48px" className="object-cover transition duration-300 md:group-hover:scale-110" />
         {isCurrent && (
           <span className="absolute inset-0 flex items-center justify-center bg-black/55">
             {isPlaying ? <Bars /> : <Play size={16} fill="currentColor" />}
@@ -224,14 +252,28 @@ export function QuickPicks({ tracks }: { tracks: Track[] }) {
 
 /* Artista en círculo */
 export function ArtistCircle({ item }: { item: RadioArtist }) {
-  const { artist, displayName } = item;
+  const { artist, displayName, tracks } = item;
+  const { current, isPlaying } = useMusic();
+  const live = isPlaying && !!current && tracks.some((t) => t.id === current.id);
+  const vars = useCoverVars(artist.avatar || artist.image);
   return (
-    <Link href={`/radio/artista/${artist.slug}`} className="group block snap-start text-center">
-      <span className="relative block aspect-square overflow-hidden rounded-full bg-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
-        <Image src={artist.avatar || artist.image} alt="" fill sizes="(max-width: 768px) 34vw, 160px" className="object-cover transition duration-300 md:group-hover:scale-105" />
+    <Link href={`/radio/artista/${artist.slug}`} style={vars} className="group block snap-start text-center transition active:scale-[0.97]">
+      <span
+        className={`relative block aspect-square rounded-full p-[3px] transition duration-300 md:group-hover:-translate-y-1 ${
+          live ? "bg-gradient-to-tr from-ds-red via-[#ff5b63] to-[rgb(var(--c))]" : "bg-transparent md:group-hover:bg-[rgba(var(--c),0.6)]"
+        }`}
+      >
+        <span className="relative block h-full w-full overflow-hidden rounded-full bg-white/5 shadow-[0_10px_30px_rgba(var(--c),0.35)]">
+          <Image src={artist.avatar || artist.image} alt="" fill sizes="(max-width: 768px) 34vw, 160px" className="object-cover transition duration-500 md:group-hover:scale-110" />
+        </span>
+        {live && (
+          <span className="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#0b0b0c] bg-ds-red">
+            <Bars className="h-3 [&>span]:bg-white" />
+          </span>
+        )}
       </span>
       <span className="mt-2 block truncate text-sm font-semibold">{displayName}</span>
-      <span className="block truncate text-xs text-white/50">Artista</span>
+      <span className="block truncate text-xs text-white/50">{live ? "Sonando ahora" : "Artista"}</span>
     </Link>
   );
 }
@@ -240,8 +282,12 @@ export function ArtistCircle({ item }: { item: RadioArtist }) {
 export function ReleaseCard({ release, artistName, artistSlug }: { release: RadioRelease; artistName?: string; artistSlug?: string }) {
   const href = release.spotify || release.youtube;
   const sub = [release.type, release.year].filter(Boolean).join(" · ");
+  const vars = useCoverVars(release.cover);
   const cover = (
-    <span className="relative block aspect-square overflow-hidden rounded-lg bg-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+    <span
+      style={vars}
+      className="relative block aspect-square overflow-hidden rounded-xl bg-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition duration-300 md:group-hover:-translate-y-1 md:group-hover:shadow-[0_18px_40px_rgba(var(--c),0.45)]"
+    >
       {release.cover && <Image src={release.cover} alt={`Portada de ${release.title}`} fill sizes="(max-width: 768px) 40vw, 180px" className="object-cover transition duration-300 md:group-hover:scale-105" />}
       {release.status && release.status !== "Lanzado" && (
         <span className="absolute left-2 top-2 rounded bg-ds-red px-1.5 py-0.5 text-[10px] font-bold uppercase">{release.status}</span>
@@ -259,7 +305,7 @@ export function ReleaseCard({ release, artistName, artistSlug }: { release: Radi
     </span>
   );
   return (
-    <div className="group snap-start">
+    <div className="group snap-start transition active:scale-[0.97]">
       {href ? (
         <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Escuchar ${release.title}`}>
           {cover}
@@ -290,9 +336,15 @@ export function ReleaseCard({ release, artistName, artistSlug }: { release: Radi
 export function PlaylistCard({ playlist }: { playlist: RadioPlaylist }) {
   const ids = playlist.tracks.map((t) => t.id);
   const covers = [...new Set(playlist.tracks.map((t) => t.cover))];
+  const { playing } = useQueueState(ids);
+  const vars = useCoverVars(covers[0]);
   return (
-    <div className="group relative snap-start">
-      <span className="relative grid aspect-square grid-cols-2 overflow-hidden rounded-lg bg-[#1c1c1f] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+    <div style={vars} className="group relative snap-start transition active:scale-[0.97]">
+      <span
+        className={`relative grid aspect-square grid-cols-2 overflow-hidden rounded-xl bg-[#1c1c1f] shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition duration-300 md:group-hover:-translate-y-1 md:group-hover:shadow-[0_18px_40px_rgba(var(--c),0.45)] ${
+          playing ? "ring-2 ring-ds-red ring-offset-2 ring-offset-[#0b0b0c]" : ""
+        }`}
+      >
         {playlist.soon ? (
           <span className="col-span-2 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-white/[0.08] to-transparent text-white/50">
             <Lock size={24} />
@@ -309,8 +361,13 @@ export function PlaylistCard({ playlist }: { playlist: RadioPlaylist }) {
             <Image src={covers[0]} alt="" fill sizes="180px" className="object-cover" />
           </span>
         )}
+        {playing && (
+          <span className="absolute left-2 top-2 flex items-center gap-1.5 rounded-full bg-black/70 px-2 py-1 text-[10px] font-semibold backdrop-blur">
+            <Bars className="h-2.5" /> Sonando
+          </span>
+        )}
         {!playlist.soon && (
-          <span className="absolute bottom-2 right-2 transition md:translate-y-1 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+          <span className={`absolute bottom-2 right-2 transition md:translate-y-1 md:group-hover:translate-y-0 md:group-hover:opacity-100 ${playing ? "md:translate-y-0 md:opacity-100" : "md:opacity-0"}`}>
             <PlayButton ids={ids} size="md" label={playlist.title} />
           </span>
         )}

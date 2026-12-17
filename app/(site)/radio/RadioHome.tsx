@@ -3,9 +3,10 @@
 import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-
 import { latestReleases, radioArtists, radioGenres, radioPlaylists, radioTracks } from "../data/radio";
-import { ArtistCircle, PlaylistCard, PlayButton, QuickPicks, Rail, ReleaseCard, SectionTitle } from "./ui";
+import { motion } from "framer-motion";
+
+import { ArtistCircle, PlaylistCard, PlayButton, QuickPicks, Rail, ReleaseCard, Reveal, SectionTitle, useCoverVars, useQueueState } from "./ui";
 
 /* ═══════════════════════════════════════════════════════════════
    DARKSIDE RADIO 2.0 — INICIO
@@ -25,7 +26,14 @@ export default function RadioHome() {
 
   return (
     <div className="pt-3 md:pt-2">
-      <h1 className="font-display text-[1.75rem] font-bold leading-tight md:text-4xl">{hello}</h1>
+      <motion.h1
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="font-display text-[2rem] font-bold leading-tight tracking-tight md:text-5xl"
+      >
+        {hello}
+      </motion.h1>
 
       {/* Géneros (chips) */}
       <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
@@ -41,36 +49,36 @@ export default function RadioHome() {
         ))}
       </div>
 
-      <section className="mt-7">
+      <Reveal className="mt-7">
         <Rail kind="wide">
           <Featured />
         </Rail>
-      </section>
+      </Reveal>
 
-      <section className="mt-10">
+      <Reveal className="mt-10">
         <SectionTitle subtitle="Empezá por acá" title="Selección rápida" />
         <QuickPicks tracks={radioTracks} />
-      </section>
+      </Reveal>
 
-      <section className="mt-10">
+      <Reveal className="mt-10">
         <SectionTitle title="Artistas de Darkside" href="/radio/biblioteca" />
         <Rail kind="circle">
           {radioArtists.map((a) => (
             <ArtistCircle key={a.artist.slug} item={a} />
           ))}
         </Rail>
-      </section>
+      </Reveal>
 
-      <section className="mt-10">
+      <Reveal className="mt-10">
         <SectionTitle title="Playlists" />
         <Rail kind="square">
           {radioPlaylists.map((p) => (
             <PlaylistCard key={p.id} playlist={p} />
           ))}
         </Rail>
-      </section>
+      </Reveal>
 
-      <section className="mt-10">
+      <Reveal className="mt-10">
         <SectionTitle title="Nuevos lanzamientos" />
         <Rail kind="square">
           {latestReleases.map((r) => (
@@ -82,7 +90,7 @@ export default function RadioHome() {
             />
           ))}
         </Rail>
-      </section>
+      </Reveal>
     </div>
   );
 }
@@ -116,25 +124,34 @@ function Featured() {
 }
 
 function FeaturedCard({ href, image, label, title, subtitle, ids }: { href?: string; image?: string; label: string; title: string; subtitle: string; ids: string[] }) {
+  const vars = useCoverVars(image);
+  const { playing } = useQueueState(ids);
   return (
-    <div className="group relative snap-start overflow-hidden rounded-2xl bg-white/5">
-      <div className="relative aspect-[16/11]">
-        {image && <Image src={image} alt="" fill sizes="(max-width: 768px) 86vw, 33vw" className="object-cover transition duration-500 md:group-hover:scale-105" />}
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+    <div
+      style={vars}
+      className={`group relative snap-start overflow-hidden rounded-3xl bg-white/5 shadow-[0_20px_50px_rgba(var(--c),0.25)] transition duration-300 active:scale-[0.98] md:hover:-translate-y-1 md:hover:shadow-[0_26px_60px_rgba(var(--c),0.4)] ${
+        playing ? "ring-2 ring-ds-red" : ""
+      }`}
+    >
+      <div className="relative aspect-[16/11] overflow-hidden">
+        {image && <Image src={image} alt="" fill sizes="(max-width: 768px) 86vw, 33vw" className="radio-kenburns object-cover" />}
+        {/* degradé con el color de la portada, como en Apple Music */}
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[rgba(var(--c),0.95)] via-[rgba(var(--c),0.25)] to-transparent" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
       </div>
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ds-red-soft">{label}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80">{label}</p>
           {href ? (
-            <Link href={href} className="mt-0.5 block truncate font-display text-xl font-bold after:absolute after:inset-0">
+            <Link href={href} className="mt-0.5 block truncate font-display text-2xl font-bold tracking-tight after:absolute after:inset-0">
               {title}
             </Link>
           ) : (
-            <p className="mt-0.5 truncate font-display text-xl font-bold">{title}</p>
+            <p className="mt-0.5 truncate font-display text-2xl font-bold tracking-tight">{title}</p>
           )}
           <p className="line-clamp-1 text-sm text-white/70">{subtitle}</p>
         </div>
-        {ids.length > 0 && <PlayButton ids={ids} label={title} />}
+        {ids.length > 0 && <PlayButton ids={ids} label={title} variant="white" />}
       </div>
     </div>
   );

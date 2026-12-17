@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, Share2 } from "lucide-react";
 import { FaFacebook, FaInstagram, FaSpotify, FaYoutube } from "react-icons/fa";
 
 import { getRadioArtist, matchesGenre, radioArtists, spotifyEmbed } from "../../../data/radio";
+import { useCoverColor } from "../../../lib/color";
 import { shareLink } from "../../../lib/share";
-import { ArtistCircle, FollowButton, PlayButton, Rail, ReleaseCard, SectionTitle, TrackList } from "../../ui";
+import { ArtistCircle, FollowButton, PlayButton, Rail, ReleaseCard, Reveal, SectionTitle, TrackList } from "../../ui";
 
 /* ═══════════════════════════════════════════════════════════════
    PORTAL DEL ARTISTA
@@ -23,6 +25,25 @@ export default function ArtistPortal({ slug }: { slug: string }) {
   const item = getRadioArtist(slug)!;
   const { artist, displayName, tracks, releases, genres, freq } = item;
   const [copied, setCopied] = useState(false);
+
+  /* El color del artista (de su foto) tiñe la página. --mix es ese color
+     ya mezclado con el fondo: la portada termina justo en ese tono. */
+  const color = useCoverColor(artist.image);
+  const mix = color
+    .split(",")
+    .map((v) => Math.round(Number(v) * 0.38 + 11 * 0.62))
+    .join(", ");
+
+  /* Barra compacta arriba cuando la portada sale de pantalla */
+  const sentinel = useRef<HTMLDivElement>(null);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setCompact(!e.isIntersecting), { rootMargin: "-120px 0px 0px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const embed = spotifyEmbed(artist.spotify);
   const country = titleCase(artist.country);
@@ -53,26 +74,54 @@ export default function ArtistPortal({ slug }: { slug: string }) {
   };
 
   return (
-    <article>
-      {/* ── Portada ── */}
-      <header className="relative -mx-4 overflow-hidden md:mx-0 md:rounded-2xl">
-        <div className="relative aspect-square max-h-[68svh] w-full sm:aspect-[16/10] md:aspect-[21/9]">
-          <Image src={artist.image} alt="" fill priority sizes="(max-width: 768px) 100vw, 72rem" className="object-cover object-[center_30%]" />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0b0b0c]" />
+    <article className="relative isolate" style={{ "--c": color, "--mix": mix } as React.CSSProperties}>
+      {/* ── Barra compacta (aparece al bajar) ── */}
+      <div className="sticky top-[3.6rem] z-20 h-0 md:top-[5.75rem]">
+        <div
+          aria-hidden={!compact}
+          className={`-mx-4 flex h-14 items-center gap-3 bg-[rgba(var(--mix),0.92)] px-4 shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 md:mx-0 md:rounded-2xl ${
+            compact ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+          }`}
+        >
+          <PlayButton ids={tracks.map((t) => t.id)} size="sm" label={displayName} />
+          <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full">
+            <Image src={artist.avatar || artist.image} alt="" fill sizes="32px" className="object-cover" />
+          </span>
+          <span className="truncate font-display text-lg font-bold">{displayName}</span>
         </div>
-        <div className="absolute inset-x-0 bottom-0 px-4 pb-4 md:px-8 md:pb-6">
+      </div>
+
+      {/* ── Portada ── */}
+      <header className="relative -mx-4 overflow-hidden md:mx-0 md:rounded-t-3xl">
+        <div className="relative aspect-square max-h-[68svh] w-full overflow-hidden sm:aspect-[16/10] md:aspect-[21/9]">
+          <motion.div initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0">
+            <Image src={artist.image} alt="" fill priority sizes="(max-width: 768px) 100vw, 72rem" className="object-cover object-[center_30%]" />
+          </motion.div>
+          {/* termina en el color del artista */}
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[rgb(var(--mix))] transition-colors duration-700" />
+        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-x-0 bottom-0 px-4 pb-4 md:px-8 md:pb-6"
+        >
           <p className="flex items-center gap-1.5 text-sm text-white/80">
             <Image src={`/flags/${artist.countryCode}.svg`} alt="" width={16} height={12} className="rounded-[2px]" />
             {artist.city}, {country}
           </p>
-          <h1 className="mt-1 font-display text-[clamp(2.4rem,11vw,5.5rem)] font-bold leading-[0.95] tracking-tight [text-shadow:0_2px_24px_rgba(0,0,0,0.5)]">
+          <h1 className="mt-1 font-display text-[clamp(2.6rem,12vw,6rem)] font-bold leading-[0.92] tracking-tight [text-shadow:0_2px_24px_rgba(0,0,0,0.5)]">
             {displayName}
           </h1>
-        </div>
+        </motion.div>
       </header>
+      <div ref={sentinel} aria-hidden />
+
+      {/* el color sigue debajo de la portada y se desvanece */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-[-1rem] -z-10 h-80 bg-gradient-to-b from-[rgb(var(--mix))] to-transparent transition-colors duration-700 md:inset-x-0" />
 
       {/* ── Acciones ── */}
-      <div className="mt-3 flex items-center gap-3">
+      <div className="flex items-center gap-3 pt-3">
         <PlayButton ids={tracks.map((t) => t.id)} size="lg" label={displayName} />
         <FollowButton slug={slug} name={displayName} />
         <button onClick={share} aria-label="Compartir" className="flex h-10 min-w-10 items-center justify-center rounded-full text-white/70 active:bg-white/10 md:hover:text-white">
@@ -86,7 +135,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-10">
         <div className="min-w-0">
-          <section>
+          <Reveal>
             <SectionTitle title="Populares" />
             {tracks.length ? (
               <TrackList tracks={tracks} showArtist={false} numbered />
@@ -95,17 +144,17 @@ export default function ArtistPortal({ slug }: { slug: string }) {
                 Todavía no hay temas de {displayName} en Darkside Radio.{embed ? " Escuchalo completo en Spotify, acá abajo." : ""}
               </p>
             )}
-          </section>
+          </Reveal>
 
           {releases.length > 0 && (
-            <section className="mt-10">
+            <Reveal className="mt-10">
               <SectionTitle title="Discografía" />
               <Rail kind="square">
                 {releases.map((r) => (
                   <ReleaseCard key={r.title} release={r} />
                 ))}
               </Rail>
-            </section>
+            </Reveal>
           )}
 
           {embed && <SpotifyEmbed src={embed} name={displayName} />}
@@ -113,7 +162,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
 
         <aside className="flex min-w-0 flex-col gap-10">
           {artist.latestDates && artist.latestDates.length > 0 && (
-            <section>
+            <Reveal>
               <SectionTitle title="Fechas" />
               <ul className="flex flex-col gap-2">
                 {artist.latestDates.map((d) => (
@@ -127,10 +176,10 @@ export default function ArtistPortal({ slug }: { slug: string }) {
                   </li>
                 ))}
               </ul>
-            </section>
+            </Reveal>
           )}
 
-          <section>
+          <Reveal>
             <SectionTitle title="Acerca de" />
             <Link href={`/artists/${slug}`} className="group block overflow-hidden rounded-xl bg-white/[0.06]">
               <span className="relative block aspect-[16/10]">
@@ -165,10 +214,10 @@ export default function ArtistPortal({ slug }: { slug: string }) {
                 })}
               </div>
             )}
-          </section>
+          </Reveal>
 
           {artist.projects && artist.projects.length > 0 && (
-            <section>
+            <Reveal>
               <SectionTitle title="Proyectos" />
               <ul>
                 {artist.projects.map((p) => (
@@ -194,19 +243,19 @@ export default function ArtistPortal({ slug }: { slug: string }) {
                   </li>
                 ))}
               </ul>
-            </section>
+            </Reveal>
           )}
         </aside>
       </div>
 
-      <section className="mt-12">
+      <Reveal className="mt-12">
         <SectionTitle title="Artistas parecidos" />
         <Rail kind="circle">
           {similar.map((a) => (
             <ArtistCircle key={a.artist.slug} item={a} />
           ))}
         </Rail>
-      </section>
+      </Reveal>
     </article>
   );
 }
@@ -215,7 +264,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
 function SpotifyEmbed({ src, name }: { src: string; name: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <section className="mt-10">
+    <Reveal className="mt-10">
       <SectionTitle title="Completo en Spotify" />
       {open ? (
         <iframe
@@ -239,7 +288,7 @@ function SpotifyEmbed({ src, name }: { src: string; name: string }) {
           </span>
         </button>
       )}
-    </section>
+    </Reveal>
   );
 }
 

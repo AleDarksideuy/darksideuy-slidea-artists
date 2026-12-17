@@ -6,7 +6,7 @@ import { ChevronRight } from "lucide-react";
 
 import { radioArtists, radioPlaylists } from "../../data/radio";
 import { useLibrary } from "../../lib/library";
-import { PlaylistCard, Rail, SectionTitle } from "../ui";
+import { PlaylistCard, Rail, Reveal, SectionTitle } from "../ui";
 
 /* ═══════════════════════════════════════════════════════════════
    TU BIBLIOTECA
@@ -38,7 +38,7 @@ export default function Library() {
     <div className="pt-3 md:pt-2">
       <h1 className="font-display text-[1.75rem] font-bold leading-tight md:text-4xl">Biblioteca</h1>
 
-      <section className="mt-6">
+      <Reveal className="mt-6">
         <SectionTitle title="Siguiendo" />
         {followed.length ? (
           <ul className="md:grid md:grid-cols-2 md:gap-x-6">{followed.map(row)}</ul>
@@ -47,21 +47,21 @@ export default function Library() {
             Todavía no seguís a ningún artista. Entrá a su perfil y tocá <strong className="text-white">Seguir</strong>: va a aparecer acá.
           </p>
         )}
-      </section>
+      </Reveal>
 
-      <section className="mt-10">
+      <Reveal className="mt-10">
         <SectionTitle title="Playlists" />
         <Rail kind="square">
           {radioPlaylists.map((p) => (
             <PlaylistCard key={p.id} playlist={p} />
           ))}
         </Rail>
-      </section>
+      </Reveal>
 
-      <section className="mt-10">
+      <Reveal className="mt-10">
         <SectionTitle title="Todos los artistas" />
         <ul className="md:grid md:grid-cols-2 md:gap-x-6">{rest.map(row)}</ul>
-      </section>
+      </Reveal>
     </div>
   );
 }

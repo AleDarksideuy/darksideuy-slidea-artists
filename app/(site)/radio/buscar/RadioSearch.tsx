@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 
 import { latestReleases, matchesGenre, normalize, radioArtists, radioGenres, radioTracks } from "../../data/radio";
-import { ArtistCircle, Rail, ReleaseCard, SectionTitle, TrackList } from "../ui";
+import { ArtistCircle, Rail, ReleaseCard, Reveal, SectionTitle, TrackList } from "../ui";
 
 /* ═══════════════════════════════════════════════════════════════
    BUSCAR
@@ -67,7 +67,7 @@ export default function RadioSearch() {
       )}
 
       {!searching ? (
-        <section className="mt-8">
+        <Reveal className="mt-8">
           <SectionTitle title="Explorar géneros" />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {radioGenres.map((g, i) => {
@@ -76,12 +76,12 @@ export default function RadioSearch() {
                 <Link
                   key={g}
                   href={`/radio/buscar?genero=${encodeURIComponent(g)}`}
-                  className="relative aspect-[16/10] overflow-hidden rounded-xl p-3 transition active:scale-[0.98] md:hover:brightness-110"
+                  className="group relative aspect-[16/10] overflow-hidden rounded-2xl p-3 shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition duration-300 active:scale-[0.97] md:hover:-translate-y-1"
                   style={{ background: TONES[i % TONES.length] }}
                 >
                   <span className="relative z-10 font-display text-lg font-bold leading-tight">{g}</span>
                   {cover && (
-                    <span className="absolute -bottom-2 -right-4 h-[70%] w-auto rotate-[22deg] overflow-hidden rounded-md shadow-[0_6px_20px_rgba(0,0,0,0.5)] aspect-square">
+                    <span className="absolute -bottom-2 -right-4 aspect-square h-[70%] w-auto rotate-[22deg] overflow-hidden rounded-md shadow-[0_6px_20px_rgba(0,0,0,0.5)] transition duration-500 md:group-hover:rotate-[14deg] md:group-hover:scale-110">
                       <Image src={cover} alt="" fill sizes="90px" className="object-cover" />
                     </span>
                   )}
@@ -89,7 +89,7 @@ export default function RadioSearch() {
               );
             })}
           </div>
-        </section>
+        </Reveal>
       ) : empty ? (
         <p className="mt-14 text-center text-white/55">
           No encontramos nada{query && <> para “{query}”</>}. Probá con otro nombre o género.
@@ -97,23 +97,23 @@ export default function RadioSearch() {
       ) : (
         <>
           {results.tracks.length > 0 && (
-            <section className="mt-8">
+            <Reveal className="mt-8">
               <SectionTitle title="Temas" />
               <TrackList tracks={results.tracks} />
-            </section>
+            </Reveal>
           )}
           {results.artists.length > 0 && (
-            <section className="mt-10">
+            <Reveal className="mt-10">
               <SectionTitle title="Artistas" />
               <Rail kind="circle">
                 {results.artists.map((a) => (
                   <ArtistCircle key={a.artist.slug} item={a} />
                 ))}
               </Rail>
-            </section>
+            </Reveal>
           )}
           {results.releases.length > 0 && (
-            <section className="mt-10">
+            <Reveal className="mt-10">
               <SectionTitle title="Lanzamientos" />
               <Rail kind="square">
                 {results.releases.map((r) => (
@@ -125,7 +125,7 @@ export default function RadioSearch() {
                   />
                 ))}
               </Rail>
-            </section>
+            </Reveal>
           )}
         </>
       )}

@@ -9,6 +9,7 @@ import { ChevronDown, Home, Library, Maximize2, Pause, Play, Radio as RadioIcon,
 import { FaSpotify } from "react-icons/fa";
 
 import { artistSlugForTrack, freqForTrack, radioArtists } from "../data/radio";
+import { useCoverColor } from "../lib/color";
 import { useLibrary } from "../lib/library";
 import { useMusic } from "../music/MusicProvider";
 import { Bars } from "./ui";
@@ -32,11 +33,19 @@ const TABS = [
 export default function RadioShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isActive = (href: string) => (href === "/radio" ? pathname === "/radio" : pathname.startsWith(href));
+  const { current } = useMusic();
+  /* Color ambiente: el de la portada que suena */
+  const ambient = useCoverColor(current?.cover);
 
   return (
-    <div className="relative min-h-screen bg-[#0b0b0c]">
+    <div className="relative isolate min-h-screen bg-[#0b0b0c]" style={{ "--amb": ambient } as React.CSSProperties}>
+      {/* resplandor arriba con el color de lo que suena (cambia suave) */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[70vh] bg-[rgba(var(--amb),0.32)] transition-[background-color] duration-[1200ms] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_0%,#000_10%,transparent_75%)]"
+      />
       {/* ── Celular: barra fina arriba ── */}
-      <header className="sticky top-0 z-30 flex items-center justify-between bg-[#0b0b0c]/85 px-4 pb-2 pt-[max(0.6rem,env(safe-area-inset-top))] backdrop-blur-xl md:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between bg-[#0b0b0c]/60 px-4 pb-2 pt-[max(0.6rem,env(safe-area-inset-top))] backdrop-blur-xl md:hidden">
         <Brand />
         <Link href="/radio/buscar" aria-label="Buscar" className="flex h-10 w-10 items-center justify-center rounded-full text-white/80 active:bg-white/10">
           <Search size={21} />
@@ -221,16 +230,30 @@ function MiniPlayer() {
   const slug = artistSlugForTrack(current.id);
 
   return (
-    <div
+    <motion.div
       role="region"
       aria-label="Reproductor"
-      className="fixed inset-x-2 bottom-[calc(3.9rem+env(safe-area-inset-bottom))] z-40 overflow-hidden rounded-xl bg-[#262629]/95 shadow-[0_10px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl md:inset-x-0 md:bottom-0 md:rounded-none md:border-t md:border-white/10 md:bg-[#0b0b0c]/95"
+      initial={{ y: 30, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+      className="fixed inset-x-2 bottom-[calc(3.9rem+env(safe-area-inset-bottom))] z-40 overflow-hidden rounded-2xl bg-[#141416]/95 shadow-[0_10px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl md:inset-x-0 md:bottom-0 md:rounded-none md:border-t md:border-white/10 md:bg-[#0b0b0c]/95"
     >
-      <div className="flex items-center gap-3 p-2 md:grid md:h-[5.25rem] md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)] md:px-5">
-        <button onClick={() => setSheetOpen(true)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label="Abrir Reproduciendo">
-          <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md md:h-14 md:w-14">
-            <Image src={current.cover} alt="" fill sizes="56px" className="object-cover" />
-          </span>
+      {/* teñido con el color de la portada, como en las apps */}
+      <div aria-hidden className="absolute inset-0 bg-[rgba(var(--amb),0.55)] transition-[background-color] duration-700 md:bg-transparent md:bg-gradient-to-r md:from-[rgba(var(--amb),0.3)] md:via-transparent md:to-transparent" />
+      <div className="relative flex items-center gap-3 p-2 md:grid md:h-[5.25rem] md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)] md:px-5">
+        <button onClick={() => setSheetOpen(true)} className="flex min-w-0 flex-1 items-center gap-3 rounded-lg text-left outline-none focus-visible:ring-2 focus-visible:ring-white/40" aria-label="Abrir Reproduciendo">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span
+              key={current.id}
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.6, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg shadow-[0_4px_14px_rgba(0,0,0,0.5)] md:h-14 md:w-14"
+            >
+              <Image src={current.cover} alt="" fill sizes="56px" className="object-cover" />
+            </motion.span>
+          </AnimatePresence>
           <span className="min-w-0">
             <span className="block truncate text-sm font-semibold">{current.title}</span>
             <span className="block truncate text-xs text-white/55">{current.artist}</span>
@@ -280,10 +303,10 @@ function MiniPlayer() {
           </button>
         </div>
       </div>
-      <div className="mx-2 h-[2px] overflow-hidden rounded-full bg-white/15 md:hidden">
-        <div className="h-full origin-left bg-white" style={{ transform: `scaleX(${progress})` }} />
+      <div className="relative mx-2 h-[2px] overflow-hidden rounded-full bg-white/20 md:hidden">
+        <div className="h-full origin-left bg-white transition-transform duration-300 ease-linear" style={{ transform: `scaleX(${progress})` }} />
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -323,9 +346,12 @@ function NowPlaying() {
           transition={{ type: "spring", stiffness: 320, damping: 34 }}
           className="fixed inset-0 z-[60] overflow-y-auto bg-[#0b0b0c]"
         >
-          <div aria-hidden className="fixed inset-0 overflow-hidden">
-            <Image key={current.id} src={current.cover} alt="" fill sizes="100vw" className="scale-125 object-cover opacity-45 blur-3xl saturate-150" />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-[#0b0b0c]" />
+          {/* fondo: el color de la portada, con manchas que se mueven lento */}
+          <div aria-hidden className="fixed inset-0 overflow-hidden bg-[#0b0b0c]">
+            <div className="absolute inset-0 bg-gradient-to-b from-[rgba(var(--amb),0.9)] via-[rgba(var(--amb),0.35)] to-[#0b0b0c] transition-[background-image] duration-700" />
+            <span className="radio-blob absolute -left-1/4 top-[-10%] h-[70vmax] w-[70vmax] rounded-full bg-[rgba(var(--amb),0.55)] blur-[100px]" />
+            <span className="radio-blob radio-blob-2 absolute -right-1/4 top-1/4 h-[55vmax] w-[55vmax] rounded-full bg-ds-red/25 blur-[110px]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-[#0b0b0c]" />
           </div>
 
           <div className="relative mx-auto max-w-5xl px-6 pb-10 pt-[max(1rem,env(safe-area-inset-top))] md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-12 md:pt-10">
@@ -338,15 +364,18 @@ function NowPlaying() {
                 <span className="h-10 w-10" />
               </div>
 
-              <div className="relative mx-auto mt-6 aspect-square w-full max-w-[24rem] overflow-hidden rounded-xl shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
-                <Image
-                  src={current.cover}
-                  alt={`${current.title} — ${current.artist}`}
-                  fill
-                  sizes="(max-width: 768px) 90vw, 24rem"
-                  className={`object-cover transition-transform duration-500 ${isPlaying ? "scale-100" : "scale-[0.92]"}`}
-                />
-              </div>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0, scale: 0.9, y: 10 }}
+                  animate={{ opacity: 1, scale: isPlaying ? 1 : 0.88, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, y: -10 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 26 }}
+                  className="relative mx-auto mt-6 aspect-square w-full max-w-[24rem] overflow-hidden rounded-2xl shadow-[0_30px_80px_rgba(var(--amb),0.45),0_20px_50px_rgba(0,0,0,0.6)]"
+                >
+                  <Image src={current.cover} alt={`${current.title} — ${current.artist}`} fill sizes="(max-width: 768px) 90vw, 24rem" className="object-cover" />
+                </motion.div>
+              </AnimatePresence>
 
               <div className="mx-auto mt-8 w-full max-w-[24rem]">
                 <p className="truncate font-display text-2xl font-bold">{current.title}</p>

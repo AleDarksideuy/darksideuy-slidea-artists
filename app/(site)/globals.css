@@ -405,3 +405,32 @@ html[data-power="off"] .site-bg-photo {
   border-radius: 999px;
   background: #fff;
 }
+
+/* Manchas de color que se mueven lento (Reproduciendo) */
+@keyframes radio-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(8%, 6%) scale(1.08); }
+  66% { transform: translate(-6%, 10%) scale(0.95); }
+}
+.radio-blob {
+  animation: radio-drift 18s ease-in-out infinite;
+  transition: background-color 0.8s ease;
+}
+.radio-blob-2 {
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+/* Portadas que se acercan lento (destacados) */
+@keyframes radio-kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12) translate(-1.5%, -1.5%); }
+}
+.radio-kenburns {
+  animation: radio-kenburns 14s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio-blob,
+  .radio-kenburns {
+    animation: none;
+  }
+}
