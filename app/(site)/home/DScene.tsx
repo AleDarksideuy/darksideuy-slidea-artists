@@ -72,8 +72,12 @@ export default function DScene({ on, visible, quality, onReady, onContextLost, o
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: quality === "high", powerPreference: "high-performance" });
-    renderer.setPixelRatio(quality === "low" ? 1 : Math.min(window.devicePixelRatio, 1.75));
+    /* Nitidez: las pantallas de celular tienen 2x o 3x de densidad; se
+       dibuja a 2x como máximo (más no se nota y gasta batería) y con
+       bordes suavizados también en los equipos modestos (es una sola
+       pieza, el costo es bajo) */
+    const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     /* mismo ajuste de color "de cine" que tenía la versión anterior */
     renderer.toneMapping = ACESFilmicToneMapping;
 
@@ -101,17 +105,17 @@ export default function DScene({ on, visible, quality, onReady, onContextLost, o
       bevelEnabled: true,
       bevelThickness: 0.03,
       bevelSize: 0.014,
-      bevelSegments: quality === "low" ? 1 : 4,
+      bevelSegments: quality === "low" ? 3 : 4,
     });
     geometry.center();
 
     /* Cara: el mosaico de fotos. Las coordenadas de la letra van de
        -0.3965 a 0.3965 (ancho) y de -0.5 a 0.5 (alto): se llevan a 0–1.
        Arranca oscuro y las fotos aparecen cuando terminan de cargar. */
-    const mosaic = mosaicCanvas(quality === "low" ? 640 : 1024);
+    const mosaic = mosaicCanvas(1024);
     const photos = new CanvasTexture(mosaic);
     let disposed = false;
-    drawMosaic(mosaic, quality === "low" ? 384 : 640).then((ok) => {
+    drawMosaic(mosaic, 640).then((ok) => {
       if (ok && !disposed) photos.needsUpdate = true;
     });
     photos.colorSpace = SRGBColorSpace;
