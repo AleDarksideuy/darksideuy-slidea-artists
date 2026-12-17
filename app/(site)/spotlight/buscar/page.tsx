@@ -5,7 +5,7 @@ import RadioSearch from "./RadioSearch";
 
 export const metadata: Metadata = {
   title: "Buscar",
-  alternates: { canonical: "/radio/buscar" },
+  alternates: { canonical: "/spotlight/buscar" },
 };
 
 export default function SearchPage() {

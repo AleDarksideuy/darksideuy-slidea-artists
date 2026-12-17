@@ -4,19 +4,17 @@ import { undergroundTracks, type Track } from "./discover";
 import { spotlightArtists } from "./spotlight";
 
 /* ═══════════════════════════════════════════════════════════════
-   DARKSIDE RADIO 2.0 — DATOS DE LA PLATAFORMA
+   DARKSIDE SPOTLIGHT — DATOS DE LA PLATAFORMA
    No hay que cargar nada dos veces: la plataforma se arma sola con
    lo que ya está en el sitio.
 
    · Cada artista de data/artists.ts tiene su portal en
-     /radio/artista/<slug>. Un artista nuevo que entra a trabajar con
+     /spotlight/artista/<slug>. Un artista nuevo que entra a trabajar con
      Darkside: se suma a esa lista y su portal aparece solo.
    · Sus temas salen de data/discover.ts: se reconocen por el nombre
      del artista (o de uno de sus proyectos, en "projects").
    · Sus lanzamientos: los "releases" de la ficha más los del
      Spotlight (data/spotlight.ts) con el mismo nombre.
-   · Cada artista es una estación con su frecuencia FM, según su
-     lugar en la lista (el que se suma, toma la siguiente libre).
    ═══════════════════════════════════════════════════════════════ */
 
 /* "B'Reshith", "B'RESHITH" y "breshith" son el mismo nombre */
@@ -45,15 +43,7 @@ export type RadioArtist = {
   tracks: Track[];
   releases: RadioRelease[];
   genres: string[];
-  /* Frecuencia de la estación, p. ej. "94.5" */
-  freq: string;
 };
-
-/* 88.1, 89.7, 91.3… hasta 105.7; después intercala (88.5, 90.1…) */
-export function stationFreq(index: number) {
-  const f = 88.1 + (index % 12) * 1.6 + Math.floor(index / 12) * 0.4;
-  return f.toFixed(1);
-}
 
 /* "ZONNO" → "Zonno"; deja como está lo que ya trae minúsculas */
 function titleCase(name: string) {
@@ -67,7 +57,7 @@ function yearOf(date?: string) {
   return date?.match(/\d{4}/)?.[0];
 }
 
-function buildArtist(artist: Artist, index: number): RadioArtist {
+function buildArtist(artist: Artist): RadioArtist {
   const names = new Set([artist.name, artist.legalName, ...(artist.projects ?? []).map((p) => p.name)].map(normalize));
 
   const tracks = undergroundTracks.filter((t) => names.has(normalize(t.artist)));
@@ -101,10 +91,10 @@ function buildArtist(artist: Artist, index: number): RadioArtist {
     .map((g) => g.trim())
     .filter(Boolean);
 
-  return { artist, displayName: titleCase(artist.name.trim()), tracks, releases, genres, freq: stationFreq(index) };
+  return { artist, displayName: titleCase(artist.name.trim()), tracks, releases, genres };
 }
 
-export const radioArtists: RadioArtist[] = artists.map((a, i) => buildArtist(a, i));
+export const radioArtists: RadioArtist[] = artists.map(buildArtist);
 
 export function getRadioArtist(slug: string) {
   return radioArtists.find((a) => a.artist.slug === slug);
@@ -118,13 +108,8 @@ export const artistSlugForTrack = (trackId: string) => trackToArtist.get(trackId
 /* Todos los temas que suenan en la plataforma */
 export const radioTracks = undergroundTracks;
 
-export const freqForTrack = (trackId: string) => {
-  const slug = artistSlugForTrack(trackId);
-  return slug ? getRadioArtist(slug)?.freq : undefined;
-};
-
 /* ── Playlists ──
-   Darkside's Pick (todos los temas), una "Frecuencia" por género con
+   Darkside's Pick (todos los temas), una "Spotlight" por género con
    al menos dos temas, y las que están en preparación (data/home.ts). */
 export type RadioPlaylist = {
   id: string;
@@ -140,9 +125,9 @@ const MIX_GENRES = ["Pop", "Rock", "Funk"];
 export const radioPlaylists: RadioPlaylist[] = [
   { id: "darkside-pick", title: "Darkside's Pick", subtitle: "La selección de Darkside", tracks: undergroundTracks },
   ...MIX_GENRES.map((g) => ({
-    id: `frecuencia-${normalize(g)}`,
-    title: `Frecuencia ${g}`,
-    subtitle: `Lo más ${g.toLowerCase()} de la radio`,
+    id: `spotlight-${normalize(g)}`,
+    title: `Spotlight ${g}`,
+    subtitle: `Lo más ${g.toLowerCase()} de los artistas Darkside`,
     tracks: undergroundTracks.filter((t) => normalize(t.genre).includes(normalize(g))),
   })).filter((p) => p.tracks.length >= 2),
   ...PLAYLISTS.items.map((p) => ({ id: normalize(p.name), title: p.name, subtitle: p.subtitle, tracks: [], soon: true })),

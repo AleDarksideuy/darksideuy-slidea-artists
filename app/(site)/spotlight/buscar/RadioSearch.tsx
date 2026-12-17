@@ -12,7 +12,7 @@ import { ArtistCircle, Rail, ReleaseCard, Reveal, SectionTitle, TrackList } from
 /* ═══════════════════════════════════════════════════════════════
    BUSCAR
    Artistas, temas y lanzamientos. Sin texto: las categorías por
-   género. /radio/buscar?genero=Rock filtra por género.
+   género. /spotlight/buscar?genero=Rock filtra por género.
    ═══════════════════════════════════════════════════════════════ */
 
 /* Tonos de Darkside para las categorías (del rojo al bordó y grises) */
@@ -46,7 +46,7 @@ export default function RadioSearch() {
     <div className="pt-3 md:pt-2">
       <h1 className="font-display text-[1.75rem] font-bold leading-tight md:text-4xl">Buscar</h1>
       <label className="relative mt-4 block max-w-2xl">
-        <span className="sr-only">Buscar en Darkside Radio</span>
+        <span className="sr-only">Buscar en Darkside Spotlight</span>
         <Search size={20} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-black/60" />
         <input
           type="search"
@@ -60,7 +60,7 @@ export default function RadioSearch() {
 
       {genre && (
         <div className="mt-4 flex items-center gap-2">
-          <button onClick={() => router.replace("/radio/buscar")} className="flex min-h-9 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-black">
+          <button onClick={() => router.replace("/spotlight/buscar")} className="flex min-h-9 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-black">
             {genre} <X size={15} />
           </button>
         </div>
@@ -75,7 +75,7 @@ export default function RadioSearch() {
               return (
                 <Link
                   key={g}
-                  href={`/radio/buscar?genero=${encodeURIComponent(g)}`}
+                  href={`/spotlight/buscar?genero=${encodeURIComponent(g)}`}
                   className="group relative aspect-[16/10] overflow-hidden rounded-2xl p-3 shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition duration-300 active:scale-[0.97] md:hover:-translate-y-1"
                   style={{ background: TONES[i % TONES.length] }}
                 >

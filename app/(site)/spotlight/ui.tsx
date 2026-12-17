@@ -14,7 +14,7 @@ import { useLibrary } from "../lib/library";
 import { useMusic } from "../music/MusicProvider";
 
 /* ═══════════════════════════════════════════════════════════════
-   PIEZAS DE DARKSIDE RADIO 2.0
+   PIEZAS DE DARKSIDE SPOTLIGHT
    Con la línea de las apps de música: carátulas grandes con el título
    debajo, artistas en círculo, listas de temas limpias y el rojo de
    Darkside como color de acento. Pensadas primero para celular
@@ -182,7 +182,7 @@ function TrackRow({ track, index, onPlay, showArtist = true, numbered = false }:
           {showArtist ? (
             <>
               {slug ? (
-                <Link href={`/radio/artista/${slug}`} onClick={(e) => e.stopPropagation()} className="md:hover:text-white md:hover:underline">
+                <Link href={`/spotlight/artista/${slug}`} onClick={(e) => e.stopPropagation()} className="md:hover:text-white md:hover:underline">
                   {track.artist}
                 </Link>
               ) : (
@@ -257,7 +257,7 @@ export function ArtistCircle({ item }: { item: RadioArtist }) {
   const live = isPlaying && !!current && tracks.some((t) => t.id === current.id);
   const vars = useCoverVars(artist.avatar || artist.image);
   return (
-    <Link href={`/radio/artista/${artist.slug}`} style={vars} className="group block snap-start text-center transition active:scale-[0.97]">
+    <Link href={`/spotlight/artista/${artist.slug}`} style={vars} className="group block snap-start text-center transition active:scale-[0.97]">
       <span
         className={`relative block aspect-square rounded-full p-[3px] transition duration-300 md:group-hover:-translate-y-1 ${
           live ? "bg-gradient-to-tr from-ds-red via-[#ff5b63] to-[rgb(var(--c))]" : "bg-transparent md:group-hover:bg-[rgba(var(--c),0.6)]"
@@ -317,7 +317,7 @@ export function ReleaseCard({ release, artistName, artistSlug }: { release: Radi
       <p className="truncate text-xs text-white/50">
         {artistName ? (
           artistSlug ? (
-            <Link href={`/radio/artista/${artistSlug}`} className="md:hover:text-white md:hover:underline">
+            <Link href={`/spotlight/artista/${artistSlug}`} className="md:hover:text-white md:hover:underline">
               {artistName}
             </Link>
           ) : (

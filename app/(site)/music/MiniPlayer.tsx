@@ -18,8 +18,8 @@ export default function MiniPlayer() {
   const [copied, setCopied] = useState(false);
   const { sheetOpen } = useMusic();
   const [playerVisible, setPlayerVisible] = useState(false);
-  /* Darkside Radio 2.0 (/radio) tiene su propia barra de reproducción */
-  const inRadio = usePathname().startsWith("/radio");
+  /* Darkside Spotlight (/spotlight) tiene su propia barra de reproducción */
+  const inRadio = usePathname().startsWith("/spotlight");
 
   /* Mientras el Darkside Player de la sección Música está en pantalla, el
      mini reproductor no hace falta (serían controles repetidos) */

@@ -12,9 +12,9 @@ import Player from "./Player";
    Se abre tocando el mini reproductor; se cierra con la flecha o Esc. */
 export default function PlayerSheet() {
   const { sheetOpen: open, setSheetOpen } = useMusic();
-  /* En Darkside Radio (/radio) abre su propia pantalla "Reproduciendo" */
+  /* En Darkside Spotlight (/spotlight) abre su propia pantalla "Reproduciendo" */
   const pathname = usePathname();
-  const sheetOpen = open && !pathname.startsWith("/radio");
+  const sheetOpen = open && !pathname.startsWith("/spotlight");
 
   useEffect(() => {
     if (!sheetOpen) return;

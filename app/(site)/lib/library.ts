@@ -3,12 +3,12 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 /* ═══════════════════════════════════════════════════════════════
-   TU BIBLIOTECA EN DARKSIDE RADIO
+   TU BIBLIOTECA EN DARKSIDE SPOTLIGHT
    Los artistas que cada persona sigue. Sin cuentas ni base de datos:
    queda en el navegador (localStorage).
    ═══════════════════════════════════════════════════════════════ */
 
-const KEY = "darkside-radio:siguiendo";
+const KEY = "darkside-spotlight:siguiendo";
 const EMPTY: string[] = [];
 const listeners = new Set<() => void>();
 let cache: { raw: string | null; value: string[] } = { raw: null, value: EMPTY };

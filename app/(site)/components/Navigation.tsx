@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, Lock, Radio, Mic2, Sparkles, Users, type LucideIcon } from "lucide-react";
+import { CalendarDays, Lock, Mic2, Sparkles, Star, Users, type LucideIcon } from "lucide-react";
 
 import { requestPowerOn } from "../home/power";
 
@@ -15,8 +15,8 @@ type NavItem = { id: string; label: string; href: string; icon: LucideIcon };
 const ITEMS: NavItem[] = [
   { id: "cartelera", label: "Cartelera", href: "/#cartelera", icon: CalendarDays },
   { id: "artists", label: "Artistas", href: "/#artists", icon: Users },
-  /* Darkside Radio 2.0 vive en /radio; en la home se marca con la sección Música */
-  { id: "darkside-pick", label: "Radio", href: "/radio", icon: Radio },
+  /* Darkside Spotlight vive en /spotlight; en la home se marca con la sección Música */
+  { id: "darkside-pick", label: "Spotlight", href: "/spotlight", icon: Star },
   { id: "llamado-artistas", label: "Llamado", href: "/#llamado-artistas", icon: Mic2 },
 ];
 /* El botón del producto lo arma el layout en el servidor: antes del
@@ -87,8 +87,8 @@ export default function Navigation({ product: TU_SEMANA }: { product: ProductLin
   const showLogo = !isHome || pastHero;
   /* En celular, las fichas de artista tienen su propia barra arriba */
   const showMobileLogo = isHome && pastHero;
-  /* Darkside Radio tiene sus propias pestañas abajo en celular */
-  const inRadio = pathname.startsWith("/radio");
+  /* Darkside Spotlight tiene sus propias pestañas abajo en celular */
+  const inRadio = pathname.startsWith("/spotlight");
 
   return (
     <>
@@ -120,7 +120,7 @@ export default function Navigation({ product: TU_SEMANA }: { product: ProductLin
         <ul className="grid grid-cols-5 rounded-2xl border border-white/10 bg-black/80 p-1 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl">
           {ITEMS.map((item) => {
             const Icon = item.icon;
-            const isActive = active === item.id || (item.href === "/radio" && pathname.startsWith("/radio"));
+            const isActive = active === item.id || (item.href === "/spotlight" && pathname.startsWith("/spotlight"));
             return (
               <li key={item.id}>
                 <Link
@@ -180,7 +180,7 @@ export default function Navigation({ product: TU_SEMANA }: { product: ProductLin
 
           {ITEMS.map((item) => {
             const Icon = item.icon;
-            const isActive = active === item.id || (item.href === "/radio" && pathname.startsWith("/radio"));
+            const isActive = active === item.id || (item.href === "/spotlight" && pathname.startsWith("/spotlight"));
             return (
               <Link
                 key={item.id}

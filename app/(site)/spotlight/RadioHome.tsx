@@ -6,10 +6,11 @@ import Link from "next/link";
 import { latestReleases, radioArtists, radioGenres, radioPlaylists, radioTracks } from "../data/radio";
 import { motion } from "framer-motion";
 
+import { ArtistInvite } from "./RadioShell";
 import { ArtistCircle, PlaylistCard, PlayButton, QuickPicks, Rail, ReleaseCard, Reveal, SectionTitle, useCoverVars, useQueueState } from "./ui";
 
 /* ═══════════════════════════════════════════════════════════════
-   DARKSIDE RADIO 2.0 — INICIO
+   DARKSIDE SPOTLIGHT — INICIO
    Saludo, géneros, destacados, selección rápida, artistas,
    playlists y nuevos lanzamientos.
    ═══════════════════════════════════════════════════════════════ */
@@ -34,6 +35,7 @@ export default function RadioHome() {
       >
         {hello}
       </motion.h1>
+      <p className="mt-1 text-sm text-white/55 md:text-base">Artistas que tenés que escuchar, elegidos por Darkside.</p>
 
       {/* Géneros (chips) */}
       <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
@@ -41,7 +43,7 @@ export default function RadioHome() {
         {radioGenres.map((g) => (
           <Link
             key={g}
-            href={`/radio/buscar?genero=${encodeURIComponent(g)}`}
+            href={`/spotlight/buscar?genero=${encodeURIComponent(g)}`}
             className="shrink-0 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white/90 transition active:bg-white/20 md:hover:bg-white/20"
           >
             {g}
@@ -61,7 +63,7 @@ export default function RadioHome() {
       </Reveal>
 
       <Reveal className="mt-10">
-        <SectionTitle title="Artistas de Darkside" href="/radio/biblioteca" />
+        <SectionTitle title="Artistas de Darkside" href="/spotlight/biblioteca" />
         <Rail kind="circle">
           {radioArtists.map((a) => (
             <ArtistCircle key={a.artist.slug} item={a} />
@@ -91,6 +93,10 @@ export default function RadioHome() {
           ))}
         </Rail>
       </Reveal>
+
+      <Reveal className="mt-12">
+        <ArtistInvite />
+      </Reveal>
     </div>
   );
 }
@@ -111,7 +117,7 @@ function Featured() {
       {withNews.map((a) => (
         <FeaturedCard
           key={a.artist.slug}
-          href={`/radio/artista/${a.artist.slug}`}
+          href={`/spotlight/artista/${a.artist.slug}`}
           image={a.artist.image}
           label={`Nuevo ${a.releases[0].type === "Album" ? "álbum" : a.releases[0].type}`}
           title={a.releases[0].title}

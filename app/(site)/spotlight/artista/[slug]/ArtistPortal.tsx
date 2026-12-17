@@ -23,7 +23,7 @@ import { ArtistCircle, FollowButton, PlayButton, Rail, ReleaseCard, Reveal, Sect
 
 export default function ArtistPortal({ slug }: { slug: string }) {
   const item = getRadioArtist(slug)!;
-  const { artist, displayName, tracks, releases, genres, freq } = item;
+  const { artist, displayName, tracks, releases, genres } = item;
   const [copied, setCopied] = useState(false);
 
   /* El color del artista (de su foto) tiñe la página. --mix es ese color
@@ -63,9 +63,9 @@ export default function ArtistPortal({ slug }: { slug: string }) {
 
   const share = async () => {
     const result = await shareLink({
-      title: `${displayName} — Darkside Radio`,
-      text: `Escuchá a ${displayName} en Darkside Radio`,
-      path: `/radio/artista/${slug}`,
+      title: `${displayName} — Darkside Spotlight`,
+      text: `Escuchá a ${displayName} en Darkside Spotlight`,
+      path: `/spotlight/artista/${slug}`,
     });
     if (result === "copied") {
       setCopied(true);
@@ -127,9 +127,6 @@ export default function ArtistPortal({ slug }: { slug: string }) {
         <button onClick={share} aria-label="Compartir" className="flex h-10 min-w-10 items-center justify-center rounded-full text-white/70 active:bg-white/10 md:hover:text-white">
           {copied ? <span className="text-xs font-medium text-ds-red-soft">Copiado</span> : <Share2 size={20} />}
         </button>
-        <span className="ml-auto rounded-full border border-white/15 px-2.5 py-1 text-[11px] font-medium text-white/60" title="Su frecuencia en Darkside Radio">
-          {freq} FM
-        </span>
       </div>
       <p className="mt-3 text-sm text-white/55">{genres.join(" · ")}</p>
 
@@ -141,7 +138,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
               <TrackList tracks={tracks} showArtist={false} numbered />
             ) : (
               <p className="rounded-xl bg-white/[0.06] p-4 text-sm text-white/60">
-                Todavía no hay temas de {displayName} en Darkside Radio.{embed ? " Escuchalo completo en Spotify, acá abajo." : ""}
+                Todavía no hay temas de {displayName} en Darkside Spotlight.{embed ? " Escuchalo completo en Spotify, acá abajo." : ""}
               </p>
             )}
           </Reveal>
@@ -284,7 +281,7 @@ function SpotifyEmbed({ src, name }: { src: string; name: string }) {
           <FaSpotify size={32} className="shrink-0 text-[#1DB954]" />
           <span>
             <span className="block font-semibold">Abrir el reproductor de Spotify</span>
-            <span className="block text-sm text-white/55">Toda la música de {name}, sin salir de Darkside Radio</span>
+            <span className="block text-sm text-white/55">Toda la música de {name}, sin salir de Darkside Spotlight</span>
           </span>
         </button>
       )}

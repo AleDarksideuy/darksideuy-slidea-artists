@@ -20,7 +20,7 @@ type MusicContextValue = {
   audio: React.RefObject<HTMLAudioElement | null>;
   /* Analizador de frecuencias (null hasta el primer play, o si el navegador no lo permite) */
   analyser: React.RefObject<AnalyserNode | null>;
-  /* Para Darkside Radio: contexto de audio (estática), volumen del tema
+  /* Para Darkside Spotlight: contexto de audio (estática), volumen del tema
      y sintonizar un tema desde un buen momento (no desde la intro) */
   getAudioContext: () => AudioContext | null;
   setTrackVolume: (volume: number) => void;
@@ -29,7 +29,7 @@ type MusicContextValue = {
   sheetOpen: boolean;
   setSheetOpen: (open: boolean) => void;
   toggle: (id?: string) => void;
-  /* Darkside Radio 2.0: reproducir una lista (un artista, un género…).
+  /* Darkside Spotlight: reproducir una lista (un artista, un género…).
      Siguiente / anterior recorren esa lista en vez de todos los temas. */
   playQueue: (ids: string[], startId?: string) => void;
   queueIds: string[] | null;

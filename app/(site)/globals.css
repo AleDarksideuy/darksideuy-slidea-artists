@@ -68,7 +68,7 @@ html[data-power="off"] .site-bg-photo {
   opacity: 0.03;
 }
 
-/* Estática de radio sobre la portada (Darkside Radio): ruido que salta */
+/* Estática de radio sobre la portada (Darkside Spotlight): ruido que salta */
 @keyframes radio-static {
   0% { background-position: 0 0; }
   25% { background-position: -40px 20px; }
@@ -372,7 +372,7 @@ html[data-power="off"] .site-bg-photo {
   }
 }
 
-/* ═══ Darkside Radio 2.0 ═══ */
+/* ═══ Darkside Spotlight ═══ */
 
 /* Ecualizador del tema que suena */
 @keyframes radio-eq {
