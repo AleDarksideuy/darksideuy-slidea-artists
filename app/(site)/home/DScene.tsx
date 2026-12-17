@@ -21,17 +21,18 @@ import {
 } from "three";
 
 import type { Quality } from "../lib/device";
-import { drawCity } from "./dCity";
+import { drawMosaic, mosaicCanvas } from "./dMosaic";
 import { MONOGRAM, MONOGRAM_ASPECT } from "./monogram";
 
 /* ═══════════════════════════════════════════════════════════════
    LA D EN 3D
    El monograma de Darkside extruido (trazado desde LOGO1.png).
    Estética de logo de videojuego de mundo abierto: la cara de la D
-   lleva adentro una ciudad de noche (dCity.ts) y el borde es metal
-   claro, que se lee como el contorno del logo.
-   Apagada: la ciudad casi no se ve, con una luz roja que la recorre.
-   Al encender: da un giro y la ciudad se ilumina.
+   lleva adentro un mosaico de fotos del SkatePark Underfest
+   (dMosaic.ts) y el borde es metal claro, que se lee como el contorno
+   del logo.
+   Apagada: las fotos casi no se ven, con una luz roja que la recorre.
+   Al encender: da un giro y las fotos se iluminan.
    Escrita con three.js directo (solo las piezas que usa) para que el
    celular descargue y procese lo mínimo.
    ═══════════════════════════════════════════════════════════════ */
@@ -104,19 +105,25 @@ export default function DScene({ on, visible, quality, onReady, onContextLost, o
     });
     geometry.center();
 
-    /* Cara: la ciudad. Las coordenadas de la letra van de -0.3965 a
-       0.3965 (ancho) y de -0.5 a 0.5 (alto): se llevan a 0–1. */
-    const city = new CanvasTexture(drawCity(quality === "low" ? 640 : 1024));
-    city.colorSpace = SRGBColorSpace;
-    city.wrapS = city.wrapT = ClampToEdgeWrapping;
-    city.repeat.set(1 / MONOGRAM_ASPECT, 1);
-    city.offset.set(0.5, 0.5);
-    city.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    /* Cara: el mosaico de fotos. Las coordenadas de la letra van de
+       -0.3965 a 0.3965 (ancho) y de -0.5 a 0.5 (alto): se llevan a 0–1.
+       Arranca oscuro y las fotos aparecen cuando terminan de cargar. */
+    const mosaic = mosaicCanvas(quality === "low" ? 640 : 1024);
+    const photos = new CanvasTexture(mosaic);
+    let disposed = false;
+    drawMosaic(mosaic, quality === "low" ? 384 : 640).then((ok) => {
+      if (ok && !disposed) photos.needsUpdate = true;
+    });
+    photos.colorSpace = SRGBColorSpace;
+    photos.wrapS = photos.wrapT = ClampToEdgeWrapping;
+    photos.repeat.set(1 / MONOGRAM_ASPECT, 1);
+    photos.offset.set(0.5, 0.5);
+    photos.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
     const face = new MeshStandardMaterial({
       color: 0xffffff,
-      map: city,
+      map: photos,
       emissive: 0xffffff,
-      emissiveMap: city,
+      emissiveMap: photos,
       emissiveIntensity: 0.1,
       metalness: 0.1,
       roughness: 0.75,
@@ -197,6 +204,7 @@ export default function DScene({ on, visible, quality, onReady, onContextLost, o
     frame = requestAnimationFrame(tick);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
       canvas.removeEventListener("webglcontextlost", lost);
@@ -204,7 +212,7 @@ export default function DScene({ on, visible, quality, onReady, onContextLost, o
       geometry.dispose();
       face.dispose();
       edge.dispose();
-      city.dispose();
+      photos.dispose();
       renderer.dispose();
     };
   }, [quality]);
