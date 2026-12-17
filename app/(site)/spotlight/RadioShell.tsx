@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Home, Library, Maximize2, Pause, Play, Radio, Search, SkipBack, SkipForward } from "lucide-react";
 import { FaSpotify } from "react-icons/fa";
 
-import { artistSlugForTrack, radioArtists } from "../data/radio";
+import { artistSlugForTrack, getRadioArtist, radioArtists, radioTracks } from "../data/radio";
 import { useCoverColor } from "../lib/color";
 import { useLibrary } from "../lib/library";
 import { useMusic } from "../music/MusicProvider";
@@ -33,9 +33,30 @@ const TABS = [
 export default function RadioShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isActive = (href: string) => (href === "/spotlight" ? pathname === "/spotlight" : pathname.startsWith(href));
-  const { current } = useMusic();
+  const { current, cue } = useMusic();
   /* Color ambiente: el de la portada que suena */
   const ambient = useCoverColor(current?.cover);
+
+  /* Al abrir Spotlight, el reproductor ya tiene un tema: los del
+     artista si se entra a su perfil, o uno al azar de Darkside's Pick.
+     Suena solo si el navegador lo permite (la persona ya tocó algo en el
+     sitio, p. ej. el botón "Entrar a Spotlight"); si no, queda listo y
+     el botón de play invita a tocarlo. */
+  useEffect(() => {
+    const slug = pathname.match(/^\/spotlight\/artista\/([^/]+)/)?.[1];
+    const own = slug ? getRadioArtist(slug)?.tracks ?? [] : [];
+    const list = own.length ? own : radioTracks;
+    const start = own.length ? own[0] : list[Math.floor(Math.random() * list.length)];
+    if (!start) return;
+    const activated = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive ?? false;
+    cue(
+      list.map((t) => t.id),
+      start.id,
+      activated
+    );
+    // solo al entrar a Spotlight
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="relative isolate min-h-screen bg-[#0b0b0c]" style={{ "--amb": ambient } as React.CSSProperties}>
@@ -264,6 +285,9 @@ function MiniPlayer() {
   const { now, total, progress } = useProgress();
   if (!current) return null;
   const slug = artistSlugForTrack(current.id);
+  /* Tema cargado que todavía no sonó: el play invita a tocarlo */
+  const waiting = !isPlaying && now < 0.2;
+  const invite = waiting ? "ring-4 ring-ds-red/60 motion-safe:animate-pulse" : "";
 
   return (
     <motion.div
@@ -292,7 +316,10 @@ function MiniPlayer() {
           </AnimatePresence>
           <span className="min-w-0">
             <span className="block truncate text-sm font-semibold">{current.title}</span>
-            <span className="block truncate text-xs text-white/55">{current.artist}</span>
+            <span className="block truncate text-xs text-white/55">
+              {waiting ? <span className="font-semibold text-white">Tocá play · </span> : null}
+              {current.artist}
+            </span>
           </span>
         </button>
 
@@ -302,7 +329,7 @@ function MiniPlayer() {
             <button onClick={prev} aria-label="Anterior" className="text-white/70 hover:text-white">
               <SkipBack size={20} fill="currentColor" />
             </button>
-            <button onClick={() => toggle()} aria-label={isPlaying ? "Pausar" : "Reproducir"} className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition hover:scale-105">
+            <button onClick={() => toggle()} aria-label={isPlaying ? "Pausar" : "Reproducir"} className={`flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition hover:scale-105 ${invite}`}>
               {isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" className="ml-0.5" />}
             </button>
             <button onClick={next} aria-label="Siguiente" className="text-white/70 hover:text-white">
@@ -331,7 +358,7 @@ function MiniPlayer() {
             <Maximize2 size={17} />
           </button>
           {/* celular: play y siguiente */}
-          <button onClick={() => toggle()} aria-label={isPlaying ? "Pausar" : "Reproducir"} className="flex h-10 w-10 items-center justify-center md:hidden">
+          <button onClick={() => toggle()} aria-label={isPlaying ? "Pausar" : "Reproducir"} className={`flex h-10 w-10 items-center justify-center rounded-full md:hidden ${waiting ? "bg-white text-black " + invite : ""}`}>
             {isPlaying ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}
           </button>
           <button onClick={next} aria-label="Siguiente" className="flex h-10 w-10 items-center justify-center text-white/80 md:hidden">

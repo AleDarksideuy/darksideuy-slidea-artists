@@ -32,6 +32,9 @@ type MusicContextValue = {
   /* Darkside Spotlight: reproducir una lista (un artista, un género…).
      Siguiente / anterior recorren esa lista en vez de todos los temas. */
   playQueue: (ids: string[], startId?: string) => void;
+  /* Dejar una lista lista en el reproductor; con autoplay intenta que
+     suene (el navegador solo lo deja si la persona ya tocó la página) */
+  cue: (ids: string[], startId: string, autoplay: boolean) => void;
   queueIds: string[] | null;
   next: () => void;
   prev: () => void;
@@ -136,6 +139,23 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       el.src = encodeURI(target.preview);
       el.play().catch(() => {});
       setCurrentId(target.id);
+    },
+    [ensureAnalyser]
+  );
+
+  const cue = useCallback(
+    (ids: string[], startId: string, autoplay: boolean) => {
+      const el = audio.current;
+      const list = ids.filter((id) => undergroundTracks.some((t) => t.id === id));
+      const target = undergroundTracks.find((t) => t.id === startId);
+      if (!el || !target || !list.length || el.src) return;
+      setQueueIds(list);
+      el.src = encodeURI(target.preview);
+      setCurrentId(target.id);
+      if (autoplay) {
+        ensureAnalyser();
+        el.play().catch(() => {});
+      }
     },
     [ensureAnalyser]
   );
@@ -283,13 +303,14 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       tune,
       toggle,
       playQueue,
+      cue,
       queueIds,
       next,
       prev,
       seek,
       close,
     }),
-    [current, isPlaying, sheetOpen, getAudioContext, setTrackVolume, tune, toggle, playQueue, queueIds, next, prev, seek, close]
+    [current, isPlaying, sheetOpen, getAudioContext, setTrackVolume, tune, toggle, playQueue, cue, queueIds, next, prev, seek, close]
   );
 
   return (
