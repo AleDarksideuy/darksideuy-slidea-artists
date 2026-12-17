@@ -173,7 +173,7 @@ export const LIGA_SKATERS = {
   dates: [
     { name: "Fecha 1", day: "Sábado 19 de setiembre", date: "2026-09-19", place: "Mercedes, Soriano" },
     { name: "Fecha 2", day: "Sábado 31 de octubre", date: "2026-10-31", place: "Mercedes, Soriano", tag: "Halloween" },
-    { name: "Final", day: "Diciembre", date: null, place: "Mercedes, Soriano" },
+    { name: "Final", day: "Sábado 12 de diciembre", date: "2026-12-12", place: "Mercedes, Soriano" },
   ],
   /* Tarjeta de la fecha 2: se muestra solo hasta que pasa el 31 */
   next: {
