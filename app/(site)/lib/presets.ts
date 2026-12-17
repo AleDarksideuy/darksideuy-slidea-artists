@@ -3,12 +3,13 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 /* ═══════════════════════════════════════════════════════════════
-   "SEGUIR" ARTISTAS EN DARKSIDE RADIO
-   Sin cuentas ni base de datos: se guarda en el navegador de cada
-   persona (localStorage) y arma "Tu biblioteca".
+   PRESETS DE DARKSIDE RADIO
+   Como los botones de la radio del auto: cada persona guarda sus
+   estaciones (artistas) favoritas en P1, P2, P3… Sin cuentas ni base
+   de datos: queda en el navegador (localStorage).
    ═══════════════════════════════════════════════════════════════ */
 
-const KEY = "darkside-radio:follows";
+const KEY = "darkside-radio:presets";
 const EMPTY: string[] = [];
 const listeners = new Set<() => void>();
 let cache: { raw: string | null; value: string[] } = { raw: null, value: EMPTY };
@@ -40,17 +41,21 @@ function subscribe(cb: () => void) {
   };
 }
 
-export function useFollows() {
-  const follows = useSyncExternalStore(subscribe, read, () => EMPTY);
+export function usePresets() {
+  const presets = useSyncExternalStore(subscribe, read, () => EMPTY);
 
-  const toggleFollow = useCallback((slug: string) => {
+  /* Se suma al final: el primero guardado queda en P1 */
+  const togglePreset = useCallback((slug: string) => {
     const now = read();
-    const next = now.includes(slug) ? now.filter((s) => s !== slug) : [slug, ...now];
+    const next = now.includes(slug) ? now.filter((s) => s !== slug) : [...now, slug];
     try {
       localStorage.setItem(KEY, JSON.stringify(next));
     } catch {}
     listeners.forEach((l) => l());
   }, []);
 
-  return { follows, isFollowing: (slug: string) => follows.includes(slug), toggleFollow };
+  /* Número de preset (1, 2, 3…) o 0 si no está guardado */
+  const presetNumber = (slug: string) => presets.indexOf(slug) + 1;
+
+  return { presets, presetNumber, togglePreset };
 }

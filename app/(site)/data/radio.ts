@@ -1,4 +1,5 @@
 import { artists, type Artist, type Release } from "./artists";
+import { PLAYLISTS } from "./home";
 import { undergroundTracks, type Track } from "./discover";
 import { spotlightArtists } from "./spotlight";
 
@@ -14,6 +15,8 @@ import { spotlightArtists } from "./spotlight";
      del artista (o de uno de sus proyectos, en "projects").
    · Sus lanzamientos: los "releases" de la ficha más los del
      Spotlight (data/spotlight.ts) con el mismo nombre.
+   · Cada artista es una estación con su frecuencia FM, según su
+     lugar en la lista (el que se suma, toma la siguiente libre).
    ═══════════════════════════════════════════════════════════════ */
 
 /* "B'Reshith", "B'RESHITH" y "breshith" son el mismo nombre */
@@ -42,7 +45,15 @@ export type RadioArtist = {
   tracks: Track[];
   releases: RadioRelease[];
   genres: string[];
+  /* Frecuencia de la estación, p. ej. "94.5" */
+  freq: string;
 };
+
+/* 88.1, 89.7, 91.3… hasta 105.7; después intercala (88.5, 90.1…) */
+export function stationFreq(index: number) {
+  const f = 88.1 + (index % 12) * 1.6 + Math.floor(index / 12) * 0.4;
+  return f.toFixed(1);
+}
 
 /* "ZONNO" → "Zonno"; deja como está lo que ya trae minúsculas */
 function titleCase(name: string) {
@@ -56,7 +67,7 @@ function yearOf(date?: string) {
   return date?.match(/\d{4}/)?.[0];
 }
 
-function buildArtist(artist: Artist): RadioArtist {
+function buildArtist(artist: Artist, index: number): RadioArtist {
   const names = new Set([artist.name, artist.legalName, ...(artist.projects ?? []).map((p) => p.name)].map(normalize));
 
   const tracks = undergroundTracks.filter((t) => names.has(normalize(t.artist)));
@@ -90,10 +101,10 @@ function buildArtist(artist: Artist): RadioArtist {
     .map((g) => g.trim())
     .filter(Boolean);
 
-  return { artist, displayName: titleCase(artist.name.trim()), tracks, releases, genres };
+  return { artist, displayName: titleCase(artist.name.trim()), tracks, releases, genres, freq: stationFreq(index) };
 }
 
-export const radioArtists: RadioArtist[] = artists.map(buildArtist);
+export const radioArtists: RadioArtist[] = artists.map((a, i) => buildArtist(a, i));
 
 export function getRadioArtist(slug: string) {
   return radioArtists.find((a) => a.artist.slug === slug);
@@ -106,6 +117,36 @@ export const artistSlugForTrack = (trackId: string) => trackToArtist.get(trackId
 
 /* Todos los temas que suenan en la plataforma */
 export const radioTracks = undergroundTracks;
+
+export const freqForTrack = (trackId: string) => {
+  const slug = artistSlugForTrack(trackId);
+  return slug ? getRadioArtist(slug)?.freq : undefined;
+};
+
+/* ── Playlists ──
+   Darkside's Pick (todos los temas), una "Frecuencia" por género con
+   al menos dos temas, y las que están en preparación (data/home.ts). */
+export type RadioPlaylist = {
+  id: string;
+  title: string;
+  subtitle: string;
+  tracks: Track[];
+  /* En preparación: se muestra, pero todavía no suena */
+  soon?: boolean;
+};
+
+const MIX_GENRES = ["Pop", "Rock", "Funk"];
+
+export const radioPlaylists: RadioPlaylist[] = [
+  { id: "darkside-pick", title: "Darkside's Pick", subtitle: "La selección de Darkside", tracks: undergroundTracks },
+  ...MIX_GENRES.map((g) => ({
+    id: `frecuencia-${normalize(g)}`,
+    title: `Frecuencia ${g}`,
+    subtitle: `Lo más ${g.toLowerCase()} de la radio`,
+    tracks: undergroundTracks.filter((t) => normalize(t.genre).includes(normalize(g))),
+  })).filter((p) => p.tracks.length >= 2),
+  ...PLAYLISTS.items.map((p) => ({ id: normalize(p.name), title: p.name, subtitle: p.subtitle, tracks: [], soon: true })),
+];
 
 /* Lanzamientos para la portada: Spotlight, del más nuevo al más viejo */
 export const latestReleases = spotlightArtists.map((s) => {
@@ -124,14 +165,6 @@ export const radioGenres = (() => {
   radioTracks.forEach((t) => t.genre.split("/").forEach(add));
   return [...count.keys()];
 })();
-
-/* Un color por género, para las tarjetas de "Explorar" */
-const GENRE_COLORS = ["#E50914", "#8B5CF6", "#0EA5E9", "#F59E0B", "#10B981", "#EC4899", "#6366F1", "#84CC16", "#F97316", "#14B8A6"];
-export function genreColor(genre: string) {
-  let h = 0;
-  for (const ch of genre) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return GENRE_COLORS[h % GENRE_COLORS.length];
-}
 
 /* Un artista o tema entra en un género si lo menciona */
 export const matchesGenre = (text: string, genre: string) => normalize(text).includes(normalize(genre));
