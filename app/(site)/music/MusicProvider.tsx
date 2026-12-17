@@ -29,6 +29,10 @@ type MusicContextValue = {
   sheetOpen: boolean;
   setSheetOpen: (open: boolean) => void;
   toggle: (id?: string) => void;
+  /* Darkside Radio 2.0: reproducir una lista (un artista, un género…).
+     Siguiente / anterior recorren esa lista en vez de todos los temas. */
+  playQueue: (ids: string[], startId?: string) => void;
+  queueIds: string[] | null;
   next: () => void;
   prev: () => void;
   seek: (seconds: number) => void;
@@ -51,6 +55,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [queueIds, setQueueIds] = useState<string[] | null>(null);
 
   const current = useMemo(() => undergroundTracks.find((t) => t.id === currentId) ?? null, [currentId]);
 
@@ -100,6 +105,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       const track = undergroundTracks.find((t) => t.id === target);
       if (!track) return;
       ensureAnalyser();
+      /* Un tema que no está en la lista actual vuelve a la lista general */
+      if (queueIds && !queueIds.includes(target)) setQueueIds(null);
 
       if (target === currentId && el.src) {
         if (el.paused) el.play().catch(() => {});
@@ -110,14 +117,30 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       el.play().catch(() => {});
       setCurrentId(target);
     },
-    [currentId, ensureAnalyser]
+    [currentId, ensureAnalyser, queueIds]
+  );
+
+  const playQueue = useCallback(
+    (ids: string[], startId?: string) => {
+      const el = audio.current;
+      const list = ids.filter((id) => undergroundTracks.some((t) => t.id === id));
+      const target = undergroundTracks.find((t) => t.id === (startId ?? list[0]));
+      if (!el || !target || !list.length) return;
+      ensureAnalyser();
+      setQueueIds(list);
+      el.src = encodeURI(target.preview);
+      el.play().catch(() => {});
+      setCurrentId(target.id);
+    },
+    [ensureAnalyser]
   );
 
   /* Cambiar de tema: si ya sonaba algo, el nuevo arranca solo */
   const step = useCallback(
     (dir: number) => {
-      const index = undergroundTracks.findIndex((t) => t.id === currentId);
-      const target = undergroundTracks[(index + dir + undergroundTracks.length) % undergroundTracks.length];
+      const list = queueIds ? undergroundTracks.filter((t) => queueIds.includes(t.id)) : undergroundTracks;
+      const index = list.findIndex((t) => t.id === currentId);
+      const target = list[(index + dir + list.length) % list.length];
       if (!target) return;
       const el = audio.current;
       if (!currentId || !el?.src) {
@@ -129,7 +152,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       el.play().catch(() => {});
       setCurrentId(target.id);
     },
-    [currentId, ensureAnalyser]
+    [currentId, ensureAnalyser, queueIds]
   );
 
   const next = useCallback(() => step(1), [step]);
@@ -170,6 +193,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       const track = undergroundTracks.find((t) => t.id === id);
       if (!el || !track) return;
       ensureAnalyser();
+      setQueueIds(null);
       if (id === currentId && el.src) {
         if (el.paused) el.play().catch(() => {});
         return;
@@ -222,12 +246,14 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       setTrackVolume,
       tune,
       toggle,
+      playQueue,
+      queueIds,
       next,
       prev,
       seek,
       close,
     }),
-    [current, isPlaying, sheetOpen, getAudioContext, setTrackVolume, tune, toggle, next, prev, seek, close]
+    [current, isPlaying, sheetOpen, getAudioContext, setTrackVolume, tune, toggle, playQueue, queueIds, next, prev, seek, close]
   );
 
   return (

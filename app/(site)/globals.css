@@ -371,3 +371,37 @@ html[data-power="off"] .site-bg-photo {
     transform: translateY(-0.9em) rotate(calc(var(--r, 0deg) * -6));
   }
 }
+
+/* ═══ Darkside Radio 2.0 ═══ */
+
+/* Ecualizador del tema que suena */
+@keyframes radio-eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+/* Barra de progreso del reproductor: blanca, roja al pasar el mouse */
+.radio-range {
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(to right, #fff var(--progress, 0%), rgba(255, 255, 255, 0.2) var(--progress, 0%));
+}
+.radio-range:hover {
+  background: linear-gradient(to right, #e50914 var(--progress, 0%), rgba(255, 255, 255, 0.2) var(--progress, 0%));
+}
+.radio-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #fff;
+  opacity: 0;
+}
+.radio-range:hover::-webkit-slider-thumb { opacity: 1; }
+.radio-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+}

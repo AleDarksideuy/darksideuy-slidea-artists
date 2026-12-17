@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Pause, Play, Share2, X } from "lucide-react";
 import { FaSpotify } from "react-icons/fa";
@@ -17,6 +18,8 @@ export default function MiniPlayer() {
   const [copied, setCopied] = useState(false);
   const { sheetOpen } = useMusic();
   const [playerVisible, setPlayerVisible] = useState(false);
+  /* Darkside Radio 2.0 (/radio) tiene su propia barra de reproducción */
+  const inRadio = usePathname().startsWith("/radio");
 
   /* Mientras el Darkside Player de la sección Música está en pantalla, el
      mini reproductor no hace falta (serían controles repetidos) */
@@ -56,7 +59,7 @@ export default function MiniPlayer() {
 
   return (
     <AnimatePresence>
-      {current && !sheetOpen && !playerVisible && (
+      {current && !sheetOpen && !playerVisible && !inRadio && (
         <motion.div
           role="region"
           aria-label="Reproductor"

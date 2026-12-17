@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { artists } from "./(site)/data/artists";
+import { radioArtists } from "./(site)/data/radio";
 import { PRODUCT_LAUNCHED } from "./(site)/data/proximamente";
 import { SITE } from "./(site)/data/site";
 
@@ -15,6 +16,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    { url: `${SITE.url}/radio`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    ...radioArtists.map((a) => ({
+      url: `${SITE.url}/radio/artista/${a.artist.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     ...(PRODUCT_LAUNCHED
       ? [{ url: `${SITE.url}/expediente-del-artista`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 }]

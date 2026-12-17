@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { FaSpotify, FaYoutube } from "react-icons/fa";
 
 import { spotlightArtists } from "../data/spotlight";
 import { PLAYLISTS } from "../data/home";
+import { radioArtists } from "../data/radio";
 import Radio from "../music/Radio";
 
 /* ═══════════════════════════════════════════════════════════════
@@ -32,6 +35,7 @@ export default function Musica() {
           la radio está en pantalla) */}
       <div id="darkside-player" className="mx-auto mt-10 max-w-5xl px-4 md:px-10">
         <Radio />
+        <RadioPlatformLink />
       </div>
 
       <div className="mx-auto mt-20 grid max-w-7xl gap-14 px-5 md:mt-28 md:grid-cols-[1.4fr_1fr] md:gap-16 md:px-10">
@@ -39,6 +43,33 @@ export default function Musica() {
         <Playlists />
       </div>
     </section>
+  );
+}
+
+/* Acceso a Darkside Radio 2.0 (/radio): la plataforma con el portal de
+   cada artista del programa */
+function RadioPlatformLink() {
+  const faces = radioArtists.slice(0, 5);
+  return (
+    <Link
+      href="/radio"
+      className="group mt-4 flex items-center gap-4 rounded-2xl border border-ds-red/30 bg-gradient-to-r from-ds-red/20 via-black/60 to-black/60 p-4 transition md:p-5 md:hover:border-ds-red/70"
+    >
+      <span className="flex shrink-0 -space-x-3">
+        {faces.map((a) => (
+          <span key={a.artist.slug} className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-black md:h-12 md:w-12">
+            <Image src={a.artist.avatar || a.artist.image} alt="" fill sizes="48px" className="object-cover" />
+          </span>
+        ))}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-mono text-[10px] uppercase tracking-[0.25em] text-ds-red-soft">Nuevo · Darkside Radio 2.0</span>
+        <span className="block font-display text-base font-bold uppercase leading-tight md:text-xl">
+          Entrá a la plataforma y al portal de cada artista
+        </span>
+      </span>
+      <ArrowRight className="shrink-0 transition-transform md:group-hover:translate-x-1" />
+    </Link>
   );
 }
 

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, Headphones, Lock, Mic2, Sparkles, Users, type LucideIcon } from "lucide-react";
+import { CalendarDays, Lock, Radio, Mic2, Sparkles, Users, type LucideIcon } from "lucide-react";
 
 import { requestPowerOn } from "../home/power";
 
@@ -15,7 +15,8 @@ type NavItem = { id: string; label: string; href: string; icon: LucideIcon };
 const ITEMS: NavItem[] = [
   { id: "cartelera", label: "Cartelera", href: "/#cartelera", icon: CalendarDays },
   { id: "artists", label: "Artistas", href: "/#artists", icon: Users },
-  { id: "darkside-pick", label: "Música", href: "/#darkside-pick", icon: Headphones },
+  /* Darkside Radio 2.0 vive en /radio; en la home se marca con la sección Música */
+  { id: "darkside-pick", label: "Radio", href: "/radio", icon: Radio },
   { id: "llamado-artistas", label: "Llamado", href: "/#llamado-artistas", icon: Mic2 },
 ];
 /* El botón del producto lo arma el layout en el servidor: antes del
@@ -116,12 +117,12 @@ export default function Navigation({ product: TU_SEMANA }: { product: ProductLin
         <ul className="grid grid-cols-5 rounded-2xl border border-white/10 bg-black/80 p-1 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl">
           {ITEMS.map((item) => {
             const Icon = item.icon;
-            const isActive = active === item.id;
+            const isActive = active === item.id || (item.href === "/radio" && pathname.startsWith("/radio"));
             return (
               <li key={item.id}>
                 <Link
                   href={item.href}
-                  onClick={() => isHome && requestPowerOn(item.id)}
+                  onClick={() => isHome && item.href.startsWith("/#") && requestPowerOn(item.id)}
                   aria-current={isActive ? "location" : undefined}
                   className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors ${
                     isActive ? "text-white" : "text-white/55 active:text-white"
@@ -176,12 +177,12 @@ export default function Navigation({ product: TU_SEMANA }: { product: ProductLin
 
           {ITEMS.map((item) => {
             const Icon = item.icon;
-            const isActive = active === item.id;
+            const isActive = active === item.id || (item.href === "/radio" && pathname.startsWith("/radio"));
             return (
               <Link
                 key={item.id}
                 href={item.href}
-                onClick={() => isHome && requestPowerOn(item.id)}
+                onClick={() => isHome && item.href.startsWith("/#") && requestPowerOn(item.id)}
                 aria-current={isActive ? "location" : undefined}
                 className={`group relative flex items-center gap-2 rounded-xl px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors ${
                   isActive ? "text-white" : "text-white/65 hover:text-white"
