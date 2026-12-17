@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import {
   ACESFilmicToneMapping,
   AmbientLight,
+  CanvasTexture,
+  ClampToEdgeWrapping,
   DirectionalLight,
   ExtrudeGeometry,
   Mesh,
@@ -13,18 +15,23 @@ import {
   PointLight,
   Scene,
   Shape,
+  SRGBColorSpace,
   Vector2,
   WebGLRenderer,
 } from "three";
 
 import type { Quality } from "../lib/device";
+import { drawCity } from "./dCity";
 import { MONOGRAM, MONOGRAM_ASPECT } from "./monogram";
 
 /* ═══════════════════════════════════════════════════════════════
    LA D EN 3D
    El monograma de Darkside extruido (trazado desde LOGO1.png).
-   Apagada: casi negra, con una luz roja que la recorre despacio.
-   Al encender: da un giro y se ilumina.
+   Estética de logo de videojuego de mundo abierto: la cara de la D
+   lleva adentro una ciudad de noche (dCity.ts) y el borde es metal
+   claro, que se lee como el contorno del logo.
+   Apagada: la ciudad casi no se ve, con una luz roja que la recorre.
+   Al encender: da un giro y la ciudad se ilumina.
    Escrita con three.js directo (solo las piezas que usa) para que el
    celular descargue y procese lo mínimo.
    ═══════════════════════════════════════════════════════════════ */
@@ -91,19 +98,39 @@ export default function DScene({ on, visible, quality, onReady, onContextLost, o
     const geometry = new ExtrudeGeometry(shapes, {
       depth: 0.16,
       bevelEnabled: true,
-      bevelThickness: 0.022,
-      bevelSize: 0.01,
+      bevelThickness: 0.03,
+      bevelSize: 0.014,
       bevelSegments: quality === "low" ? 1 : 4,
     });
     geometry.center();
-    const material = new MeshStandardMaterial({
-      color: 0x0d0d0f,
+
+    /* Cara: la ciudad. Las coordenadas de la letra van de -0.3965 a
+       0.3965 (ancho) y de -0.5 a 0.5 (alto): se llevan a 0–1. */
+    const city = new CanvasTexture(drawCity(quality === "low" ? 640 : 1024));
+    city.colorSpace = SRGBColorSpace;
+    city.wrapS = city.wrapT = ClampToEdgeWrapping;
+    city.repeat.set(1 / MONOGRAM_ASPECT, 1);
+    city.offset.set(0.5, 0.5);
+    city.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    const face = new MeshStandardMaterial({
+      color: 0xffffff,
+      map: city,
+      emissive: 0xffffff,
+      emissiveMap: city,
+      emissiveIntensity: 0.1,
+      metalness: 0.1,
+      roughness: 0.75,
+    });
+    /* Borde y laterales: metal claro, un poco gastado */
+    const edge = new MeshStandardMaterial({
+      color: 0xd9d2c3,
       emissive: RED,
       emissiveIntensity: 0,
-      metalness: 0.65,
-      roughness: 0.3,
+      metalness: 0.7,
+      roughness: 0.42,
     });
-    const mesh = new Mesh(geometry, material);
+    /* ExtrudeGeometry: grupo 0 = caras, grupo 1 = laterales y bisel */
+    const mesh = new Mesh(geometry, [face, edge]);
     scene.add(mesh);
 
     /* Tamaño: que la letra entre en el cuadro */
@@ -148,7 +175,8 @@ export default function DScene({ on, visible, quality, onReady, onContextLost, o
       lamp.position.set(Math.sin(t * 0.7) * 1.6, Math.cos(t * 0.9) * 1.1, 1.5);
       lamp.intensity += ((isOn ? 48 : 16) - lamp.intensity) * k;
       key.intensity += ((isOn ? 2.6 : 0.05) - key.intensity) * k;
-      material.emissiveIntensity += ((isOn ? 0.35 : 0) - material.emissiveIntensity) * k;
+      face.emissiveIntensity += ((isOn ? 0.95 : 0.1) - face.emissiveIntensity) * k;
+      edge.emissiveIntensity += ((isOn ? 0.12 : 0) - edge.emissiveIntensity) * k;
 
       let spin = 0;
       const start = live.current.spinStart;
@@ -174,7 +202,9 @@ export default function DScene({ on, visible, quality, onReady, onContextLost, o
       canvas.removeEventListener("webglcontextlost", lost);
       canvas.removeEventListener("webglcontextrestored", restored);
       geometry.dispose();
-      material.dispose();
+      face.dispose();
+      edge.dispose();
+      city.dispose();
       renderer.dispose();
     };
   }, [quality]);
