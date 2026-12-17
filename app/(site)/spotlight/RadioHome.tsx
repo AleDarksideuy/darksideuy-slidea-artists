@@ -6,6 +6,7 @@ import Link from "next/link";
 import { latestReleases, radioArtists, radioGenres, radioPlaylists, radioTracks } from "../data/radio";
 import { motion } from "framer-motion";
 
+import MonthlyPicks from "./MonthlyPicks";
 import { ArtistInvite } from "./RadioShell";
 import { ArtistCircle, PlaylistCard, PlayButton, QuickPicks, Rail, ReleaseCard, Reveal, SectionTitle, useCoverVars, useQueueState } from "./ui";
 
@@ -37,8 +38,10 @@ export default function RadioHome() {
       </motion.h1>
       <p className="mt-1 text-sm text-white/55 md:text-base">Artistas que tenés que escuchar, elegidos por Darkside.</p>
 
+      <MonthlyPicks />
+
       {/* Géneros (chips) */}
-      <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
+      <div className="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
         <span className="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">Todo</span>
         {radioGenres.map((g) => (
           <Link

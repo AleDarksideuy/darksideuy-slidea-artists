@@ -159,3 +159,27 @@ export function spotifyEmbed(url?: string) {
   const m = url?.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(artist|album|track|playlist)\/([A-Za-z0-9]+)/);
   return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` : undefined;
 }
+
+/* ── Recomendaciones del mes ──
+   La sección grande de arriba de Spotlight. Para el mes siguiente:
+   cambiar "month" y "picks" (el id de cada tema está en data/discover.ts;
+   el primero es el destacado). "note" es una línea de por qué lo
+   recomendamos. */
+export const MONTHLY = {
+  month: "Diciembre",
+  year: 2026,
+  intro: "Lo que más sonó en Darkside este mes. Cuatro artistas para descubrir.",
+  picks: [
+    { track: "zonno-06", note: "Funk para arrancar el verano: groove de principio a fin." },
+    { track: "lupretinia-04", note: "Dreampop para bajar un cambio." },
+    { track: "los-espejos-07", note: "Rock de guitarras, directo y sin vueltas." },
+    { track: "johann-heyss-09", note: "Techno para cerrar la noche." },
+  ],
+};
+
+export const monthlyPicks = MONTHLY.picks
+  .map((p) => {
+    const track = undergroundTracks.find((t) => t.id === p.track);
+    return track ? { track, note: p.note, slug: artistSlugForTrack(track.id) } : null;
+  })
+  .filter((p): p is { track: Track; note: string; slug: string | undefined } => p !== null);
