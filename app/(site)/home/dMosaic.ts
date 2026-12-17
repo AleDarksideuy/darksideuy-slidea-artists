@@ -68,8 +68,8 @@ export async function drawMosaic(canvas: HTMLCanvasElement, photoWidth: number) 
     ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, cw, ch);
   });
 
-  /* Tono Darkside: un poco de contraste, color algo lavado, sombras
-     hacia el rojo, viñeta y grano de película */
+  /* Blanco y negro con contraste, viñeta y grano de película: así los
+     colores de las fotos no compiten con el rojo de la página */
   const data = ctx.getImageData(0, 0, W, H);
   const d = data.data;
   let seed = 7;
@@ -81,30 +81,24 @@ export async function drawMosaic(canvas: HTMLCanvasElement, photoWidth: number) 
     const px = (i / 4) % W;
     const py = Math.floor(i / 4 / W);
     const lum = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
-    const shadow = Math.max(0, 1 - lum / 110);
-    let r = (d[i] * 0.8 + lum * 0.2 - 128) * 1.12 + 128 + shadow * 18;
-    let g = (d[i + 1] * 0.8 + lum * 0.2 - 128) * 1.12 + 128 - shadow * 6;
-    let b = (d[i + 2] * 0.8 + lum * 0.2 - 128) * 1.12 + 128 - shadow * 4;
     const dx = px / W - 0.5;
     const dy = py / H - 0.5;
     const vig = 1 - Math.min(0.6, (dx * dx + dy * dy) * 1.3);
     const n = (rand() - 0.5) * 22;
-    r = r * vig + n;
-    g = g * vig + n;
-    b = b * vig + n;
-    d[i] = Math.max(0, Math.min(255, r));
-    d[i + 1] = Math.max(0, Math.min(255, g));
-    d[i + 2] = Math.max(0, Math.min(255, b));
+    const v = Math.max(0, Math.min(255, ((lum - 128) * 1.18 + 128) * vig + n));
+    d[i] = v;
+    d[i + 1] = v;
+    d[i + 2] = v;
   }
   ctx.putImageData(data, 0, 0);
 
-  /* Difuminado de abajo hacia arriba: las fotos se funden en negro con
-     un toque de rojo hacia la base de la D y se ven enteras arriba */
+  /* Difuminado de abajo hacia arriba: las fotos se funden en negro
+     hacia la base de la D y se ven enteras arriba */
   const fade = ctx.createLinearGradient(0, H, 0, H * 0.3);
-  fade.addColorStop(0, "rgba(8, 4, 5, 0.97)");
-  fade.addColorStop(0.25, "rgba(20, 4, 6, 0.8)");
-  fade.addColorStop(0.6, "rgba(20, 4, 6, 0.3)");
-  fade.addColorStop(1, "rgba(20, 4, 6, 0)");
+  fade.addColorStop(0, "rgba(6, 6, 6, 0.97)");
+  fade.addColorStop(0.25, "rgba(10, 10, 10, 0.8)");
+  fade.addColorStop(0.6, "rgba(10, 10, 10, 0.3)");
+  fade.addColorStop(1, "rgba(10, 10, 10, 0)");
   ctx.fillStyle = fade;
   ctx.fillRect(0, 0, W, H);
   return true;
