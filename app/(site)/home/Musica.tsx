@@ -54,7 +54,7 @@ export default function Musica() {
             >
               Entrar a Spotlight <ArrowRight size={18} />
             </Link>
-            <Link href="#llamado-artistas" className="relative mt-3 block text-center text-sm text-white/55 md:text-left md:hover:text-white">
+            <Link href="/spotlight/postulate" className="relative mt-3 block text-center text-sm text-white/55 md:text-left md:hover:text-white">
               ¿Sos artista? <span className="font-semibold text-white/80 underline-offset-4 md:hover:underline">Sumá tu música</span>
             </Link>
           </div>

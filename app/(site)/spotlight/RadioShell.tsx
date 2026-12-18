@@ -96,7 +96,7 @@ export function ArtistInvite({ compact = false }: { compact?: boolean }) {
   if (compact) {
     return (
       <Link
-        href="/#llamado-artistas"
+        href="/spotlight/postulate"
         className="group mx-1 mt-3 block rounded-xl bg-gradient-to-br from-ds-red/25 to-white/[0.04] p-3 transition hover:from-ds-red/35"
       >
         <span className="block text-sm font-semibold">¿Sos artista?</span>
@@ -117,7 +117,7 @@ export function ArtistInvite({ compact = false }: { compact?: boolean }) {
         </p>
       </div>
       <Link
-        href="/#llamado-artistas"
+        href="/spotlight/postulate"
         className="relative mt-5 flex h-12 shrink-0 items-center justify-center rounded-full bg-white px-6 text-sm font-bold text-black transition active:scale-[0.97] md:mt-0 md:hover:scale-[1.03]"
       >
         Quiero estar en Spotlight

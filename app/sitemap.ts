@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { url: `${SITE.url}/spotlight`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE.url}/spotlight/postulate`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     ...radioArtists.map((a) => ({
       url: `${SITE.url}/spotlight/artista/${a.artist.slug}`,
       lastModified: now,
