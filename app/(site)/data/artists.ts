@@ -370,6 +370,22 @@ export const artists: Artist[] = [
       releaseDate: "Diciembre 2026",
       spotify: "https://open.spotify.com/intl-es/album/6b4C0KaX5CB5t2rNksSR8s",
     },
+    {
+      title: "Esperar",
+      type: "Single",
+      cover: "/artists/releases/Esperar_Cover.webp",
+      status: "Lanzado",
+      releaseDate: "Noviembre 2026",
+      spotify: "https://open.spotify.com/intl-es/album/0Pm1fjmXooTCt1WVXbTWWb",
+    },
+    {
+      title: "Una Vez Más",
+      type: "Single",
+      cover: "/artists/releases/Una_Vez_Mas_Cover.webp",
+      status: "Lanzado",
+      releaseDate: "Noviembre 2026",
+      spotify: "https://open.spotify.com/intl-es/album/3AWcOhkTr7tD2vruxkiaMm",
+    },
   ],
 },
 

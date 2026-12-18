@@ -255,4 +255,32 @@ export const undergroundTracks: Track[] = [
 
   },
 
+  {
+    id: "amys-band-13",
+    title: "Esperar",
+    artist: "Amy's Band",
+    cover: "/artists/releases/Esperar_Cover.webp",
+    preview: "/discover/previews/Esperar.mp3",
+    releaseDate: "2026-11-21",
+    genre: "Música Popular Uruguaya",
+    duration: "3:42",
+    spotify: "https://open.spotify.com/intl-es/track/0Rps26XzxAXeEo3pXAV8zo",
+    youtube: "",
+    soundcloud: ""
+  },
+
+  {
+    id: "amys-band-14",
+    title: "Una Vez Más",
+    artist: "Amy's Band",
+    cover: "/artists/releases/Una_Vez_Mas_Cover.webp",
+    preview: "/discover/previews/Una Vez Mas.mp3",
+    releaseDate: "2026-11-08",
+    genre: "Música Popular Uruguaya",
+    duration: "4:31",
+    spotify: "https://open.spotify.com/intl-es/track/2DAPuj4bPDUNxkHH0ViJLj",
+    youtube: "",
+    soundcloud: ""
+  },
+
 ];
