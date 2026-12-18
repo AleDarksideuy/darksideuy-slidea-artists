@@ -85,6 +85,23 @@ export interface Artist {
   projects?: Project[];
   
   releases?: Release[];
+
+  /* ── Portal en Darkside Spotlight (todo opcional) ──
+     Lo que se cargue acá aparece en /spotlight/artista/<slug>; lo que
+     no, no se muestra (no se inventa nada).
+     bio          párrafos de la biografía (si falta, se usa "description")
+     quote        una frase del artista, va destacada
+     members      integrantes de la banda: { name, role }
+     influences   artistas o estilos que lo inspiran
+     since        desde cuándo hace música, ej. "2018"
+     booking      contacto para contrataciones (mail o link); si falta,
+                  el botón lleva al formulario de contacto de Darkside */
+  bio?: string[];
+  quote?: string;
+  members?: { name: string; role?: string }[];
+  influences?: string[];
+  since?: string;
+  booking?: string;
 }
 
 

@@ -33,6 +33,10 @@ export type RadioRelease = {
   status?: Release["status"];
   spotify?: string;
   youtube?: string;
+  appleMusic?: string;
+  presave?: string;
+  date?: string;
+  description?: string;
   tracks?: string[];
 };
 
@@ -70,6 +74,10 @@ function buildArtist(artist: Artist): RadioArtist {
     status: r.status,
     spotify: r.spotify,
     youtube: r.youtube,
+    appleMusic: r.appleMusic,
+    presave: r.presave,
+    date: r.releaseDate,
+    description: r.description,
     tracks: r.tracks,
   }));
   /* Spotlight: suma lo que la ficha no tiene, y completa links/portada */
@@ -158,6 +166,15 @@ export const matchesGenre = (text: string, genre: string) => normalize(text).inc
 export function spotifyEmbed(url?: string) {
   const m = url?.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(artist|album|track|playlist)\/([A-Za-z0-9]+)/);
   return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` : undefined;
+}
+
+/* YouTube: video o playlist que se puede embeber (no canales) */
+export function youtubeEmbed(url?: string) {
+  if (!url) return undefined;
+  const list = url.match(/[?&]list=([\w-]+)/)?.[1];
+  if (list) return `https://www.youtube-nocookie.com/embed/videoseries?list=${list}`;
+  const id = url.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/)?.[1];
+  return id ? `https://www.youtube-nocookie.com/embed/${id}` : undefined;
 }
 
 /* ── Recomendaciones del mes ──
