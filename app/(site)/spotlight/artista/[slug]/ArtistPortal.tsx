@@ -38,6 +38,7 @@ import {
   type RadioRelease,
 } from "../../../data/radio";
 import { dateParts, whenLabel } from "../../../lib/cartelera";
+import InstagramPosts from "./InstagramPosts";
 import { useCoverColor } from "../../../lib/color";
 import { shareLink } from "../../../lib/share";
 import {
@@ -65,11 +66,13 @@ import {
    Artist de data/artists.ts.
    ═══════════════════════════════════════════════════════════════ */
 
-type SectionId = "musica" | "videos" | "agenda" | "sobre" | "redes";
+type SectionId =
+  "musica" | "videos" | "agenda" | "instagram" | "sobre" | "redes";
 const SECTION_LABEL: Record<SectionId, string> = {
   musica: "Música",
   videos: "Videos",
   agenda: "Agenda",
+  instagram: "Instagram",
   sobre: "Sobre",
   redes: "Redes",
 };
@@ -133,10 +136,12 @@ export default function ArtistPortal({ slug }: { slug: string }) {
   const inMonthly = monthlyPicks.some((p) => p.slug === slug);
   const projects = artist.projects ?? [];
 
+  const igPosts = artist.instagramPosts ?? [];
   const sections: SectionId[] = [
     "musica",
     ...(video || channel ? (["videos"] as const) : []),
     "agenda",
+    ...(igPosts.length ? (["instagram"] as const) : []),
     "sobre",
     ...(socials.length ? (["redes"] as const) : []),
   ];
@@ -483,6 +488,21 @@ export default function ArtistPortal({ slug }: { slug: string }) {
             </Reveal>
           </PortalSection>
         </div>
+
+        {/* ══ INSTAGRAM ══ */}
+        {igPosts.length > 0 && (
+          <PortalSection id="instagram">
+            <Reveal>
+              <SectionTitle
+                title="En Instagram"
+                subtitle={
+                  handleOf(artist.instagram ?? "", "instagram") ?? displayName
+                }
+              />
+              <InstagramPosts posts={igPosts} name={displayName} />
+            </Reveal>
+          </PortalSection>
+        )}
 
         {/* ══ SOBRE ══ */}
         <PortalSection id="sobre">

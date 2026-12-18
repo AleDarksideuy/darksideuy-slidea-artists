@@ -101,6 +101,10 @@ export interface Artist {
      "Pasó por Darkside" (trabajaron con la productora, ya no). Cuando un
      artista entra o deja de trabajar con Darkside, se cambia solo esto. */
   current?: boolean;
+
+  /* Publicaciones o reels de Instagram para su portal (links públicos,
+     el primero va destacado como "Lo último"). Se eligen a mano. */
+  instagramPosts?: string[];
   bio?: string[];
   quote?: string;
   members?: { name: string; role?: string }[];
@@ -337,6 +341,12 @@ export const artists: Artist[] = [
   {
   slug: "amys-band",
   current: true,
+  instagramPosts: [
+    "https://www.instagram.com/amysband.uy/reel/DhGn0ntzWpg/", // "Quizás mañana" sale el 20/12
+    "https://www.instagram.com/amysband.uy/p/DgxrKkdkWGa/", // anuncio de "Quizás Mañana"
+    "https://www.instagram.com/amysband.uy/p/DgnKWZfkXp-/", // salió "Nuevos Tiempos"
+    "https://www.instagram.com/amysband.uy/reel/DhDl-VTBCga/", // entrevista, parte 6
+  ],
   name: "AMY'S BAND",
   legalName: "Valeria Amy Vázquez",
   country: "Uruguay",
