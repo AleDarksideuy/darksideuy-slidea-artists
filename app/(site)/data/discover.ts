@@ -229,4 +229,30 @@ export const undergroundTracks: Track[] = [
 
   },
 
+  {
+
+    id: "amys-band-12",
+
+    title: "Nuevos Tiempos",
+
+    artist: "Amy's Band",
+
+    cover: "/artists/releases/Nuevos_Tiempos_Cover.webp",
+
+    preview: "/discover/previews/Nuevos Tiempos.mp3",
+
+    releaseDate: "2026-12-05",
+
+    genre: "Música Popular Uruguaya",
+
+    duration: "3:32",
+
+    spotify: "https://open.spotify.com/intl-es/track/1CNgPIZTT8WWK79WgXYORu",
+
+    youtube: "",
+
+    soundcloud: ""
+
+  },
+
 ];

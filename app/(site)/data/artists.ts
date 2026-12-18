@@ -344,7 +344,18 @@ export const artists: Artist[] = [
   instagram: "https://www.instagram.com/amy_sbandstudio/",
   facebook: "",
   youtube: "https://www.youtube.com/channel/UCxxOUibNVeQUC4zCT1H3duA",
-  spotify: "",
+  spotify: "https://open.spotify.com/intl-es/artist/5P0w0QjIpRH0EpkRomA6Ug",
+  releases: [
+    {
+      title: "Nuevos Tiempos",
+      type: "Single",
+      cover: "/artists/releases/Nuevos_Tiempos_Cover.webp",
+      description: "Nuevo single, ya disponible en todas las plataformas.",
+      status: "Lanzado",
+      releaseDate: "Diciembre 2026",
+      spotify: "https://open.spotify.com/intl-es/album/6b4C0KaX5CB5t2rNksSR8s",
+    },
+  ],
 },
 
   /* Vuelven el 24/11 para "Pasaron por Darkside" (habían salido en octubre).
