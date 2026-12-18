@@ -347,7 +347,7 @@ export const artists: Artist[] = [
   image: "/artists/amysband.webp",
   avatar: "/artists/amyavatar.jpg",
   heroVideo: "/artists/amys band/amysbandclip.mp4",
-  instagram: "https://www.instagram.com/amy_sbandstudio/",
+  instagram: "https://www.instagram.com/amysband.uy/",
   facebook: "",
   youtube: "https://www.youtube.com/channel/UCxxOUibNVeQUC4zCT1H3duA",
   spotify: "https://open.spotify.com/intl-es/artist/5P0w0QjIpRH0EpkRomA6Ug",
