@@ -40,7 +40,7 @@ export default function RadioSearch() {
   const searching = q.length > 0 || !!genre;
   const empty = !results.artists.length && !results.tracks.length && !results.releases.length;
   /* Una portada para cada categoría */
-  const coverFor = (g: string) => radioTracks.find((t) => matchesGenre(t.genre, g))?.cover ?? radioArtists.find((a) => matchesGenre(a.artist.category, g))?.artist.avatar;
+  const coverFor = (g: string) => radioTracks.find((t) => matchesGenre(t.genre, g))?.cover ?? radioArtists.find((a) => matchesGenre(a.artist.category, g))?.artist.image;
 
   return (
     <div className="pt-3 md:pt-2">

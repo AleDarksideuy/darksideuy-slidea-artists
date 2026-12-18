@@ -41,7 +41,7 @@ export default function Musica() {
               <span className="flex -space-x-2.5">
                 {faces.map((a) => (
                   <span key={a.artist.slug} className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-[#0b0b0c]">
-                    <Image src={a.artist.avatar || a.artist.image} alt="" fill sizes="36px" className="object-cover" />
+                    <Image src={a.artist.image} alt="" fill sizes="36px" className="object-cover" />
                   </span>
                 ))}
               </span>

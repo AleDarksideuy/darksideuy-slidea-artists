@@ -156,7 +156,7 @@ function SidebarArtists({ pathname }: { pathname: string }) {
         className={`flex items-center gap-3 rounded-lg px-2 py-1.5 transition hover:bg-white/[0.05] ${here ? "bg-white/[0.08]" : ""}`}
       >
         <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-white/5">
-          <Image src={a.artist.avatar || a.artist.image} alt="" fill sizes="36px" className="object-cover" />
+          <Image src={a.artist.image} alt="" fill sizes="36px" className="object-cover" />
         </span>
         <span className={`truncate text-sm ${here ? "font-semibold text-white" : "text-white/75"}`}>{a.displayName}</span>
       </Link>

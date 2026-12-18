@@ -191,7 +191,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
             <PlayButton ids={ids} size="sm" label={displayName} />
             <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full">
               <Image
-                src={artist.avatar || artist.image}
+                src={artist.image}
                 alt=""
                 fill
                 sizes="32px"

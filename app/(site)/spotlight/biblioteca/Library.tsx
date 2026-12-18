@@ -23,7 +23,7 @@ export default function Library() {
     <li key={a.artist.slug}>
       <Link href={`/spotlight/artista/${a.artist.slug}`} className="flex min-h-[64px] items-center gap-3 rounded-lg py-1.5 transition active:bg-white/[0.06] md:px-2 md:hover:bg-white/[0.05]">
         <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-white/5">
-          <Image src={a.artist.avatar || a.artist.image} alt="" fill sizes="56px" className="object-cover" />
+          <Image src={a.artist.image} alt="" fill sizes="56px" className="object-cover" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium">{a.displayName}</span>
