@@ -655,7 +655,17 @@ function useActiveSection(sections: SectionId[]) {
       { rootMargin: "-40% 0px -55% 0px" },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    /* arriba de la primera sección (la portada) vuelve a marcar la primera */
+    const first = els[0];
+    const onScroll = () => {
+      if (first && first.getBoundingClientRect().top > window.innerHeight * 0.4)
+        setActive(first.id.replace("portal-", "") as SectionId);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [key]);
   return [active, setActive] as const;
 }

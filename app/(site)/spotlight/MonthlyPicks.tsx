@@ -113,7 +113,7 @@ export default function MonthlyPicks() {
                       ) : (
                         <span className="block truncate text-sm text-white/65">{p.track.artist}</span>
                       )}
-                      <span className="block truncate text-xs text-white/45">{p.note}</span>
+                      <span className="line-clamp-2 block text-xs text-white/45">{p.note}</span>
                     </span>
                   </div>
                 </li>

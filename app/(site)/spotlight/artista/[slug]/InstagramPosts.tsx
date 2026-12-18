@@ -6,7 +6,8 @@ import { FaInstagram } from "react-icons/fa";
 /* ═══════════════════════════════════════════════════════════════
    PUBLICACIONES DE INSTAGRAM
    Publicaciones o reels elegidos a mano (campo instagramPosts de
-   data/artists.ts). Se insertan con el iframe oficial de Instagram,
+   data/artists.ts; se muestran hasta 3). Se insertan con el iframe
+   oficial de Instagram, sin el texto del pie (ocupan un 30 % menos) y
    sin su script: el iframe avisa su alto con un mensaje y se ajusta.
    Cada tarjeta se carga recién al acercarse a la pantalla (Instagram
    pesa y pone sus cookies). Si una publicación se borra o pasa a
@@ -28,7 +29,8 @@ export default function InstagramPosts({
 }) {
   const items = posts
     .map((url) => ({ url, post: parseInstagram(url) }))
-    .filter((p) => p.post);
+    .filter((p) => p.post)
+    .slice(0, 3);
   return (
     <div className="no-scrollbar -mx-4 grid snap-x snap-mandatory scroll-px-4 auto-cols-[86%] grid-flow-col gap-4 overflow-x-auto px-4 sm:auto-cols-[60%] md:mx-0 md:snap-none md:grid-flow-row md:grid-cols-2 md:items-start md:gap-5 md:overflow-visible md:px-0 xl:grid-cols-3">
       {items.map(({ url, post }, i) => (
@@ -112,22 +114,24 @@ function InstagramCard({
   if (gone) return null;
 
   return (
-    <div ref={box} className="relative snap-start pt-3">
-      {/* la marca se apoya sobre el borde: todas las tarjetas quedan alineadas */}
-      {featured && (
-        <p className="absolute left-4 top-0 z-10 inline-flex items-center gap-1.5 rounded-full bg-ds-red px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide shadow-[0_4px_14px_rgba(229,9,20,0.5)]">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />{" "}
-          Lo último
-        </p>
-      )}
+    <div ref={box} className="snap-start">
+      {/* la marca va arriba de la tarjeta; las demás dejan el mismo lugar
+          vacío para quedar alineadas */}
+      <p
+        aria-hidden={!featured}
+        className={`mb-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${featured ? "bg-ds-red" : "invisible"}`}
+      >
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> Lo
+        último
+      </p>
       <div className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] ring-1 ring-white/10">
         {near ? (
           <iframe
             ref={frame}
             title={`Publicación de ${name} en Instagram`}
-            src={`https://www.instagram.com/${kind}/${id}/embed/captioned/`}
+            src={`https://www.instagram.com/${kind}/${id}/embed/`}
             className="block w-full border-0 transition-[height] duration-300"
-            style={{ height: height ?? 640 }}
+            style={{ height: height ?? 592 }}
             scrolling="no"
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
           />
@@ -136,7 +140,7 @@ function InstagramCard({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-[640px] flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white"
+            className="flex h-[592px] flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white"
           >
             <FaInstagram size={40} />
             <span className="text-sm font-semibold">Ver en Instagram</span>

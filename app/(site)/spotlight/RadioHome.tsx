@@ -41,9 +41,10 @@ function NowInDarkside({ item }: { item: RadioArtist }) {
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> Hoy en Darkside
           </span>
           <p className="mt-2 truncate font-display text-[clamp(1.9rem,8vw,3rem)] font-bold leading-none">{displayName}</p>
-          <p className="mt-1.5 truncate text-sm text-white/70">
-            {[genres.join(" · "), latest ? `Nuevo: ${latest.title}` : ""].filter(Boolean).join(" — ")}
-          </p>
+          <p className="mt-1.5 truncate text-sm text-white/70">{genres.join(" · ")}</p>
+          {latest && (
+            <p className="mt-0.5 truncate text-sm font-semibold text-white">Nuevo: {latest.title}</p>
+          )}
         </div>
         {tracks.length > 0 && (
           <div className="relative z-20 shrink-0">
