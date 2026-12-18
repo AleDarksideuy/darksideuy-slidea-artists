@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { latestReleases, radioArtists, radioGenres, radioPlaylists, radioTracks } from "../data/radio";
+import { currentArtists, latestReleases, pastArtists, radioArtists, radioGenres, radioPlaylists, radioTracks, type RadioArtist } from "../data/radio";
 import { motion } from "framer-motion";
 
 import MonthlyPicks from "./MonthlyPicks";
@@ -15,6 +15,45 @@ import { ArtistCircle, PlaylistCard, PlayButton, QuickPicks, Rail, ReleaseCard, 
    Saludo, géneros, destacados, selección rápida, artistas,
    playlists y nuevos lanzamientos.
    ═══════════════════════════════════════════════════════════════ */
+
+/* Artista que trabaja hoy con Darkside: tarjeta grande con su foto,
+   lo último que sacó y play */
+function NowInDarkside({ item }: { item: RadioArtist }) {
+  const { artist, displayName, tracks, releases, genres } = item;
+  const vars = useCoverVars(artist.image);
+  const latest = releases[0];
+  return (
+    <div style={vars} className="group relative isolate overflow-hidden rounded-3xl bg-[rgba(var(--c),0.25)]">
+      <Link href={`/spotlight/artista/${artist.slug}`} aria-label={`Ver a ${displayName}`} className="absolute inset-0 z-10" />
+      <div className="relative aspect-[16/10] w-full sm:aspect-[16/9]">
+        <Image
+          src={artist.image}
+          alt=""
+          fill
+          sizes="(max-width: 768px) 100vw, 40rem"
+          className="radio-kenburns object-cover object-[center_30%] transition duration-700 md:group-hover:scale-105"
+        />
+        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[rgba(11,11,12,0.95)] via-[rgba(11,11,12,0.35)] to-transparent" />
+      </div>
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 md:p-6">
+        <div className="min-w-0">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-ds-red px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> Hoy en Darkside
+          </span>
+          <p className="mt-2 truncate font-display text-[clamp(1.9rem,8vw,3rem)] font-bold leading-none">{displayName}</p>
+          <p className="mt-1.5 truncate text-sm text-white/70">
+            {[genres.join(" · "), latest ? `Nuevo: ${latest.title}` : ""].filter(Boolean).join(" — ")}
+          </p>
+        </div>
+        {tracks.length > 0 && (
+          <div className="relative z-20 shrink-0">
+            <PlayButton ids={tracks.map((t) => t.id)} size="lg" label={displayName} />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function greeting() {
   const h = new Date().getHours();
@@ -65,10 +104,21 @@ export default function RadioHome() {
         <QuickPicks tracks={radioTracks} />
       </Reveal>
 
+      {currentArtists.length > 0 && (
+        <Reveal className="mt-10">
+          <SectionTitle subtitle="Trabajan hoy con nosotros" title="En Darkside" />
+          <div className="grid gap-4 md:grid-cols-2">
+            {currentArtists.map((a) => (
+              <NowInDarkside key={a.artist.slug} item={a} />
+            ))}
+          </div>
+        </Reveal>
+      )}
+
       <Reveal className="mt-10">
-        <SectionTitle title="Artistas de Darkside" href="/spotlight/biblioteca" />
+        <SectionTitle subtitle="Artistas que trabajaron con nosotros" title="Pasaron por Darkside" href="/spotlight/biblioteca" />
         <Rail kind="circle">
-          {radioArtists.map((a) => (
+          {pastArtists.map((a) => (
             <ArtistCircle key={a.artist.slug} item={a} />
           ))}
         </Rail>

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
-import { radioArtists, radioPlaylists } from "../../data/radio";
+import { radioArtists, radioPlaylists, statusLabel } from "../../data/radio";
 import { useLibrary } from "../../lib/library";
 import { PlaylistCard, Rail, Reveal, SectionTitle } from "../ui";
 
@@ -27,7 +27,9 @@ export default function Library() {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium">{a.displayName}</span>
-          <span className="block truncate text-[13px] text-white/50">Artista · {a.artist.city}</span>
+          <span className="block truncate text-[13px] text-white/50">
+            <span className={a.current ? "text-ds-red-soft" : ""}>{statusLabel(a.current)}</span> · {a.artist.city}
+          </span>
         </span>
         <ChevronRight size={18} className="shrink-0 text-white/30" />
       </Link>
@@ -58,9 +60,16 @@ export default function Library() {
         </Rail>
       </Reveal>
 
+      {rest.some((a) => a.current) && (
+        <Reveal className="mt-10">
+          <SectionTitle subtitle="Trabajan hoy con nosotros" title="En Darkside" />
+          <ul className="md:grid md:grid-cols-2 md:gap-x-6">{rest.filter((a) => a.current).map(row)}</ul>
+        </Reveal>
+      )}
+
       <Reveal className="mt-10">
-        <SectionTitle title="Todos los artistas" />
-        <ul className="md:grid md:grid-cols-2 md:gap-x-6">{rest.map(row)}</ul>
+        <SectionTitle subtitle="Artistas que trabajaron con nosotros" title="Pasaron por Darkside" />
+        <ul className="md:grid md:grid-cols-2 md:gap-x-6">{rest.filter((a) => !a.current).map(row)}</ul>
       </Reveal>
     </div>
   );

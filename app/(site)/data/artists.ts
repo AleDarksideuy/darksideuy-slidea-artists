@@ -96,6 +96,11 @@ export interface Artist {
      since        desde cuándo hace música, ej. "2018"
      booking      contacto para contrataciones (mail o link); si falta,
                   el botón lleva al formulario de contacto de Darkside */
+
+  /* true = trabaja HOY con Darkside. Los demás se muestran como
+     "Pasó por Darkside" (trabajaron con la productora, ya no). Cuando un
+     artista entra o deja de trabajar con Darkside, se cambia solo esto. */
+  current?: boolean;
   bio?: string[];
   quote?: string;
   members?: { name: string; role?: string }[];
@@ -331,6 +336,7 @@ export const artists: Artist[] = [
 
   {
   slug: "amys-band",
+  current: true,
   name: "AMY'S BAND",
   legalName: "Valeria Amy Vázquez",
   country: "Uruguay",

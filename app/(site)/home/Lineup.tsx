@@ -10,7 +10,8 @@ import { shareLink } from "../lib/share";
 
 /* Quiénes aparecen en el lineup de la home (Zonno conserva su ficha, pero no va acá) */
 const HIDDEN = new Set(["zonno"]);
-const lineup = artists.filter((a) => !HIDDEN.has(a.slug));
+/* Los que trabajan hoy con Darkside (current) van primero y llevan su marca */
+const lineup = artists.filter((a) => !HIDDEN.has(a.slug)).sort((a, b) => Number(!!b.current) - Number(!!a.current));
 
 /* Lo último que publicó (o lo próximo que viene) */
 export function latestRelease(artist: Artist) {
@@ -78,7 +79,7 @@ export default function Lineup() {
             </h2>
           </div>
           <p className="hidden max-w-xs text-sm text-white/55 md:block">
-            Artistas que trabajaron con Darkside. Entrá a cada ficha para conocer su música.
+            Artistas que trabajan y trabajaron con Darkside. Entrá a cada ficha para conocer su música.
           </p>
         </header>
 
@@ -101,6 +102,11 @@ export default function Lineup() {
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
 
               <div className="absolute inset-x-0 bottom-0 p-5 md:p-8">
+                {artist.current && (
+                  <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-ds-red px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> Hoy en Darkside
+                  </span>
+                )}
                 <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/60">
                   DS-{String(active + 1).padStart(2, "0")} · {artist.city}, {artist.country}
                 </p>
@@ -159,6 +165,11 @@ export default function Lineup() {
                     >
                       {a.name}
                     </span>
+                    {a.current && (
+                      <span className="shrink-0 self-center rounded-full border border-ds-red/60 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-ds-red-soft md:text-[10px]">
+                        Hoy
+                      </span>
+                    )}
                   </button>
                 </li>
               );

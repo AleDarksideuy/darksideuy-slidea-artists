@@ -8,7 +8,7 @@ import { Check, ChevronRight, Lock, Pause, Play, Plus } from "lucide-react";
 import { FaSpotify, FaYoutube } from "react-icons/fa";
 
 import type { Track } from "../data/discover";
-import { artistSlugForTrack, type RadioArtist, type RadioPlaylist, type RadioRelease } from "../data/radio";
+import { artistSlugForTrack, statusLabel, type RadioArtist, type RadioPlaylist, type RadioRelease } from "../data/radio";
 import { useCoverColor } from "../lib/color";
 import { useLibrary } from "../lib/library";
 import { useMusic } from "../music/MusicProvider";
@@ -274,7 +274,10 @@ export function ArtistCircle({ item }: { item: RadioArtist }) {
         )}
       </span>
       <span className="mt-2 block truncate text-sm font-semibold">{displayName}</span>
-      <span className="block truncate text-xs text-white/50">{live ? "Sonando ahora" : "Artista"}</span>
+      <span className={`block truncate text-xs ${item.current && !live ? "font-medium text-ds-red-soft" : "text-white/50"}`}>
+        {/* la marca roja solo para quien trabaja hoy con Darkside; el resto, su ciudad */}
+        {live ? "Sonando ahora" : item.current ? statusLabel(true) : titleCaseCity(artist.city)}
+      </span>
     </Link>
   );
 }
@@ -396,4 +399,10 @@ export function FollowButton({ slug, name }: { slug: string; name: string }) {
       {on ? "Siguiendo" : "Seguir"}
     </button>
   );
+}
+
+/* "PAYSANDÚ" → "Paysandú"; deja como está lo que ya trae minúsculas */
+function titleCaseCity(s: string) {
+  if (s !== s.toUpperCase()) return s;
+  return s.toLowerCase().replace(/(^|[\s/-])(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toUpperCase());
 }

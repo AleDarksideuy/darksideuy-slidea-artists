@@ -7,6 +7,7 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   BadgeCheck,
+  History,
   CalendarDays,
   ListMusic,
   Mail,
@@ -242,10 +243,16 @@ export default function ArtistPortal({ slug }: { slug: string }) {
           className="absolute inset-x-0 bottom-0 px-4 pb-4 md:px-8 md:pb-6"
         >
           <p className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide backdrop-blur-md">
-              <BadgeCheck size={14} className="text-ds-red-soft" /> Artista
-              Darkside
-            </span>
+            {item.current ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide backdrop-blur-md">
+                <BadgeCheck size={14} className="text-ds-red-soft" /> Artista
+                Darkside
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white/75 backdrop-blur-md">
+                <History size={13} /> Pasó por Darkside
+              </span>
+            )}
             {inMonthly && (
               <span className="inline-flex items-center gap-1 rounded-full bg-ds-red px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide">
                 <Sparkles size={13} /> Recomendado en{" "}
@@ -583,14 +590,17 @@ export default function ArtistPortal({ slug }: { slug: string }) {
           </PortalSection>
         )}
 
-        {/* ── Contratar ── */}
-        <Reveal className="mt-12">
-          <Booking
-            name={displayName}
-            booking={artist.booking}
-            image={artist.image}
-          />
-        </Reveal>
+        {/* ── Contratar: solo quien trabaja hoy con Darkside (o tiene su
+            propio contacto cargado) ── */}
+        {(item.current || artist.booking) && (
+          <Reveal className="mt-12">
+            <Booking
+              name={displayName}
+              booking={artist.booking}
+              image={artist.image}
+            />
+          </Reveal>
+        )}
 
         <Reveal className="mt-12">
           <SectionTitle title="Artistas parecidos" />
@@ -952,6 +962,14 @@ function About({
     },
     { label: "Género", value: genres.join(" · ") },
     ...(artist.since ? [{ label: "Desde", value: artist.since }] : []),
+    {
+      label: "Darkside",
+      value: item.current ? (
+        <span className="text-ds-red-soft">Trabaja con Darkside</span>
+      ) : (
+        "Trabajó con Darkside"
+      ),
+    },
   ];
 
   return (
@@ -997,7 +1015,9 @@ function About({
               ))
             ) : (
               <span className="block text-[15px] leading-relaxed text-white/75">
-                {displayName} es parte de los artistas de Darkside UY.{" "}
+                {item.current
+                  ? `${displayName} trabaja con Darkside UY.`
+                  : `${displayName} trabajó con Darkside UY.`}{" "}
                 {genres.join(", ")} desde {titleCase(artist.city)}, {country}.
               </span>
             )}

@@ -47,6 +47,8 @@ export type RadioArtist = {
   tracks: Track[];
   releases: RadioRelease[];
   genres: string[];
+  /* trabaja hoy con Darkside (los demás "pasaron por Darkside") */
+  current: boolean;
 };
 
 /* "ZONNO" → "Zonno"; deja como está lo que ya trae minúsculas */
@@ -99,10 +101,16 @@ function buildArtist(artist: Artist): RadioArtist {
     .map((g) => g.trim())
     .filter(Boolean);
 
-  return { artist, displayName: titleCase(artist.name.trim()), tracks, releases, genres };
+  return { artist, displayName: titleCase(artist.name.trim()), tracks, releases, genres, current: !!artist.current };
 }
 
-export const radioArtists: RadioArtist[] = artists.map(buildArtist);
+/* Los que trabajan hoy con Darkside van primero */
+export const radioArtists: RadioArtist[] = artists.map(buildArtist).sort((a, b) => Number(b.current) - Number(a.current));
+export const currentArtists = radioArtists.filter((a) => a.current);
+export const pastArtists = radioArtists.filter((a) => !a.current);
+
+/* Cómo se nombra la relación con Darkside */
+export const statusLabel = (current: boolean) => (current ? "Artista Darkside" : "Pasó por Darkside");
 
 export function getRadioArtist(slug: string) {
   return radioArtists.find((a) => a.artist.slug === slug);

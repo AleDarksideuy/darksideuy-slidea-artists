@@ -71,7 +71,7 @@ export default function ArtistProfile({ artist }: { artist: Artist }) {
 
         <div className="relative z-10 -mt-24 px-5 md:mt-0 md:px-0 md:pb-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-ds-red-soft">
-            DS-{String(index + 1).padStart(2, "0")} · Artista Darkside
+            DS-{String(index + 1).padStart(2, "0")} · {artist.current ? "Artista Darkside" : "Pasó por Darkside"}
           </p>
           <h1 className="mt-2 font-display text-[clamp(2.8rem,13vw,7rem)] font-bold uppercase leading-[0.88]">{artist.name}</h1>
           {artist.legalName && artist.legalName.trim().toLowerCase() !== artist.name.trim().toLowerCase() && (
