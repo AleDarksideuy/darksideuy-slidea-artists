@@ -38,6 +38,7 @@ import {
   type RadioRelease,
 } from "../../../data/radio";
 import { dateParts, whenLabel } from "../../../lib/cartelera";
+import HeroClip from "./HeroClip";
 import InstagramPosts from "./InstagramPosts";
 import { Batea, Setlist } from "./MusicCrate";
 import { useCoverColor } from "../../../lib/color";
@@ -238,6 +239,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
               className="object-cover object-[center_30%]"
             />
           </motion.div>
+          <HeroClip src={artist.heroVideo} />
           {/* termina en el color del artista */}
           <div
             aria-hidden
@@ -1023,17 +1025,14 @@ function About({
             </footer>
           </blockquote>
         )}
-        <Link
-          href={`/artists/${artist.slug}`}
-          className="group block overflow-hidden rounded-2xl bg-white/[0.06]"
-        >
+        <div className="overflow-hidden rounded-2xl bg-white/[0.06]">
           <span className="relative block aspect-[16/9]">
             <Image
               src={artist.image}
               alt={displayName}
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover transition duration-500 md:group-hover:scale-105"
+              className="object-cover"
             />
             <span
               aria-hidden
@@ -1058,11 +1057,8 @@ function About({
                 {genres.join(", ")} desde {titleCase(artist.city)}, {country}.
               </span>
             )}
-            <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold">
-              Ver ficha completa <ArrowUpRight size={15} />
-            </span>
           </span>
-        </Link>
+        </div>
       </div>
 
       <div className="flex min-w-0 flex-col gap-4">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getRadioArtist, radioArtists } from "../../../data/radio";
+import { ArtistJsonLd } from "../../../components/JsonLd";
 import ArtistPortal from "./ArtistPortal";
 
 /* Un portal por artista del programa, generado de antemano */
@@ -27,6 +28,12 @@ export async function generateMetadata({ params }: PageProps<"/spotlight/artista
 
 export default async function ArtistPortalPage({ params }: PageProps<"/spotlight/artista/[slug]">) {
   const { slug } = await params;
-  if (!getRadioArtist(slug)) notFound();
-  return <ArtistPortal slug={slug} />;
+  const item = getRadioArtist(slug);
+  if (!item) notFound();
+  return (
+    <>
+      <ArtistJsonLd artist={item.artist} />
+      <ArtistPortal slug={slug} />
+    </>
+  );
 }

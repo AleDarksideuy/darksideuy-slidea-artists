@@ -56,7 +56,7 @@ export default function Lineup() {
     const result = await shareLink({
       title: `${artist.name} — Darkside UY`,
       text: `${artist.category} · ${artist.city}, ${artist.country}`,
-      path: `/artists/${artist.slug}`,
+      path: `/spotlight/artista/${artist.slug}`,
     });
     if (result === "copied") {
       setCopied(true);
@@ -120,7 +120,7 @@ export default function Lineup() {
 
                 <div className="mt-4 flex gap-2">
                   <Link
-                    href={`/artists/${artist.slug}`}
+                    href={`/spotlight/artista/${artist.slug}`}
                     className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-ds-red text-white px-5 font-display text-xs font-bold uppercase tracking-[0.16em] active:scale-[0.98] md:flex-none md:hover:brightness-110"
                   >
                     Ver artista <ArrowUpRight size={16} />

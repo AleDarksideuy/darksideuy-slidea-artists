@@ -237,7 +237,7 @@ function EventCard({ event, state }: { event: CarteleraEvent; state: EventState 
 
   const lineup = (event.artists ?? []).map((name) => {
     const artist = artists.find((a) => a.slug === name);
-    return artist ? { name: artist.name, href: `/artists/${artist.slug}` } : { name, href: null };
+    return artist ? { name: artist.name, href: `/spotlight/artista/${artist.slug}` } : { name, href: null };
   });
 
   const share = async () => {

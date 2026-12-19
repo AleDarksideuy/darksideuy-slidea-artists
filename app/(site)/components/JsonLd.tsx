@@ -59,7 +59,7 @@ function eventData(event: CarteleraEvent & { date: string }) {
   const performers = (event.artists ?? []).map((name) => {
     const artist = artists.find((a) => a.slug === name);
     return artist
-      ? { "@type": "MusicGroup", name: artist.name, url: `${SITE.url}/artists/${artist.slug}` }
+      ? { "@type": "MusicGroup", name: artist.name, url: `${SITE.url}/spotlight/artista/${artist.slug}` }
       : { "@type": "PerformingGroup", name };
   });
 
@@ -115,9 +115,9 @@ export function SiteJsonLd() {
   );
 }
 
-/* Ficha de artista: el artista, sus redes y sus lanzamientos */
+/* Portal del artista: el artista, sus redes y sus lanzamientos */
 export function ArtistJsonLd({ artist }: { artist: Artist }) {
-  const url = `${SITE.url}/artists/${artist.slug}`;
+  const url = `${SITE.url}/spotlight/artista/${artist.slug}`;
   const sameAs = [artist.instagram, artist.spotify, artist.youtube, artist.facebook].filter((v): v is string => !!v);
   const albums = (artist.releases ?? [])
     .filter((r) => r.status === "Lanzado")
