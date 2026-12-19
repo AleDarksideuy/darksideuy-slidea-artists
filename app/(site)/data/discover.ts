@@ -96,7 +96,7 @@ export const undergroundTracks: Track[] = [
 
     duration: "3:02",
 
-    spotify: "",
+    spotify: "https://open.spotify.com/intl-es/track/34FxINu9NMKgnbiB7FqML8",
 
     youtube: "",
 
@@ -121,7 +121,7 @@ export const undergroundTracks: Track[] = [
 
     duration: "3:00",
 
-    spotify: "",
+    spotify: "https://open.spotify.com/intl-es/track/3BX0JCNDgry5OgdCztExvK",
 
     youtube: "",
 
@@ -146,7 +146,7 @@ export const undergroundTracks: Track[] = [
 
     duration: "4:25",
 
-    spotify: "",
+    spotify: "https://open.spotify.com/intl-es/track/4VLbKcRWelRh13cGmulG3l",
 
     youtube: "",
 
@@ -196,7 +196,7 @@ export const undergroundTracks: Track[] = [
 
     duration: "2:44",
 
-    spotify: "",
+    spotify: "https://open.spotify.com/intl-es/track/6MMcO8eT5KA4DhOvRnQDdw",
 
     youtube: "",
 

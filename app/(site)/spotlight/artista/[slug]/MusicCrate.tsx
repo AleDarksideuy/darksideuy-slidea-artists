@@ -64,10 +64,12 @@ export function Setlist({
       : (release?.tracks ?? []).map((title, i) => ({ key: `${i}-${title}`, title, spotify: release?.spotify }));
   if (!rows.length) return null;
 
-  const from = picks.length
+  const from = picks.some((p) => p.by)
     ? "Selección de sus proyectos"
     : tracks.length
       ? null
+      : picks.length
+        ? "Selección de su Spotify"
       : release
         ? `Del disco “${release.title}”`
         : null;

@@ -188,6 +188,13 @@ export const artists: Artist[] = [
 
   {
     slug: "zonno",
+    /* Selección de su Spotify para el Setlist (diciembre 2026) */
+    spotifyPicks: [
+      { title: "No da", duration: "3:02", spotify: "https://open.spotify.com/intl-es/track/4M6MwpnCZpjl3yYEP7QGxu" },
+      { title: "TE ESPERO", duration: "3:38", spotify: "https://open.spotify.com/intl-es/track/4SPeMjxyiWPKchFxxQhQxK" },
+      { title: "OTRA VEZ EN LA LUNA", duration: "3:51", spotify: "https://open.spotify.com/intl-es/track/32dJNJ22edRbeSrdscB4Dq" },
+      { title: "SI PARA BUSCARTE", duration: "3:20", spotify: "https://open.spotify.com/intl-es/track/6X9TAX0Rfz5Oarvxi82JqK" },
+    ],
     name: "ZONNO",
     legalName: " Zonno",
     country: "Uruguay",
@@ -200,7 +207,7 @@ export const artists: Artist[] = [
     heroVideo: "/artists/zonno/zonnoclip.mp4",
     instagram: "https://www.instagram.com/zonnobanda/",
     youtube: "https://www.youtube.com/@zonnobanda",
-    spotify: "https://open.spotify.com/intl-es/track/1AKc89yAyiN4prGhTUMvQv?nd=1&dlsi=3a65f028d2714121&autoplay_ok=1",
+    spotify: "https://open.spotify.com/intl-es/artist/1xamWQ8W4EaJKACaFKtwEl",
     facebook: "",
       releases: [
   {
@@ -239,6 +246,13 @@ export const artists: Artist[] = [
 
   {
     slug: "lupretinia",
+    /* Selección de su Spotify para el Setlist (diciembre 2026) */
+    spotifyPicks: [
+      { title: "JOANIC", duration: "2:51", spotify: "https://open.spotify.com/intl-es/track/3uTFXyEXsDEfMDEXV6ACFR" },
+      { title: "Origami", duration: "3:15", spotify: "https://open.spotify.com/intl-es/track/12hGptLudKv6PJfJ9mNbbm" },
+      { title: "Un cigarrito (202X version)", duration: "3:06", spotify: "https://open.spotify.com/intl-es/track/3SqHpy69YIb7KQYPdvRZkI" },
+      { title: "HONDO AL MAR (202X version)", duration: "2:04", spotify: "https://open.spotify.com/intl-es/track/6gLZdYsSjZmkaxnwcy1Ej6" },
+    ],
     name: "LUPRETINIA",
     legalName: "Agustina Scelzi",
     country: "Argentina",
@@ -277,6 +291,14 @@ export const artists: Artist[] = [
 
   {
     slug: "carlin-levratto",
+    /* Selección de su Spotify para el Setlist (diciembre 2026) */
+    spotifyPicks: [
+      { title: "El Viaje", duration: "3:19", spotify: "https://open.spotify.com/intl-es/track/1lurAy9SdEGn6sMhPaZmQV" },
+      { title: "Inertes", duration: "2:58", spotify: "https://open.spotify.com/intl-es/track/2928NItsEMkbxg9hVFP34d" },
+      { title: "La otra Inés", duration: "2:24", spotify: "https://open.spotify.com/intl-es/track/7E6Sp3ahbE6vVHxwGETBz0" },
+      { title: "La Pregunta", duration: "3:24", spotify: "https://open.spotify.com/intl-es/track/2iontlxe9iHRDuddRytoFM" },
+      { title: "A Doña Nena (en vivo)", duration: "4:14", spotify: "https://open.spotify.com/intl-es/track/4eysnHXd8564sSPFrBkzi3" },
+    ],
     name: "CARLÍN LEVRATTO",
     legalName: "Carlín Levratto",
     country: "Uruguay",
@@ -314,6 +336,13 @@ export const artists: Artist[] = [
 
   {
     slug: "johann-heyss",
+    /* Selección de su Spotify para el Setlist (diciembre 2026) */
+    spotifyPicks: [
+      { title: "The Fall", duration: "4:43", spotify: "https://open.spotify.com/intl-es/track/0n25tgd6bjbYcl8fJPjSVc" },
+      { title: "Sea monster", duration: "3:17", spotify: "https://open.spotify.com/intl-es/track/5BEAUKDqpN7hEp5UWpeixS" },
+      { title: "Sea candies", duration: "3:41", spotify: "https://open.spotify.com/intl-es/track/6KkW6K5AJFla9l3ax0KIMx" },
+      { title: "Demian's kiss", duration: "5:04", spotify: "https://open.spotify.com/intl-es/track/6qAaGLnPekVe4YIrUJFZc2" },
+    ],
     name: "JOHANN HEYSS",
     legalName: "Alexandre Gomes Soares",
     country: "BRASIL",
@@ -406,6 +435,13 @@ export const artists: Artist[] = [
      Sin clip de portada: los videos pesaban 22 MB entre los tres. */
   {
     slug: "los-espejos",
+    /* Selección de su Spotify para el Setlist (diciembre 2026) */
+    spotifyPicks: [
+      { title: "Todavía Acá", duration: "3:28", spotify: "https://open.spotify.com/intl-es/track/5NNe5slEdnRMdMntE3SkHb" },
+      { title: "Alienígena", duration: "5:17", spotify: "https://open.spotify.com/intl-es/track/65EQY5uSMfWeMjnLUc51Lk" },
+      { title: "Tensión Superficial", duration: "3:30", spotify: "https://open.spotify.com/intl-es/track/7J3Xuzv2q0rGYm2Fwz0KwB" },
+      { title: "Ultramar", duration: "4:12", spotify: "https://open.spotify.com/intl-es/track/3dOBhiNFXZbXlFJ1fZ8Vm1" },
+    ],
     name: "LOS ESPEJOS",
     legalName: "Los Espejos",
     country: "Uruguay",
@@ -433,6 +469,14 @@ export const artists: Artist[] = [
   },
   {
     slug: "teo-avila",
+    /* Selección de su Spotify para el Setlist (diciembre 2026) */
+    spotifyPicks: [
+      { title: "Kirin", duration: "4:26", spotify: "https://open.spotify.com/intl-es/track/2on4NJqoGlgROCVkBpaNlC" },
+      { title: "Serendipia", duration: "3:32", spotify: "https://open.spotify.com/intl-es/track/2UNMB3LAm0ISi0CIIBnDVy" },
+      { title: "Conspiración", duration: "3:27", spotify: "https://open.spotify.com/intl-es/track/16vRvnGLoPKPEMfRMapDsG" },
+      { title: "Denuedo", duration: "2:23", spotify: "https://open.spotify.com/intl-es/track/25lHpTa0iXeyqy8EUs9qOm" },
+      { title: "Genki-Dama", duration: "7:29", spotify: "https://open.spotify.com/intl-es/track/0vFr0YhOeYk5dfLY2YRjk4" },
+    ],
     name: "TEO AVILA",
     legalName: "Teo Avila",
     country: "Argentina",
@@ -459,6 +503,14 @@ export const artists: Artist[] = [
   },
   {
     slug: "breshith",
+    /* Selección de su Spotify para el Setlist (diciembre 2026) */
+    spotifyPicks: [
+      { title: "Somos Millones", duration: "3:30", spotify: "https://open.spotify.com/intl-es/track/21OEliis7wbnkQQdW75y33" },
+      { title: "Libre (Qhispikay)", duration: "2:49", spotify: "https://open.spotify.com/intl-es/track/2jZojGOJGZXn3hD1aUM9uB" },
+      { title: "Fisura", duration: "3:18", spotify: "https://open.spotify.com/intl-es/track/1bGy6OBkc28y8mlOOhKOZi" },
+      { title: "Alborada", duration: "2:47", spotify: "https://open.spotify.com/intl-es/track/0LDofxXWdBvOXhBFEnSyXu" },
+      { title: "Cenizas", duration: "3:03", spotify: "https://open.spotify.com/intl-es/track/3i3ZmMPy8fjcoU8yJdLzT5" },
+    ],
     name: "B'RESHITH",
     legalName: "B'reshith Burstens Santome",
     country: "Perú",
@@ -485,6 +537,10 @@ export const artists: Artist[] = [
   },
   {
     slug: "sofi-carrique",
+    /* Selección de su Spotify para el Setlist (diciembre 2026) */
+    spotifyPicks: [
+      { title: "EN MIAMI", duration: "3:22", spotify: "https://open.spotify.com/intl-es/track/5DLXvs82DZRcPEvR8SDEdV" },
+    ],
     name: "SOFI CARRIQUE",
     legalName: "Sofia Carrique",
     country: "ESTADOS UNIDOS / URUGUAY",
@@ -496,7 +552,7 @@ export const artists: Artist[] = [
     avatar: "/artists/sofiavatar.jpg",
     instagram: "https://www.instagram.com/sofi.carrique/",
     youtube: "https://youtu.be/64LCJ-PppFI?si=oxh3yF1XG0jN-Xfh",
-    spotify: "https://open.spotify.com/track/12F0ivCgOcFKBON42Qkft2?si=6WJRUak6Tv2gMMgtUPNnGg",
+    spotify: "https://open.spotify.com/intl-es/artist/74FFhvGoe0oAvK2GqU2HUX",
     facebook: "",
     releases: [
       {
@@ -511,6 +567,14 @@ export const artists: Artist[] = [
   },
   {
     slug: "naz",
+    /* Selección de su Spotify para el Setlist (diciembre 2026) */
+    spotifyPicks: [
+      { title: "Agua glaciar", duration: "3:26", spotify: "https://open.spotify.com/intl-es/track/38MVLrFSso7rdQw2PoFU1i" },
+      { title: "Es tu mirar", duration: "3:49", spotify: "https://open.spotify.com/intl-es/track/4Duvu3lYFXdJlilPbSGf6L" },
+      { title: "Juli", duration: "4:24", spotify: "https://open.spotify.com/intl-es/track/6ool6VvYQ9HV6mdczlnnlV" },
+      { title: "Ojos de rio", duration: "3:10", spotify: "https://open.spotify.com/intl-es/track/7Gw49pgOkSCH0NbEnECOpL" },
+      { title: "Katarsis", duration: "2:56", spotify: "https://open.spotify.com/intl-es/track/6hnFZ5V9nUjIjRgm3PvmcR" },
+    ],
     name: "NAZ",
     legalName: "NAZ",
     country: "Uruguay",
@@ -540,6 +604,14 @@ export const artists: Artist[] = [
   },
   {
     slug: "cimarrones",
+    /* Selección de su Spotify para el Setlist (diciembre 2026) */
+    spotifyPicks: [
+      { title: "Mano arriba", duration: "3:13", spotify: "https://open.spotify.com/intl-es/track/2aFvZ7UY323CJYIEzep65P" },
+      { title: "Porfiao", duration: "3:07", spotify: "https://open.spotify.com/intl-es/track/1csaXM0339Pcmlf5z9l7ub" },
+      { title: "Maldo suena", duration: "2:58", spotify: "https://open.spotify.com/intl-es/track/2BBOo6CCKDUFJU5G2QOT0D" },
+      { title: "Prometeo", duration: "2:57", spotify: "https://open.spotify.com/intl-es/track/7mManzESeS3dllU4V6GEuD" },
+      { title: "Hasta el amanecer", duration: "3:54", spotify: "https://open.spotify.com/intl-es/track/3BM6j0bCisJ2PPxp0DxB2u" },
+    ],
     name: "CIMARRONES",
     legalName: "Cimarrones",
     country: "Uruguay",
