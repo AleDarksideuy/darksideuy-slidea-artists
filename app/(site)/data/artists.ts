@@ -105,6 +105,11 @@ export interface Artist {
   /* Hasta 3 publicaciones o reels de Instagram para su portal (links
      públicos, el primero va destacado como "Lo último"). Se eligen a mano. */
   instagramPosts?: string[];
+
+  /* Temas de Spotify para su Setlist cuando no tiene temas subidos a
+     Spotlight (por ejemplo, de sus distintos proyectos). "by" = el
+     proyecto o artista que lo firma, si no es él. */
+  spotifyPicks?: { title: string; spotify: string; by?: string; duration?: string }[];
   bio?: string[];
   quote?: string;
   members?: { name: string; role?: string }[];
@@ -153,6 +158,14 @@ export const artists: Artist[] = [
     facebook: "https://www.facebook.com/profile.php?id=100063124245171",
   },
 ],
+  /* Selección de sus tres proyectos (Spotify, diciembre 2026) */
+  spotifyPicks: [
+    { title: "Indiferencia Más", by: "Antagónica", duration: "4:17", spotify: "https://open.spotify.com/intl-es/track/6SZJ6klWBSaHlPYq8LEZa4" },
+    { title: "Shake babilón", by: "La Crisis Uruguaya", duration: "3:05", spotify: "https://open.spotify.com/intl-es/track/3sERtsc5nkufQUJrIJekTx" },
+    { title: "Sola", by: "La Casa del Dinosaurio", duration: "3:58", spotify: "https://open.spotify.com/intl-es/track/2EqprpHzKuOiDYrzrdLXPv" },
+    { title: "Es Lo Que Hay", by: "Antagónica", duration: "3:21", spotify: "https://open.spotify.com/intl-es/track/57Qg9nbKATJ87pDefQYaYP" },
+    { title: "Sociedad tilinga", by: "La Crisis Uruguaya", duration: "2:49", spotify: "https://open.spotify.com/intl-es/track/60Up7QicSauBB9cR0L4StF" },
+  ],
 },
    {
     slug: "el-asturiano",

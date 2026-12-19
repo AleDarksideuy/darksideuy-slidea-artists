@@ -32,16 +32,20 @@ type SetlistRow = {
   title: string;
   duration?: string;
   spotify?: string;
+  by?: string;
   track?: Track;
 };
 
 export function Setlist({
   tracks,
+  picks = [],
   release,
   artistSpotify,
   name,
 }: {
   tracks: Track[];
+  /* Temas elegidos en Spotify, cuando no hay temas para escuchar acá */
+  picks?: { title: string; spotify: string; by?: string; duration?: string }[];
   /* Sin temas para escuchar acá: el setlist sale de las canciones de su disco */
   release?: RadioRelease;
   artistSpotify?: string;
@@ -50,12 +54,23 @@ export function Setlist({
   const { current, isPlaying, playQueue, toggle } = useMusic();
   const ids = tracks.map((t) => t.id);
 
-  const rows: SetlistRow[] = tracks.length
-    ? tracks.map((t) => ({ key: t.id, title: t.title, duration: t.duration, spotify: t.spotify?.trim() || undefined, track: t }))
-    : (release?.tracks ?? []).map((title, i) => ({ key: `${i}-${title}`, title, spotify: release?.spotify }));
+  /* Primero los que suenan acá, después los elegidos en Spotify; sin
+     ninguno de los dos, las canciones de su disco */
+  const own: SetlistRow[] = tracks.map((t) => ({ key: t.id, title: t.title, duration: t.duration, spotify: t.spotify?.trim() || undefined, track: t, by: t.artist.toLowerCase() !== name.toLowerCase() ? t.artist : undefined }));
+  const fromSpotify: SetlistRow[] = picks.map((p, i) => ({ key: `${i}-${p.title}`, title: p.title, duration: p.duration, spotify: p.spotify, by: p.by }));
+  const rows: SetlistRow[] =
+    own.length || fromSpotify.length
+      ? [...own, ...fromSpotify]
+      : (release?.tracks ?? []).map((title, i) => ({ key: `${i}-${title}`, title, spotify: release?.spotify }));
   if (!rows.length) return null;
 
-  const from = !tracks.length && release ? `Del disco “${release.title}”` : null;
+  const from = picks.length
+    ? "Selección de sus proyectos"
+    : tracks.length
+      ? null
+      : release
+        ? `Del disco “${release.title}”`
+        : null;
 
   return (
     <div className="relative mx-auto max-w-2xl pt-3 md:rotate-[-0.6deg]">
@@ -104,6 +119,9 @@ export function Setlist({
                     </span>
                     {isCurrent && isPlaying && <Bars className="[&>span]:bg-ds-red" />}
                   </span>
+                  {r.by && (
+                    <span className="mt-0.5 block truncate font-mono text-[11px] uppercase tracking-wider text-[#151515]/55">{r.by}</span>
+                  )}
                   {premiere && (
                     <span className="mt-1 inline-block -rotate-2 border-2 border-ds-red px-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ds-red">
                       Estreno en Spotlight

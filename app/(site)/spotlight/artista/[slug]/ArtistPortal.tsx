@@ -110,8 +110,10 @@ export default function ArtistPortal({ slug }: { slug: string }) {
   const embed = spotifyEmbed(artist.spotify);
   const latest =
     releases.find((r) => r.status && r.status !== "Lanzado") ?? releases[0];
-  /* Sin temas para escuchar acá, el setlist sale del último disco con canciones */
-  const setlistRelease = tracks.length
+  /* Sin temas para escuchar acá: los elegidos en Spotify, o el último
+     disco con canciones */
+  const picks = artist.spotifyPicks ?? [];
+  const setlistRelease = tracks.length || picks.length
     ? undefined
     : releases.find((r) => r.tracks?.length);
 
@@ -343,9 +345,10 @@ export default function ArtistPortal({ slug }: { slug: string }) {
             className={`grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-8 ${latest ? "mt-10" : ""}`}
           >
             <Reveal>
-              {tracks.length || setlistRelease ? (
+              {tracks.length || picks.length || setlistRelease ? (
                 <Setlist
                   tracks={tracks}
+                  picks={picks}
                   release={setlistRelease}
                   artistSpotify={artist.spotify?.trim() || undefined}
                   name={displayName}
