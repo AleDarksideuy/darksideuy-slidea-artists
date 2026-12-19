@@ -9,7 +9,7 @@ import { spotlightArtists } from "./spotlight";
    lo que ya está en el sitio.
 
    · Cada artista de data/artists.ts tiene su portal en
-     /spotlight/artista/<slug>. Un artista nuevo que entra a trabajar con
+     /spotlight/artista/<slug>. Un artista nuevo que empieza a colaborar con
      Darkside: se suma a esa lista y su portal aparece solo.
    · Sus temas salen de data/discover.ts: se reconocen por el nombre
      del artista (o de uno de sus proyectos, en "projects").
@@ -47,7 +47,7 @@ export type RadioArtist = {
   tracks: Track[];
   releases: RadioRelease[];
   genres: string[];
-  /* trabaja hoy con Darkside (los demás "pasaron por Darkside") */
+  /* colabora hoy con Darkside (los demás "pasaron por Darkside") */
   current: boolean;
 };
 
@@ -104,13 +104,13 @@ function buildArtist(artist: Artist): RadioArtist {
   return { artist, displayName: titleCase(artist.name.trim()), tracks, releases, genres, current: !!artist.current };
 }
 
-/* Los que trabajan hoy con Darkside van primero */
+/* Los que colaboran hoy con Darkside van primero */
 export const radioArtists: RadioArtist[] = artists.map(buildArtist).sort((a, b) => Number(b.current) - Number(a.current));
 export const currentArtists = radioArtists.filter((a) => a.current);
 export const pastArtists = radioArtists.filter((a) => !a.current);
 
 /* Cómo se nombra la relación con Darkside */
-export const statusLabel = (current: boolean) => (current ? "Artista Darkside" : "Pasó por Darkside");
+export const statusLabel = (current: boolean) => (current ? "Colabora con Darkside" : "Pasó por Darkside");
 
 export function getRadioArtist(slug: string) {
   return radioArtists.find((a) => a.artist.slug === slug);

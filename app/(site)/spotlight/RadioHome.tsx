@@ -16,7 +16,7 @@ import { ArtistCircle, PlaylistCard, PlayButton, QuickPicks, Rail, ReleaseCard, 
    playlists y nuevos lanzamientos.
    ═══════════════════════════════════════════════════════════════ */
 
-/* Artista que trabaja hoy con Darkside: tarjeta grande con su foto,
+/* Artista que colabora hoy con Darkside: tarjeta grande con su foto,
    lo último que sacó y play */
 function NowInDarkside({ item }: { item: RadioArtist }) {
   const { artist, displayName, tracks, releases, genres } = item;
@@ -38,7 +38,7 @@ function NowInDarkside({ item }: { item: RadioArtist }) {
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 md:p-6">
         <div className="min-w-0">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-ds-red px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> Hoy en Darkside
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> Colabora hoy
           </span>
           <p className="mt-2 truncate font-display text-[clamp(1.9rem,8vw,3rem)] font-bold leading-none">{displayName}</p>
           <p className="mt-1.5 truncate text-sm text-white/70">{genres.join(" · ")}</p>
@@ -107,7 +107,7 @@ export default function RadioHome() {
 
       {currentArtists.length > 0 && (
         <Reveal className="mt-10">
-          <SectionTitle subtitle="Trabajan hoy con nosotros" title="En Darkside" />
+          <SectionTitle subtitle="Artistas que colaboran hoy con nosotros" title="Colaborando con Darkside" />
           <div className="grid gap-4 md:grid-cols-2">
             {currentArtists.map((a) => (
               <NowInDarkside key={a.artist.slug} item={a} />
@@ -117,7 +117,7 @@ export default function RadioHome() {
       )}
 
       <Reveal className="mt-10">
-        <SectionTitle subtitle="Artistas que trabajaron con nosotros" title="Pasaron por Darkside" href="/spotlight/biblioteca" />
+        <SectionTitle subtitle="Artistas que colaboraron con nosotros" title="Pasaron por Darkside" href="/spotlight/biblioteca" />
         <Rail kind="circle">
           {pastArtists.map((a) => (
             <ArtistCircle key={a.artist.slug} item={a} />

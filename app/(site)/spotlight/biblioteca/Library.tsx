@@ -62,13 +62,13 @@ export default function Library() {
 
       {rest.some((a) => a.current) && (
         <Reveal className="mt-10">
-          <SectionTitle subtitle="Trabajan hoy con nosotros" title="En Darkside" />
+          <SectionTitle subtitle="Artistas que colaboran hoy con nosotros" title="Colaborando con Darkside" />
           <ul className="md:grid md:grid-cols-2 md:gap-x-6">{rest.filter((a) => a.current).map(row)}</ul>
         </Reveal>
       )}
 
       <Reveal className="mt-10">
-        <SectionTitle subtitle="Artistas que trabajaron con nosotros" title="Pasaron por Darkside" />
+        <SectionTitle subtitle="Artistas que colaboraron con nosotros" title="Pasaron por Darkside" />
         <ul className="md:grid md:grid-cols-2 md:gap-x-6">{rest.filter((a) => !a.current).map(row)}</ul>
       </Reveal>
     </div>

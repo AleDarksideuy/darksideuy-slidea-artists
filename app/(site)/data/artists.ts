@@ -97,9 +97,9 @@ export interface Artist {
      booking      contacto para contrataciones (mail o link); si falta,
                   el botón lleva al formulario de contacto de Darkside */
 
-  /* true = trabaja HOY con Darkside. Los demás se muestran como
-     "Pasó por Darkside" (trabajaron con la productora, ya no). Cuando un
-     artista entra o deja de trabajar con Darkside, se cambia solo esto. */
+  /* true = colabora HOY con Darkside. Los demás se muestran como
+     "Pasó por Darkside" (colaboraron con la productora, ya no). Cuando un
+     artista empieza o deja de colaborar con Darkside, se cambia solo esto. */
   current?: boolean;
 
   /* Hasta 3 publicaciones o reels de Instagram para su portal (links

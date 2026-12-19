@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: ArtistPageProps): Promise<Met
 
   const description =
     artist.description ||
-    `${artist.category} · ${artist.city}, ${artist.country}. ${artist.current ? "Trabaja" : "Trabajó"} con Darkside UY.`;
+    `${artist.category} · ${artist.city}, ${artist.country}. ${artist.current ? "Colabora" : "Colaboró"} con Darkside UY.`;
 
   return {
     title: artist.name,

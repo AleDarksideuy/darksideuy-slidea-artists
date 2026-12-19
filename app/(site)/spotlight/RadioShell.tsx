@@ -175,7 +175,7 @@ function SidebarArtists({ pathname }: { pathname: string }) {
         )}
         {rest.some((a) => a.current) && (
           <>
-            <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-ds-red-soft">En Darkside</p>
+            <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-ds-red-soft">Colaborando</p>
             {rest.filter((a) => a.current).map(row)}
             <div className="h-4" />
           </>

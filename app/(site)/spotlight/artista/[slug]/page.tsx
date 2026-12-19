@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/spotlight/artista
   if (!item) return { title: "Artista no encontrado" };
   const description =
     item.artist.description ||
-    `${item.artist.category} · ${item.artist.city}, ${item.artist.country}. ${item.current ? "Artista Darkside" : "Pasó por Darkside"}. Escuchalo en Darkside Spotlight.`;
+    `${item.artist.category} · ${item.artist.city}, ${item.artist.country}. ${item.current ? "Colabora con Darkside" : "Pasó por Darkside"}. Escuchalo en Darkside Spotlight.`;
   return {
     title: item.displayName,
     description,

@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  BadgeCheck,
+  Handshake,
   History,
   CalendarDays,
   ListMusic,
@@ -39,6 +39,7 @@ import {
 } from "../../../data/radio";
 import { dateParts, whenLabel } from "../../../lib/cartelera";
 import InstagramPosts from "./InstagramPosts";
+import { Batea, Setlist } from "./MusicCrate";
 import { useCoverColor } from "../../../lib/color";
 import { shareLink } from "../../../lib/share";
 import {
@@ -46,10 +47,8 @@ import {
   FollowButton,
   PlayButton,
   Rail,
-  ReleaseCard,
   Reveal,
   SectionTitle,
-  TrackList,
   useCoverVars,
 } from "../../ui";
 
@@ -110,6 +109,10 @@ export default function ArtistPortal({ slug }: { slug: string }) {
   const embed = spotifyEmbed(artist.spotify);
   const latest =
     releases.find((r) => r.status && r.status !== "Lanzado") ?? releases[0];
+  /* Sin temas para escuchar acá, el setlist sale del último disco con canciones */
+  const setlistRelease = tracks.length
+    ? undefined
+    : releases.find((r) => r.tracks?.length);
 
   const video =
     youtubeEmbed(artist.youtubePlaylist) ??
@@ -250,8 +253,8 @@ export default function ArtistPortal({ slug }: { slug: string }) {
           <p className="flex flex-wrap items-center gap-2">
             {item.current ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide backdrop-blur-md">
-                <BadgeCheck size={14} className="text-ds-red-soft" /> Artista
-                Darkside
+                <Handshake size={14} className="text-ds-red-soft" /> Colabora
+                con Darkside
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white/75 backdrop-blur-md">
@@ -330,19 +333,25 @@ export default function ArtistPortal({ slug }: { slug: string }) {
 
         {/* ══ MÚSICA ══ */}
         <PortalSection id="musica">
-          {latest && <LatestRelease release={latest} />}
+          {latest && (
+            <LatestRelease release={latest} hideTracks={latest === setlistRelease} />
+          )}
 
           <div
             className={`grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-8 ${latest ? "mt-10" : ""}`}
           >
             <Reveal>
-              <SectionTitle title="Populares" />
-              {tracks.length ? (
-                <TrackList tracks={tracks} showArtist={false} numbered />
+              {tracks.length || setlistRelease ? (
+                <Setlist
+                  tracks={tracks}
+                  release={setlistRelease}
+                  artistSpotify={artist.spotify?.trim() || undefined}
+                  name={displayName}
+                />
               ) : (
                 <p className="rounded-xl bg-white/[0.06] p-4 text-sm text-white/60">
                   Todavía no hay temas de {displayName} en Darkside Spotlight.
-                  {embed ? " Escuchalo completo en Spotify, acá abajo." : ""}
+                  {embed ? " Escuchalo completo en Spotify." : ""}
                 </p>
               )}
             </Reveal>
@@ -353,16 +362,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
             )}
           </div>
 
-          {releases.length > 1 && (
-            <Reveal className="mt-10">
-              <SectionTitle title="Discografía" />
-              <Rail kind="square">
-                {releases.map((r) => (
-                  <ReleaseCard key={r.title} release={r} />
-                ))}
-              </Rail>
-            </Reveal>
-          )}
+          {releases.length > 1 && <Batea releases={releases} />}
         </PortalSection>
 
         <div
@@ -610,7 +610,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
           </PortalSection>
         )}
 
-        {/* ── Contratar: solo quien trabaja hoy con Darkside (o tiene su
+        {/* ── Contratar: solo quien colabora hoy con Darkside (o tiene su
             propio contacto cargado) ── */}
         {(item.current || artist.booking) && (
           <Reveal className="mt-12">
@@ -743,7 +743,14 @@ function PortalSection({
 /* ── Música ── */
 
 /* El último lanzamiento (o el que viene), bien grande */
-function LatestRelease({ release }: { release: RadioRelease }) {
+function LatestRelease({
+  release,
+  hideTracks = false,
+}: {
+  release: RadioRelease;
+  /* el setlist ya muestra estas canciones */
+  hideTracks?: boolean;
+}) {
   const vars = useCoverVars(release.cover);
   const upcoming = !!release.status && release.status !== "Lanzado";
   const when = release.date || release.year;
@@ -818,7 +825,7 @@ function LatestRelease({ release }: { release: RadioRelease }) {
             )}
           </div>
         </div>
-        {release.tracks && release.tracks.length > 0 && (
+        {!hideTracks && release.tracks && release.tracks.length > 0 && (
           <details className="group relative mt-4 rounded-2xl bg-black/25 open:pb-2">
             <summary className="flex h-12 cursor-pointer list-none items-center gap-2 px-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
               <ListMusic size={17} /> Ver las canciones
@@ -995,9 +1002,9 @@ function About({
     {
       label: "Darkside",
       value: item.current ? (
-        <span className="text-ds-red-soft">Trabaja con Darkside</span>
+        <span className="text-ds-red-soft">Colabora con Darkside</span>
       ) : (
-        "Trabajó con Darkside"
+        "Colaboró con Darkside"
       ),
     },
   ];
@@ -1046,8 +1053,8 @@ function About({
             ) : (
               <span className="block text-[15px] leading-relaxed text-white/75">
                 {item.current
-                  ? `${displayName} trabaja con Darkside UY.`
-                  : `${displayName} trabajó con Darkside UY.`}{" "}
+                  ? `${displayName} colabora con Darkside UY.`
+                  : `${displayName} colaboró con Darkside UY.`}{" "}
                 {genres.join(", ")} desde {titleCase(artist.city)}, {country}.
               </span>
             )}
