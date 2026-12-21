@@ -404,10 +404,18 @@ export const artists: Artist[] = [
   spotify: "https://open.spotify.com/intl-es/artist/5P0w0QjIpRH0EpkRomA6Ug",
   releases: [
     {
+      title: "Quizás Mañana",
+      type: "Single",
+      cover: "/artists/releases/Quizas_Manana_Cover.webp",
+      description: "Nuevo single, ya disponible en todas las plataformas.",
+      status: "Lanzado",
+      releaseDate: "Diciembre 2026",
+      spotify: "https://open.spotify.com/intl-es/album/7FlSIeCs5vTKkkQpCIBJax",
+    },
+    {
       title: "Nuevos Tiempos",
       type: "Single",
       cover: "/artists/releases/Nuevos_Tiempos_Cover.webp",
-      description: "Nuevo single, ya disponible en todas las plataformas.",
       status: "Lanzado",
       releaseDate: "Diciembre 2026",
       spotify: "https://open.spotify.com/intl-es/album/6b4C0KaX5CB5t2rNksSR8s",

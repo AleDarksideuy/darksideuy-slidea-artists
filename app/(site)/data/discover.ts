@@ -230,6 +230,20 @@ export const undergroundTracks: Track[] = [
   },
 
   {
+    id: "amys-band-15",
+    title: "Quizás Mañana",
+    artist: "Amy's Band",
+    cover: "/artists/releases/Quizas_Manana_Cover.webp",
+    preview: "/discover/previews/Quizas Manana.mp3",
+    releaseDate: "2026-12-20",
+    genre: "Música Popular Uruguaya",
+    duration: "4:21",
+    spotify: "https://open.spotify.com/intl-es/track/2GJWXqE9ulwc0ReVJdzi6P",
+    youtube: "",
+    soundcloud: ""
+  },
+
+  {
 
     id: "amys-band-12",
 
