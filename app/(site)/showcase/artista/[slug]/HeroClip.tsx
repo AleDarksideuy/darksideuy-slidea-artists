@@ -13,7 +13,7 @@ import { useMusic } from "../../../music/MusicProvider";
    · Arranca recién con la página cargada y solo baja esos segundos.
    · No arranca con "ahorro de datos" ni con "reducir movimiento":
      ahí queda la foto.
-   · Si suena un tema de Spotlight, el clip no le pisa el audio.
+   · Si suena un tema de Showcase, el clip no le pisa el audio.
    ═══════════════════════════════════════════════════════════════ */
 
 const LOOP_SECONDS = 10;

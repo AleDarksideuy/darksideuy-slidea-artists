@@ -21,9 +21,9 @@ export default function Library() {
 
   const row = (a: (typeof radioArtists)[number]) => (
     <li key={a.artist.slug}>
-      <Link href={`/spotlight/artista/${a.artist.slug}`} className="flex min-h-[64px] items-center gap-3 rounded-lg py-1.5 transition active:bg-white/[0.06] md:px-2 md:hover:bg-white/[0.05]">
+      <Link href={`/showcase/artista/${a.artist.slug}`} className="flex min-h-[64px] items-center gap-3 rounded-lg py-1.5 transition active:bg-white/[0.06] md:px-2 md:hover:bg-white/[0.05]">
         <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-white/5">
-          <Image src={a.artist.image} alt="" fill sizes="56px" className="object-cover" />
+          <Image src={a.artist.image} alt="" fill sizes="96px" style={a.artist.focus ? { objectPosition: a.artist.focus } : undefined} className="object-cover" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium">{a.displayName}</span>
@@ -67,10 +67,10 @@ export default function Library() {
         </Reveal>
       )}
 
-      {rest.some((a) => a.status === "spotlight") && (
+      {rest.some((a) => a.status === "showcase") && (
         <Reveal className="mt-10">
-          <SectionTitle subtitle="Artistas que promocionan su música acá" title="En Spotlight" />
-          <ul className="md:grid md:grid-cols-2 md:gap-x-6">{rest.filter((a) => a.status === "spotlight").map(row)}</ul>
+          <SectionTitle subtitle="Artistas que promocionan su música acá" title="En Showcase" />
+          <ul className="md:grid md:grid-cols-2 md:gap-x-6">{rest.filter((a) => a.status === "showcase").map(row)}</ul>
         </Reveal>
       )}
 

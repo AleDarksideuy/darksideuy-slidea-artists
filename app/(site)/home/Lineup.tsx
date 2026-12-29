@@ -10,9 +10,9 @@ import { shareLink } from "../lib/share";
 
 /* Quiénes aparecen en el lineup de la home (Zonno conserva su ficha, pero no va acá) */
 const HIDDEN = new Set(["zonno"]);
-/* Los de Spotlight (llegaron por el formulario) no van acá: solo quienes colaboran o colaboraron.
+/* Los de Showcase (llegaron por el formulario) no van acá: solo quienes colaboran o colaboraron.
    Los que colaboran hoy con Darkside (current) van primero y llevan su marca */
-const lineup = artists.filter((a) => !HIDDEN.has(a.slug) && !a.spotlight).sort((a, b) => Number(!!b.current) - Number(!!a.current));
+const lineup = artists.filter((a) => !HIDDEN.has(a.slug) && !a.showcase).sort((a, b) => Number(!!b.current) - Number(!!a.current));
 
 /* Lo último que publicó (o lo próximo que viene) */
 export function latestRelease(artist: Artist) {
@@ -57,7 +57,7 @@ export default function Lineup() {
     const result = await shareLink({
       title: `${artist.name} — Darkside UY`,
       text: `${artist.category} · ${artist.city}, ${artist.country}`,
-      path: `/spotlight/artista/${artist.slug}`,
+      path: `/showcase/artista/${artist.slug}`,
     });
     if (result === "copied") {
       setCopied(true);
@@ -121,7 +121,7 @@ export default function Lineup() {
 
                 <div className="mt-4 flex gap-2">
                   <Link
-                    href={`/spotlight/artista/${artist.slug}`}
+                    href={`/showcase/artista/${artist.slug}`}
                     className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-ds-red text-white px-5 font-display text-xs font-bold uppercase tracking-[0.16em] active:scale-[0.98] md:flex-none md:hover:brightness-110"
                   >
                     Ver artista <ArrowUpRight size={16} />

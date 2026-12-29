@@ -3,7 +3,7 @@ import { PRODUCT_LAUNCHED } from "./proximamente";
 /* ═══════════════════════════════════════════════════════════════
    CONTENIDO DE LA HOME
    Todos los textos de la página en un solo lugar. Artistas, temas y
-   Spotlight siguen en artists.ts, discover.ts y spotlight.ts.
+   Showcase siguen en artists.ts, discover.ts y showcase.ts.
    ═══════════════════════════════════════════════════════════════ */
 
 export const MANIFESTO = {

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pause, Play, Sparkles } from "lucide-react";
+import { Pause, Play, Sparkles, X } from "lucide-react";
 import { FaApple, FaSpotify, FaYoutube } from "react-icons/fa";
 
 import type { Track } from "../../../data/discover";
@@ -14,9 +14,11 @@ import { Bars, Reveal, SectionTitle, useCoverVars } from "../../ui";
 /* ═══════════════════════════════════════════════════════════════
    LA MÚSICA DEL PORTAL, CON LENGUAJE DE DARKSIDE
    · Setlist: los temas como la hoja que se pega en el escenario.
-     Spotify va primero (así las escuchas suman al artista); el audio
-     propio suena dentro de Spotlight. Un tema que todavía no está en
-     Spotify lleva la marca "Estreno en Spotlight".
+     Spotify va primero (así las escuchas suman al artista); los temas
+     sin audio propio suenan acá con el reproductor de YouTube o, si no
+     hay video, con el de Spotify; el audio
+     propio suena dentro de Showcase. Un tema que todavía no está en
+     Spotify lleva la marca "Estreno en Showcase".
    · La batea: la discografía como discos en una caja; al elegir uno,
      el vinilo sale de la funda y abajo se ven sus temas y sus links.
    ═══════════════════════════════════════════════════════════════ */
@@ -27,12 +29,21 @@ export function isPremiere(t: Track) {
   return !t.spotify?.trim() || future;
 }
 
+/* Reproductor oficial de un tema que no tenemos en el sitio: YouTube si
+   hay video (suena entero para todos), si no Spotify */
+function embedOf(p: { spotify: string; youtube?: string }) {
+  const video = p.youtube?.match(/[?&]v=([\w-]+)/)?.[1];
+  if (video) return { kind: "youtube" as const, src: `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&playsinline=1` };
+  const track = p.spotify.match(/track\/(\w+)/)?.[1];
+  return track ? { kind: "spotify" as const, src: `https://open.spotify.com/embed/track/${track}` } : undefined;
+}
+
 type SetlistRow = {
   key: string;
   title: string;
   duration?: string;
   spotify?: string;
-  youtube?: string;
+  embed?: ReturnType<typeof embedOf>;
   by?: string;
   track?: Track;
 };
@@ -55,10 +66,18 @@ export function Setlist({
   const { current, isPlaying, playQueue, toggle } = useMusic();
   const ids = tracks.map((t) => t.id);
 
+  /* El tema abierto en su reproductor; se cierra si arranca la música del sitio */
+  const [open, setOpen] = useState<string | null>(null);
+  const [wasPlaying, setWasPlaying] = useState(isPlaying);
+  if (wasPlaying !== isPlaying) {
+    setWasPlaying(isPlaying);
+    if (isPlaying) setOpen(null);
+  }
+
   /* Primero los que suenan acá, después los elegidos en Spotify; sin
      ninguno de los dos, las canciones de su disco */
   const own: SetlistRow[] = tracks.map((t) => ({ key: t.id, title: t.title, duration: t.duration, spotify: t.spotify?.trim() || undefined, track: t, by: t.artist.toLowerCase() !== name.toLowerCase() ? t.artist : undefined }));
-  const fromSpotify: SetlistRow[] = picks.map((p, i) => ({ key: `${i}-${p.title}`, title: p.title, duration: p.duration, spotify: p.spotify, youtube: p.youtube, by: p.by }));
+  const fromSpotify: SetlistRow[] = picks.map((p, i) => ({ key: `${i}-${p.title}`, title: p.title, duration: p.duration, spotify: p.spotify, embed: embedOf(p), by: p.by }));
   const rows: SetlistRow[] =
     own.length || fromSpotify.length
       ? [...own, ...fromSpotify]
@@ -87,7 +106,7 @@ export function Setlist({
 
         <div className="relative flex items-end justify-between gap-3 border-b-2 border-[#151515] pb-2">
           <div className="min-w-0">
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#151515]/55">Darkside Spotlight</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#151515]/55">Darkside Showcase</p>
             <p className="font-display text-[2.1rem] font-black uppercase leading-none tracking-tight">Setlist</p>
           </div>
           <p className="truncate text-right font-mono text-[11px] uppercase tracking-wider text-[#151515]/65">{name}</p>
@@ -96,20 +115,29 @@ export function Setlist({
 
         <ol className="relative mt-1">
           {rows.map((r, i) => {
-            const isCurrent = !!r.track && current?.id === r.track.id;
+            const isOpen = !!r.embed && open === r.key;
+            const isCurrent = isOpen || (!!r.track && current?.id === r.track.id);
+            const active = isOpen || (isCurrent && isPlaying);
             const premiere = r.track ? isPremiere(r.track) : false;
             const play = r.track
               ? () => (isCurrent ? toggle() : playQueue(ids, r.track!.id))
-              : undefined;
+              : r.embed
+                ? () => {
+                    if (isPlaying) toggle();
+                    setOpen(isOpen ? null : r.key);
+                  }
+                : undefined;
+            const action = isOpen ? "Cerrar" : active ? "Pausar" : "Escuchar";
             return (
-              <li key={r.key} className="flex min-h-[56px] items-center gap-3 border-b border-dashed border-[#151515]/25 py-1.5">
+              <li key={r.key} className="border-b border-dashed border-[#151515]/25 py-1.5">
+               <div className="flex min-h-[44px] items-center gap-3">
                 <span className="w-7 shrink-0 font-mono text-sm tabular-nums text-[#151515]/45">{String(i + 1).padStart(2, "0")}</span>
 
                 <button
                   type="button"
                   onClick={play}
                   disabled={!play}
-                  aria-label={play ? `${isCurrent && isPlaying ? "Pausar" : "Escuchar"} ${r.title}` : r.title}
+                  aria-label={play ? `${action} ${r.title}` : r.title}
                   className="group min-w-0 flex-1 text-left disabled:cursor-default"
                 >
                   <span className="flex items-center gap-2">
@@ -127,7 +155,7 @@ export function Setlist({
                   )}
                   {premiere && (
                     <span className="mt-1 inline-block -rotate-2 border-2 border-ds-red px-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ds-red">
-                      Estreno en Spotlight
+                      Estreno en Showcase
                     </span>
                   )}
                 </button>
@@ -145,29 +173,28 @@ export function Setlist({
                     <FaSpotify size={18} />
                   </a>
                 )}
-                {r.youtube && (
-                  <a
-                    href={r.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Ver ${r.title} en YouTube`}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#151515] text-[#ff3b3b] transition active:scale-90 md:hover:scale-105"
-                  >
-                    <FaYoutube size={18} />
-                  </a>
-                )}
                 {play && (
                   <button
                     type="button"
                     onClick={play}
-                    aria-label={`${isCurrent && isPlaying ? "Pausar" : "Escuchar"} ${r.title} acá`}
+                    aria-label={`${action} ${r.title} acá`}
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition active:scale-90 md:hover:scale-105 ${
                       isCurrent ? "bg-ds-red text-white" : "bg-[#151515]/10 text-[#151515]"
                     }`}
                   >
-                    {isCurrent && isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="translate-x-[1px]" />}
+                    {isOpen ? <X size={18} /> : active ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="translate-x-[1px]" />}
                   </button>
                 )}
+               </div>
+               {isOpen && r.embed && (
+                 <iframe
+                   title={`${r.title} — ${name}`}
+                   src={r.embed.src}
+                   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                   allowFullScreen
+                   className={`mb-2 mt-1 block w-full rounded-xl border-0 bg-[#151515] ${r.embed.kind === "youtube" ? "aspect-video" : "h-[152px]"}`}
+                 />
+               )}
               </li>
             );
           })}
@@ -184,7 +211,7 @@ export function Setlist({
           </a>
         )}
         <p className="relative mt-2 text-center font-mono text-[10px] uppercase tracking-wider text-[#151515]/50">
-          {tracks.length ? "El verde abre Spotify · el play suena acá" : rows.some((r) => r.youtube) ? "El verde abre Spotify · el rojo, YouTube" : "Cada tema abre en Spotify"}
+          {rows.some((r) => r.track || r.embed) ? "El play suena acá · el verde abre Spotify" : "Cada tema abre en Spotify"}
         </p>
       </div>
     </div>

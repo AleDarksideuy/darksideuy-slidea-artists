@@ -26,7 +26,7 @@ import {
 } from "../../data/postulacion";
 
 /* ═══════════════════════════════════════════════════════════════
-   POSTULATE A DARKSIDE SPOTLIGHT
+   POSTULATE A DARKSIDE SHOWCASE
    El "Formulario de ingreso" de Google, armado dentro del sitio y en
    pasos. Al enviar, las respuestas van al Google Form (formResponse),
    así que llegan igual que si la persona lo hubiera llenado ahí.
@@ -200,7 +200,7 @@ function Wizard() {
     <div ref={top} className="scroll-mt-24">
       {/* Encabezado */}
       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ds-red-soft">
-        Postulate a Darkside Spotlight
+        Postulate a Darkside Showcase
       </p>
       <h1 className="mt-1.5 font-display text-[clamp(1.9rem,8vw,2.75rem)] font-bold leading-[1.05] tracking-tight">
         {step.title}
@@ -525,14 +525,14 @@ function Sent({
         ¡Listo{name ? `, ${name.trim()}` : ""}!
       </h1>
       <p className="mx-auto mt-3 max-w-md text-white/70">
-        Recibimos tu postulación a Darkside Spotlight. La revisamos y te
+        Recibimos tu postulación a Darkside Showcase. La revisamos y te
         escribimos por WhatsApp o mail para armar tu espacio.
       </p>
       <Link
-        href="/spotlight"
+        href="/showcase"
         className="mx-auto mt-8 flex h-12 max-w-xs items-center justify-center rounded-full bg-white px-6 text-sm font-bold text-black transition active:scale-[0.97] md:hover:scale-[1.03]"
       >
-        Volver a Spotlight
+        Volver a Showcase
       </Link>
     </div>
   );

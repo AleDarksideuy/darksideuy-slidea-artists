@@ -10,10 +10,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     { url: SITE.url, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE.url}/spotlight`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE.url}/spotlight/postulate`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE.url}/showcase`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE.url}/showcase/postulate`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     ...radioArtists.map((a) => ({
-      url: `${SITE.url}/spotlight/artista/${a.artist.slug}`,
+      url: `${SITE.url}/showcase/artista/${a.artist.slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,

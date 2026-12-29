@@ -57,11 +57,11 @@ import {
 
 /* ═══════════════════════════════════════════════════════════════
    PORTAL DEL ARTISTA
-   La casa del artista dentro de Darkside Spotlight: su música, sus
+   La casa del artista dentro de Darkside Showcase: su música, sus
    videos, sus fechas, quién es y dónde seguirlo. Arriba, una barra de
    secciones (Música · Videos · Agenda · Sobre · Redes) que queda fija
    al bajar.
-   Todo sale de data/artists.ts (más discover.ts, spotlight.ts y
+   Todo sale de data/artists.ts (más discover.ts, showcase.ts y
    cartelera.ts). Lo que un artista no tiene cargado no se muestra:
    los campos para completar su portal (bio, frase, integrantes,
    influencias, desde cuándo, contacto) están explicados en el tipo
@@ -176,9 +176,9 @@ export default function ArtistPortal({ slug }: { slug: string }) {
 
   const share = async () => {
     const result = await shareLink({
-      title: `${displayName} — Darkside Spotlight`,
-      text: `Escuchá a ${displayName} en Darkside Spotlight`,
-      path: `/spotlight/artista/${slug}`,
+      title: `${displayName} — Darkside Showcase`,
+      text: `Escuchá a ${displayName} en Darkside Showcase`,
+      path: `/showcase/artista/${slug}`,
     });
     if (result === "copied") {
       setCopied(true);
@@ -208,7 +208,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
                 src={artist.image}
                 alt=""
                 fill
-                sizes="32px"
+                sizes="64px"
                 className="object-cover"
               />
             </span>
@@ -239,7 +239,8 @@ export default function ArtistPortal({ slug }: { slug: string }) {
               alt=""
               fill
               priority
-              sizes="(max-width: 768px) 100vw, 72rem"
+              sizes="(max-width: 768px) 160vw, 72rem"
+              quality={90}
               className="object-cover object-[center_30%]"
               style={artist.focus ? { objectPosition: artist.focus } : undefined}
             />
@@ -263,9 +264,9 @@ export default function ArtistPortal({ slug }: { slug: string }) {
                 <Handshake size={14} className="text-ds-red-soft" /> Colabora
                 con Darkside
               </span>
-            ) : item.status === "spotlight" ? (
+            ) : item.status === "showcase" ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide backdrop-blur-md">
-                <Radio size={13} className="text-ds-red-soft" /> En Spotlight
+                <Radio size={13} className="text-ds-red-soft" /> En Showcase
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white/75 backdrop-blur-md">
@@ -362,7 +363,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
                 />
               ) : (
                 <p className="rounded-xl bg-white/[0.06] p-4 text-sm text-white/60">
-                  Todavía no hay temas de {displayName} en Darkside Spotlight.
+                  Todavía no hay temas de {displayName} en Darkside Showcase.
                   {embed ? " Escuchalo completo en Spotify." : ""}
                 </p>
               )}
@@ -892,7 +893,7 @@ function SpotifyEmbed({ src, name }: { src: string; name: string }) {
               Abrir el reproductor de Spotify
             </span>
             <span className="block text-sm text-white/55">
-              Toda la música de {name}, sin salir de Darkside Spotlight
+              Toda la música de {name}, sin salir de Darkside Showcase
             </span>
           </span>
         </button>
@@ -1015,8 +1016,8 @@ function About({
       label: "Darkside",
       value: item.current ? (
         <span className="text-ds-red-soft">Colabora con Darkside</span>
-      ) : item.status === "spotlight" ? (
-        "En Spotlight"
+      ) : item.status === "showcase" ? (
+        "En Showcase"
       ) : (
         "Colaboró con Darkside"
       ),
@@ -1044,6 +1045,7 @@ function About({
               alt={displayName}
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
+              quality={90}
               className="object-cover"
               style={artist.focus ? { objectPosition: artist.focus } : undefined}
             />
@@ -1066,8 +1068,8 @@ function About({
               <span className="block text-[15px] leading-relaxed text-white/75">
                 {item.current
                   ? `${displayName} colabora con Darkside UY.`
-                  : item.status === "spotlight"
-                    ? `${displayName} está en Darkside Spotlight.`
+                  : item.status === "showcase"
+                    ? `${displayName} está en Darkside Showcase.`
                     : `${displayName} colaboró con Darkside UY.`}{" "}
                 {genres.join(", ")} desde {titleCase(artist.city)}, {country}.
               </span>

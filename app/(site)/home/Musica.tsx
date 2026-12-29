@@ -5,14 +5,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { radioArtists, radioTracks } from "../data/radio";
-import { PlayButton, TrackList } from "../spotlight/ui";
+import { PlayButton, TrackList } from "../showcase/ui";
 
 /* ═══════════════════════════════════════════════════════════════
-   DARKSIDE SPOTLIGHT (HOME)
-   Solo una vista previa de Darkside Spotlight y el botón para
+   DARKSIDE SHOWCASE (HOME)
+   Solo una vista previa de Darkside Showcase y el botón para
    entrar: tres temas que ya se pueden escuchar acá mismo, las caras
-   de los artistas y "Abrir Darkside Spotlight" (/spotlight). La plataforma
-   completa vive en /spotlight.
+   de los artistas y "Abrir Darkside Showcase" (/showcase). La plataforma
+   completa vive en /showcase.
    ═══════════════════════════════════════════════════════════════ */
 
 const PREVIEW = 3;
@@ -31,7 +31,7 @@ export default function Musica() {
             <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-ds-red/25 blur-3xl" />
             <p className="relative font-mono text-[11px] uppercase tracking-[0.25em] text-ds-red-soft">Nuevo en Darkside</p>
             <h2 className="relative mt-3 font-display text-[clamp(2.4rem,10vw,4.5rem)] font-bold uppercase leading-[0.9]">
-              Darkside <span className="text-ds-red">Spotlight</span>
+              Darkside <span className="text-ds-red">Showcase</span>
             </h2>
             <p className="relative mt-4 max-w-sm text-sm text-white/60">
               La vitrina de Darkside para artistas que quieren promocionar su música: sus temas, sus lanzamientos y el perfil de cada uno.
@@ -49,12 +49,12 @@ export default function Musica() {
             </div>
 
             <Link
-              href="/spotlight"
+              href="/showcase"
               className="relative mt-7 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-ds-red font-display text-sm font-bold uppercase tracking-[0.12em] shadow-[0_0_30px_rgba(229,9,20,0.45)] transition active:scale-[0.98] md:w-auto md:px-8 md:hover:brightness-110"
             >
-              Entrar a Spotlight <ArrowRight size={18} />
+              Entrar a Showcase <ArrowRight size={18} />
             </Link>
-            <Link href="/spotlight/postulate" className="relative mt-3 block text-center text-sm text-white/55 md:text-left md:hover:text-white">
+            <Link href="/showcase/postulate" className="relative mt-3 block text-center text-sm text-white/55 md:text-left md:hover:text-white">
               ¿Sos artista? <span className="font-semibold text-white/80 underline-offset-4 md:hover:underline">Sumá tu música</span>
             </Link>
           </div>
@@ -78,7 +78,7 @@ export default function Musica() {
             <div className="mt-3">
               <TrackList tracks={preview} />
             </div>
-            <Link href="/spotlight" className="mt-2 flex min-h-11 items-center justify-center gap-1 text-sm font-medium text-white/60 md:hover:text-white">
+            <Link href="/showcase" className="mt-2 flex min-h-11 items-center justify-center gap-1 text-sm font-medium text-white/60 md:hover:text-white">
               Ver los {radioTracks.length} temas en la radio <ArrowRight size={15} />
             </Link>
           </div>

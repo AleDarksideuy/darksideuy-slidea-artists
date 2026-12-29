@@ -15,7 +15,7 @@ import { useMusic } from "../music/MusicProvider";
 import { Bars } from "./ui";
 
 /* ═══════════════════════════════════════════════════════════════
-   DARKSIDE SPOTLIGHT — LA APP
+   DARKSIDE SHOWCASE — LA APP
    Con la línea de las apps de música.
    · Celular: barra fina arriba, pestañas abajo (Inicio, Buscar,
      Biblioteca y volver a Darkside), el mini reproductor encima de
@@ -25,14 +25,14 @@ import { Bars } from "./ui";
    ═══════════════════════════════════════════════════════════════ */
 
 const TABS = [
-  { href: "/spotlight", label: "Inicio", icon: Home },
-  { href: "/spotlight/buscar", label: "Buscar", icon: Search },
-  { href: "/spotlight/biblioteca", label: "Biblioteca", icon: Library },
+  { href: "/showcase", label: "Inicio", icon: Home },
+  { href: "/showcase/buscar", label: "Buscar", icon: Search },
+  { href: "/showcase/biblioteca", label: "Biblioteca", icon: Library },
 ];
 
 export default function RadioShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isActive = (href: string) => (href === "/spotlight" ? pathname === "/spotlight" : pathname.startsWith(href));
+  const isActive = (href: string) => (href === "/showcase" ? pathname === "/showcase" : pathname.startsWith(href));
   const { current } = useMusic();
   /* Color ambiente: el de la portada que suena */
   const ambient = useCoverColor(current?.cover);
@@ -47,7 +47,7 @@ export default function RadioShell({ children }: { children: ReactNode }) {
       {/* ── Celular: barra fina arriba ── */}
       <header className="sticky top-0 z-30 flex items-center justify-between bg-[#0b0b0c]/60 px-4 pb-2 pt-[max(0.6rem,env(safe-area-inset-top))] backdrop-blur-xl md:hidden">
         <Brand />
-        <Link href="/spotlight/buscar" aria-label="Buscar" className="flex h-10 w-10 items-center justify-center rounded-full text-white/80 active:bg-white/10">
+        <Link href="/showcase/buscar" aria-label="Buscar" className="flex h-10 w-10 items-center justify-center rounded-full text-white/80 active:bg-white/10">
           <Search size={21} />
         </Link>
       </header>
@@ -58,7 +58,7 @@ export default function RadioShell({ children }: { children: ReactNode }) {
           <div className="px-3 pb-5">
             <Brand />
           </div>
-          <nav aria-label="Darkside Spotlight" className="flex flex-col gap-0.5">
+          <nav aria-label="Darkside Showcase" className="flex flex-col gap-0.5">
             {TABS.map((t) => {
               const Icon = t.icon;
               const active = isActive(t.href);
@@ -96,11 +96,11 @@ export function ArtistInvite({ compact = false }: { compact?: boolean }) {
   if (compact) {
     return (
       <Link
-        href="/spotlight/postulate"
+        href="/showcase/postulate"
         className="group mx-1 mt-3 block rounded-xl bg-gradient-to-br from-ds-red/25 to-white/[0.04] p-3 transition hover:from-ds-red/35"
       >
         <span className="block text-sm font-semibold">¿Sos artista?</span>
-        <span className="mt-0.5 block text-xs leading-snug text-white/60">Promocioná tu música en Darkside Spotlight.</span>
+        <span className="mt-0.5 block text-xs leading-snug text-white/60">Promocioná tu música en Darkside Showcase.</span>
         <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-ds-red-soft group-hover:text-white">Postulate →</span>
       </Link>
     );
@@ -112,15 +112,15 @@ export function ArtistInvite({ compact = false }: { compact?: boolean }) {
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ds-red-soft">¿Sos artista?</p>
         <h2 className="mt-2 font-display text-2xl font-bold tracking-tight md:text-3xl">Poné tu música en el foco</h2>
         <p className="mt-2 max-w-md text-sm text-white/65">
-          Darkside Spotlight muestra a los artistas que quieren promocionar su música: tu perfil, tus temas, tus lanzamientos y tus fechas, en
+          Darkside Showcase muestra a los artistas que quieren promocionar su música: tu perfil, tus temas, tus lanzamientos y tus fechas, en
           un solo lugar para compartir.
         </p>
       </div>
       <Link
-        href="/spotlight/postulate"
+        href="/showcase/postulate"
         className="relative mt-5 flex h-12 shrink-0 items-center justify-center rounded-full bg-white px-6 text-sm font-bold text-black transition active:scale-[0.97] md:mt-0 md:hover:scale-[1.03]"
       >
-        Quiero estar en Spotlight
+        Quiero estar en Showcase
       </Link>
     </div>
   );
@@ -128,12 +128,12 @@ export function ArtistInvite({ compact = false }: { compact?: boolean }) {
 
 function Brand() {
   return (
-    <Link href="/spotlight" className="flex items-center gap-2" aria-label="Darkside Spotlight — inicio">
+    <Link href="/showcase" className="flex items-center gap-2" aria-label="Darkside Showcase — inicio">
       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ds-red">
         <Radio size={17} />
       </span>
       <span className="font-display text-[17px] font-bold leading-none">
-        Darkside <span className="text-ds-red">Spotlight</span>
+        Darkside <span className="text-ds-red">Showcase</span>
       </span>
     </Link>
   );
@@ -146,7 +146,7 @@ function SidebarArtists({ pathname }: { pathname: string }) {
   const rest = radioArtists.filter((a) => !following.includes(a.artist.slug));
 
   const row = (a: (typeof radioArtists)[number]) => {
-    const href = `/spotlight/artista/${a.artist.slug}`;
+    const href = `/showcase/artista/${a.artist.slug}`;
     const here = pathname === href;
     return (
       <Link
@@ -156,7 +156,7 @@ function SidebarArtists({ pathname }: { pathname: string }) {
         className={`flex items-center gap-3 rounded-lg px-2 py-1.5 transition hover:bg-white/[0.05] ${here ? "bg-white/[0.08]" : ""}`}
       >
         <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-white/5">
-          <Image src={a.artist.image} alt="" fill sizes="36px" className="object-cover" />
+          <Image src={a.artist.image} alt="" fill sizes="64px" style={a.artist.focus ? { objectPosition: a.artist.focus } : undefined} className="object-cover" />
         </span>
         <span className={`truncate text-sm ${here ? "font-semibold text-white" : "text-white/75"}`}>{a.displayName}</span>
       </Link>
@@ -180,10 +180,10 @@ function SidebarArtists({ pathname }: { pathname: string }) {
             <div className="h-4" />
           </>
         )}
-        {rest.some((a) => a.status === "spotlight") && (
+        {rest.some((a) => a.status === "showcase") && (
           <>
-            <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-white/40">En Spotlight</p>
-            {rest.filter((a) => a.status === "spotlight").map(row)}
+            <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-white/40">En Showcase</p>
+            {rest.filter((a) => a.status === "showcase").map(row)}
             <div className="h-4" />
           </>
         )}
@@ -198,7 +198,7 @@ function SidebarArtists({ pathname }: { pathname: string }) {
 function BottomTabs({ isActive }: { isActive: (href: string) => boolean }) {
   return (
     <nav
-      aria-label="Darkside Spotlight"
+      aria-label="Darkside Showcase"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0b0b0c]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
     >
       <ul className="grid grid-cols-4">
@@ -332,7 +332,7 @@ function MiniPlayer() {
 
         <div className="flex shrink-0 items-center justify-end gap-1">
           {slug && (
-            <Link href={`/spotlight/artista/${slug}`} className="mr-2 hidden text-xs font-medium text-white/60 hover:text-white lg:block">
+            <Link href={`/showcase/artista/${slug}`} className="mr-2 hidden text-xs font-medium text-white/60 hover:text-white lg:block">
               Ver artista
             </Link>
           )}
@@ -409,7 +409,7 @@ function NowPlaying() {
                 <button onClick={() => setSheetOpen(false)} aria-label="Cerrar" className="flex h-10 w-10 items-center justify-center rounded-full text-white/85 active:bg-white/10 md:hover:bg-white/10">
                   <ChevronDown size={26} />
                 </button>
-                <span className="text-xs font-medium text-white/70">Darkside Spotlight</span>
+                <span className="text-xs font-medium text-white/70">Darkside Showcase</span>
                 <span className="h-10 w-10" />
               </div>
 
@@ -429,7 +429,7 @@ function NowPlaying() {
               <div className="mx-auto mt-8 w-full max-w-[24rem]">
                 <p className="truncate font-display text-2xl font-bold">{current.title}</p>
                 {slug ? (
-                  <Link href={`/spotlight/artista/${slug}`} onClick={() => setSheetOpen(false)} className="block truncate text-white/65 hover:text-white hover:underline">
+                  <Link href={`/showcase/artista/${slug}`} onClick={() => setSheetOpen(false)} className="block truncate text-white/65 hover:text-white hover:underline">
                     {current.artist}
                   </Link>
                 ) : (
@@ -491,7 +491,7 @@ function NowPlaying() {
               {upNext.length === 0 && <p className="text-sm text-white/45">No hay más temas en esta lista.</p>}
               {isPlaying && (
                 <p className="mt-6 flex items-center gap-2 text-xs text-white/45">
-                  <Bars /> Sonando en Darkside Spotlight
+                  <Bars /> Sonando en Darkside Showcase
                 </p>
               )}
             </div>

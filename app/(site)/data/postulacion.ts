@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   POSTULACIÓN A DARKSIDE SPOTLIGHT
-   El formulario de /spotlight/postulate replica el Google Form
+   POSTULACIÓN A DARKSIDE SHOWCASE
+   El formulario de /showcase/postulate replica el Google Form
    "Formulario de ingreso" y le manda las respuestas a ese mismo form:
    llegan a sus respuestas (y a su planilla, si tiene) como si la persona
    lo hubiera completado en Google.
@@ -72,7 +72,7 @@ export const STEPS: Step[] = [
     page: 0,
     title: "Tu proyecto",
     intro:
-      "Con esto armamos tu espacio en Darkside Spotlight. Te lleva unos 5 minutos.",
+      "Con esto armamos tu espacio en Darkside Showcase. Te lleva unos 5 minutos.",
     fields: [
       {
         entry: 1304146378,

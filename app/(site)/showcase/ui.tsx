@@ -14,7 +14,7 @@ import { useLibrary } from "../lib/library";
 import { useMusic } from "../music/MusicProvider";
 
 /* ═══════════════════════════════════════════════════════════════
-   PIEZAS DE DARKSIDE SPOTLIGHT
+   PIEZAS DE DARKSIDE SHOWCASE
    Con la línea de las apps de música: carátulas grandes con el título
    debajo, artistas en círculo, listas de temas limpias y el rojo de
    Darkside como color de acento. Pensadas primero para celular
@@ -182,7 +182,7 @@ function TrackRow({ track, index, onPlay, showArtist = true, numbered = false }:
           {showArtist ? (
             <>
               {slug ? (
-                <Link href={`/spotlight/artista/${slug}`} onClick={(e) => e.stopPropagation()} className="md:hover:text-white md:hover:underline">
+                <Link href={`/showcase/artista/${slug}`} onClick={(e) => e.stopPropagation()} className="md:hover:text-white md:hover:underline">
                   {track.artist}
                 </Link>
               ) : (
@@ -257,7 +257,7 @@ export function ArtistCircle({ item }: { item: RadioArtist }) {
   const live = isPlaying && !!current && tracks.some((t) => t.id === current.id);
   const vars = useCoverVars(artist.image);
   return (
-    <Link href={`/spotlight/artista/${artist.slug}`} style={vars} className="group block snap-start text-center transition active:scale-[0.97]">
+    <Link href={`/showcase/artista/${artist.slug}`} style={vars} className="group block snap-start text-center transition active:scale-[0.97]">
       <span
         className={`relative block aspect-square rounded-full p-[3px] transition duration-300 md:group-hover:-translate-y-1 ${
           live ? "bg-gradient-to-tr from-ds-red via-[#ff5b63] to-[rgb(var(--c))]" : "bg-transparent md:group-hover:bg-[rgba(var(--c),0.6)]"
@@ -265,7 +265,7 @@ export function ArtistCircle({ item }: { item: RadioArtist }) {
       >
         <span className="relative block h-full w-full overflow-hidden rounded-full bg-white/5 shadow-[0_10px_30px_rgba(var(--c),0.35)]">
           {/* la foto principal (en alta) y no el avatar de 150 px, que se veía borroso */}
-          <Image src={artist.image} alt="" fill sizes="(max-width: 768px) 34vw, 220px" className="object-cover object-[center_25%] transition duration-500 md:group-hover:scale-110" />
+          <Image src={artist.image} alt="" fill sizes="(max-width: 768px) 55vw, 340px" quality={90} style={artist.focus ? { objectPosition: artist.focus } : undefined} className="object-cover object-[center_25%] transition duration-500 md:group-hover:scale-110" />
         </span>
         {live && (
           <span className="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#0b0b0c] bg-ds-red">
@@ -321,7 +321,7 @@ export function ReleaseCard({ release, artistName, artistSlug }: { release: Radi
       <p className="truncate text-xs text-white/50">
         {artistName ? (
           artistSlug ? (
-            <Link href={`/spotlight/artista/${artistSlug}`} className="md:hover:text-white md:hover:underline">
+            <Link href={`/showcase/artista/${artistSlug}`} className="md:hover:text-white md:hover:underline">
               {artistName}
             </Link>
           ) : (

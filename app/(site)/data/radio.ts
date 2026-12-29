@@ -1,20 +1,20 @@
 import { artists, type Artist, type Release } from "./artists";
 import { PLAYLISTS } from "./home";
 import { undergroundTracks, type Track } from "./discover";
-import { spotlightArtists } from "./spotlight";
+import { showcaseArtists } from "./showcase";
 
 /* ═══════════════════════════════════════════════════════════════
-   DARKSIDE SPOTLIGHT — DATOS DE LA PLATAFORMA
+   DARKSIDE SHOWCASE — DATOS DE LA PLATAFORMA
    No hay que cargar nada dos veces: la plataforma se arma sola con
    lo que ya está en el sitio.
 
    · Cada artista de data/artists.ts tiene su portal en
-     /spotlight/artista/<slug>. Un artista nuevo que empieza a colaborar con
+     /showcase/artista/<slug>. Un artista nuevo que empieza a colaborar con
      Darkside: se suma a esa lista y su portal aparece solo.
    · Sus temas salen de data/discover.ts: se reconocen por el nombre
      del artista (o de uno de sus proyectos, en "projects").
    · Sus lanzamientos: los "releases" de la ficha más los del
-     Spotlight (data/spotlight.ts) con el mismo nombre.
+     Showcase (data/showcase.ts) con el mismo nombre.
    ═══════════════════════════════════════════════════════════════ */
 
 /* "B'Reshith", "B'RESHITH" y "breshith" son el mismo nombre */
@@ -40,7 +40,7 @@ export type RadioRelease = {
   tracks?: string[];
 };
 
-export type ArtistStatus = "current" | "spotlight" | "past";
+export type ArtistStatus = "current" | "showcase" | "past";
 
 export type RadioArtist = {
   artist: Artist;
@@ -51,7 +51,7 @@ export type RadioArtist = {
   genres: string[];
   /* colabora hoy con Darkside */
   current: boolean;
-  /* current: colabora hoy · spotlight: promociona su música acá · past: pasó por Darkside */
+  /* current: colabora hoy · showcase: promociona su música acá · past: pasó por Darkside */
   status: ArtistStatus;
 };
 
@@ -86,8 +86,8 @@ function buildArtist(artist: Artist): RadioArtist {
     description: r.description,
     tracks: r.tracks,
   }));
-  /* Spotlight: suma lo que la ficha no tiene, y completa links/portada */
-  for (const s of spotlightArtists) {
+  /* Showcase: suma lo que la ficha no tiene, y completa links/portada */
+  for (const s of showcaseArtists) {
     if (!names.has(normalize(s.artist))) continue;
     const same = releases.find((r) => normalize(r.title) === normalize(s.release));
     if (same) {
@@ -105,21 +105,21 @@ function buildArtist(artist: Artist): RadioArtist {
     .map((g) => g.trim())
     .filter(Boolean);
 
-  const status: ArtistStatus = artist.current ? "current" : artist.spotlight ? "spotlight" : "past";
+  const status: ArtistStatus = artist.current ? "current" : artist.showcase ? "showcase" : "past";
   return { artist, displayName: titleCase(artist.name.trim()), tracks, releases, genres, current: status === "current", status };
 }
 
-/* Primero los que colaboran hoy, después los de Spotlight y al final los que pasaron */
-const ORDER: Record<ArtistStatus, number> = { current: 0, spotlight: 1, past: 2 };
+/* Primero los que colaboran hoy, después los de Showcase y al final los que pasaron */
+const ORDER: Record<ArtistStatus, number> = { current: 0, showcase: 1, past: 2 };
 export const radioArtists: RadioArtist[] = artists.map(buildArtist).sort((a, b) => ORDER[a.status] - ORDER[b.status]);
 export const currentArtists = radioArtists.filter((a) => a.current);
-export const inSpotlight = radioArtists.filter((a) => a.status === "spotlight");
+export const inShowcase = radioArtists.filter((a) => a.status === "showcase");
 export const pastArtists = radioArtists.filter((a) => a.status === "past");
 
 /* Cómo se nombra la relación con Darkside */
 const STATUS_LABEL: Record<ArtistStatus, string> = {
   current: "Colabora con Darkside",
-  spotlight: "En Spotlight",
+  showcase: "En Showcase",
   past: "Pasó por Darkside",
 };
 export const statusLabel = (status: ArtistStatus) => STATUS_LABEL[status];
@@ -137,7 +137,7 @@ export const artistSlugForTrack = (trackId: string) => trackToArtist.get(trackId
 export const radioTracks = undergroundTracks;
 
 /* ── Playlists ──
-   Darkside's Pick (todos los temas), una "Spotlight" por género con
+   Darkside's Pick (todos los temas), una "Showcase" por género con
    al menos dos temas, y las que están en preparación (data/home.ts). */
 export type RadioPlaylist = {
   id: string;
@@ -153,16 +153,16 @@ const MIX_GENRES = ["Pop", "Rock", "Funk"];
 export const radioPlaylists: RadioPlaylist[] = [
   { id: "darkside-pick", title: "Darkside's Pick", subtitle: "La selección de Darkside", tracks: undergroundTracks },
   ...MIX_GENRES.map((g) => ({
-    id: `spotlight-${normalize(g)}`,
-    title: `Spotlight ${g}`,
+    id: `showcase-${normalize(g)}`,
+    title: `Showcase ${g}`,
     subtitle: `Lo más ${g.toLowerCase()} de los artistas Darkside`,
     tracks: undergroundTracks.filter((t) => normalize(t.genre).includes(normalize(g))),
   })).filter((p) => p.tracks.length >= 2),
   ...PLAYLISTS.items.map((p) => ({ id: normalize(p.name), title: p.name, subtitle: p.subtitle, tracks: [], soon: true })),
 ];
 
-/* Lanzamientos para la portada: Spotlight, del más nuevo al más viejo */
-export const latestReleases = spotlightArtists.map((s) => {
+/* Lanzamientos para la portada: Showcase, del más nuevo al más viejo */
+export const latestReleases = showcaseArtists.map((s) => {
   const owner = radioArtists.find((a) => a.artist.name && normalize(a.artist.name) === normalize(s.artist));
   return { ...s, artistSlug: owner?.artist.slug };
 });
@@ -198,7 +198,7 @@ export function youtubeEmbed(url?: string) {
 }
 
 /* ── Recomendaciones del mes ──
-   La sección grande de arriba de Spotlight. Para el mes siguiente:
+   La sección grande de arriba de Showcase. Para el mes siguiente:
    cambiar "month" y "picks" (el id de cada tema está en data/discover.ts;
    el primero es el destacado). "note" es una línea de por qué lo
    recomendamos. */

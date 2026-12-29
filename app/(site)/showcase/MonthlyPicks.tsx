@@ -11,7 +11,7 @@ import { Bars, useCoverVars, useQueueState } from "./ui";
 
 /* ═══════════════════════════════════════════════════════════════
    RECOMENDACIONES DEL MES
-   Lo primero que se ve al entrar a Spotlight: bien grande, con el
+   Lo primero que se ve al entrar a Showcase: bien grande, con el
    color de la portada del tema destacado. Se cambia cada mes en
    data/radio.ts (MONTHLY).
    ═══════════════════════════════════════════════════════════════ */
@@ -107,7 +107,7 @@ export default function MonthlyPicks() {
                     <span className="min-w-0 flex-1">
                       <span className={`block truncate font-semibold ${on ? "text-ds-red-soft" : ""}`}>{p.track.title}</span>
                       {p.slug ? (
-                        <Link href={`/spotlight/artista/${p.slug}`} className="block truncate text-sm text-white/65 md:hover:text-white md:hover:underline">
+                        <Link href={`/showcase/artista/${p.slug}`} className="block truncate text-sm text-white/65 md:hover:text-white md:hover:underline">
                           {p.track.artist}
                         </Link>
                       ) : (

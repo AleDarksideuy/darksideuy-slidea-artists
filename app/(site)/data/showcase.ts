@@ -1,10 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════
-   SPOTLIGHT — ÚLTIMOS LANZAMIENTOS
+   SHOWCASE — ÚLTIMOS LANZAMIENTOS
    Para sumar uno nuevo, agregalo a la lista con su fecha ("date",
    año-mes): la sección los ordena sola, del más nuevo al más viejo.
    ═══════════════════════════════════════════════════════════════ */
 
-export type SpotlightRelease = {
+export type ShowcaseRelease = {
   id: number;
   artist: string;
   release: string;
@@ -18,7 +18,7 @@ export type SpotlightRelease = {
   youtube?: string;
 };
 
-const releases: SpotlightRelease[] = [
+const releases: ShowcaseRelease[] = [
   {
     id: 5,
     artist: "Zonno",
@@ -68,4 +68,4 @@ const releases: SpotlightRelease[] = [
 ];
 
 /* Del más nuevo al más viejo */
-export const spotlightArtists = [...releases].sort((a, b) => b.date.localeCompare(a.date));
+export const showcaseArtists = [...releases].sort((a, b) => b.date.localeCompare(a.date));

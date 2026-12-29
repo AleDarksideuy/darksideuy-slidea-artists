@@ -20,7 +20,7 @@ type MusicContextValue = {
   audio: React.RefObject<HTMLAudioElement | null>;
   /* Analizador de frecuencias (null hasta el primer play, o si el navegador no lo permite) */
   analyser: React.RefObject<AnalyserNode | null>;
-  /* Para Darkside Spotlight: contexto de audio (estática), volumen del tema
+  /* Para Darkside Showcase: contexto de audio (estática), volumen del tema
      y sintonizar un tema desde un buen momento (no desde la intro) */
   getAudioContext: () => AudioContext | null;
   setTrackVolume: (volume: number) => void;
@@ -29,7 +29,7 @@ type MusicContextValue = {
   sheetOpen: boolean;
   setSheetOpen: (open: boolean) => void;
   toggle: (id?: string) => void;
-  /* Darkside Spotlight: reproducir una lista (un artista, un género…).
+  /* Darkside Showcase: reproducir una lista (un artista, un género…).
      Siguiente / anterior recorren esa lista en vez de todos los temas. */
   playQueue: (ids: string[], startId?: string) => void;
   queueIds: string[] | null;
@@ -233,7 +233,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     ms.metadata = new MediaMetadata({
       title: current.title,
       artist: current.artist,
-      album: "Darkside Spotlight",
+      album: "Darkside Showcase",
       artwork: ["96x96", "192x192", "256x256", "512x512"].map((sizes) => ({ src, sizes, type })),
     });
     const set = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {

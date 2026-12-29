@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { currentArtists, inSpotlight, latestReleases, pastArtists, radioArtists, radioGenres, radioPlaylists, radioTracks, type RadioArtist } from "../data/radio";
+import { currentArtists, inShowcase, latestReleases, pastArtists, radioArtists, radioGenres, radioPlaylists, radioTracks, type RadioArtist } from "../data/radio";
 import { motion } from "framer-motion";
 
 import MonthlyPicks from "./MonthlyPicks";
@@ -11,7 +11,7 @@ import { ArtistInvite } from "./RadioShell";
 import { ArtistCircle, PlaylistCard, PlayButton, QuickPicks, Rail, ReleaseCard, Reveal, SectionTitle, useCoverVars, useQueueState } from "./ui";
 
 /* ═══════════════════════════════════════════════════════════════
-   DARKSIDE SPOTLIGHT — INICIO
+   DARKSIDE SHOWCASE — INICIO
    Saludo, géneros, destacados, selección rápida, artistas,
    playlists y nuevos lanzamientos.
    ═══════════════════════════════════════════════════════════════ */
@@ -24,13 +24,14 @@ function NowInDarkside({ item }: { item: RadioArtist }) {
   const latest = releases[0];
   return (
     <div style={vars} className="group relative isolate overflow-hidden rounded-3xl bg-[rgba(var(--c),0.25)]">
-      <Link href={`/spotlight/artista/${artist.slug}`} aria-label={`Ver a ${displayName}`} className="absolute inset-0 z-10" />
+      <Link href={`/showcase/artista/${artist.slug}`} aria-label={`Ver a ${displayName}`} className="absolute inset-0 z-10" />
       <div className="relative aspect-[16/10] w-full sm:aspect-[16/9]">
         <Image
           src={artist.image}
           alt=""
           fill
-          sizes="(max-width: 768px) 100vw, 40rem"
+          sizes="(max-width: 768px) 130vw, 40rem"
+          quality={90}
           className="radio-kenburns object-cover object-[center_30%] transition duration-700 md:group-hover:scale-105"
         />
         <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[rgba(11,11,12,0.95)] via-[rgba(11,11,12,0.35)] to-transparent" />
@@ -86,7 +87,7 @@ export default function RadioHome() {
         {radioGenres.map((g) => (
           <Link
             key={g}
-            href={`/spotlight/buscar?genero=${encodeURIComponent(g)}`}
+            href={`/showcase/buscar?genero=${encodeURIComponent(g)}`}
             className="shrink-0 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white/90 transition active:bg-white/20 md:hover:bg-white/20"
           >
             {g}
@@ -116,11 +117,11 @@ export default function RadioHome() {
         </Reveal>
       )}
 
-      {inSpotlight.length > 0 && (
+      {inShowcase.length > 0 && (
         <Reveal className="mt-10">
-          <SectionTitle subtitle="Artistas que promocionan su música acá" title="En Spotlight" />
+          <SectionTitle subtitle="Artistas que promocionan su música acá" title="En Showcase" />
           <Rail kind="circle">
-            {inSpotlight.map((a) => (
+            {inShowcase.map((a) => (
               <ArtistCircle key={a.artist.slug} item={a} />
             ))}
           </Rail>
@@ -128,7 +129,7 @@ export default function RadioHome() {
       )}
 
       <Reveal className="mt-10">
-        <SectionTitle subtitle="Artistas que colaboraron con nosotros" title="Pasaron por Darkside" href="/spotlight/biblioteca" />
+        <SectionTitle subtitle="Artistas que colaboraron con nosotros" title="Pasaron por Darkside" href="/showcase/biblioteca" />
         <Rail kind="circle">
           {pastArtists.map((a) => (
             <ArtistCircle key={a.artist.slug} item={a} />
@@ -182,7 +183,7 @@ function Featured() {
       {withNews.map((a) => (
         <FeaturedCard
           key={a.artist.slug}
-          href={`/spotlight/artista/${a.artist.slug}`}
+          href={`/showcase/artista/${a.artist.slug}`}
           image={a.artist.image}
           label={`Nuevo ${a.releases[0].type === "Album" ? "álbum" : a.releases[0].type}`}
           title={a.releases[0].title}
@@ -205,7 +206,7 @@ function FeaturedCard({ href, image, label, title, subtitle, ids }: { href?: str
       }`}
     >
       <div className="relative aspect-[16/11] overflow-hidden">
-        {image && <Image src={image} alt="" fill sizes="(max-width: 768px) 86vw, 33vw" className="radio-kenburns object-cover" />}
+        {image && <Image src={image} alt="" fill sizes="(max-width: 768px) 110vw, 40vw" quality={90} className="radio-kenburns object-cover" />}
         {/* degradé con el color de la portada, como en Apple Music */}
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[rgba(var(--c),0.95)] via-[rgba(var(--c),0.25)] to-transparent" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />

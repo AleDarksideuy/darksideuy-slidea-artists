@@ -11,8 +11,16 @@ const nextConfig: NextConfig = {
         destination: "/expediente-del-artista/:path*",
         permanent: true,
       },
+      /* Darkside Spotlight pasó a llamarse Darkside Showcase */
+      {
+        source: "/spotlight/:path*",
+        destination: "/showcase/:path*",
+        permanent: true,
+      },
     ];
   },
+  /* 90 = fotos grandes de los artistas; el resto sigue en 75 */
+  images: { qualities: [75, 90] },
 };
 
 export default function config(phase: string): NextConfig {
