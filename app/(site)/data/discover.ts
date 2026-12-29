@@ -297,4 +297,102 @@ export const undergroundTracks: Track[] = [
     soundcloud: ""
   },
 
+  {
+    id: "leo-silveira-01",
+    title: "La orden secreta",
+    artist: "Leo Silveira",
+    cover: "/artists/releases/La_Orden_Secreta_Cover.webp",
+    preview: "/discover/previews/La orden secreta.m4a",
+    releaseDate: "2024-04-06",
+    genre: "Rock instrumental",
+    duration: "3:32",
+    spotify: "https://open.spotify.com/intl-es/track/3s39ZXI0lhL6ZaD56RLmej",
+    youtube: "https://www.youtube.com/watch?v=RfUmMumFjp4",
+    soundcloud: ""
+  },
+
+  {
+    id: "leo-silveira-02",
+    title: "Dream of Saturday",
+    artist: "Leo Silveira",
+    cover: "/artists/releases/La_Orden_Secreta_Cover.webp",
+    preview: "/discover/previews/Dream of Saturday.m4a",
+    releaseDate: "2024-04-06",
+    genre: "Rock instrumental",
+    duration: "3:16",
+    spotify: "https://open.spotify.com/intl-es/track/0kWC5KeGN2oyagjBiyDxMW",
+    youtube: "https://www.youtube.com/watch?v=HYoxx3BT1x8",
+    soundcloud: ""
+  },
+
+  {
+    id: "leo-silveira-03",
+    title: "Inclemencias en Yamadera",
+    artist: "Leo Silveira",
+    cover: "/artists/releases/La_Orden_Secreta_Cover.webp",
+    preview: "/discover/previews/Inclemencias en Yamadera.m4a",
+    releaseDate: "2024-04-06",
+    genre: "Rock instrumental",
+    duration: "3:12",
+    spotify: "https://open.spotify.com/intl-es/track/07G62E4ZSJrdlTIkY7yeEe",
+    youtube: "",
+    soundcloud: ""
+  },
+
+  {
+    id: "leo-silveira-04",
+    title: "Jenga",
+    artist: "Leo Silveira",
+    cover: "/artists/releases/La_Orden_Secreta_Cover.webp",
+    preview: "/discover/previews/Jenga.m4a",
+    releaseDate: "2024-04-06",
+    genre: "Rock instrumental",
+    duration: "4:21",
+    spotify: "https://open.spotify.com/intl-es/track/6LHuPqxtPIFoN6h2N0d4f0",
+    youtube: "https://www.youtube.com/watch?v=aLnNB0rm74Q",
+    soundcloud: ""
+  },
+
+  {
+    id: "leo-silveira-05",
+    title: "Awen",
+    artist: "Leo Silveira",
+    cover: "/artists/releases/La_Orden_Secreta_Cover.webp",
+    preview: "/discover/previews/Awen.m4a",
+    releaseDate: "2024-04-06",
+    genre: "Rock instrumental",
+    duration: "3:30",
+    spotify: "https://open.spotify.com/intl-es/track/3bgpqE6htMkvwjqIdzqJSY",
+    youtube: "https://www.youtube.com/watch?v=7d7AUEeKIx4",
+    soundcloud: ""
+  },
+
+  {
+    id: "leo-silveira-06",
+    title: "La fiesta de los locos",
+    artist: "Leo Silveira",
+    cover: "/artists/releases/La_Orden_Secreta_Cover.webp",
+    preview: "/discover/previews/La fiesta de los locos.m4a",
+    releaseDate: "2024-04-06",
+    genre: "Rock instrumental",
+    duration: "3:54",
+    spotify: "https://open.spotify.com/intl-es/track/6JO6tHWTjuY6ox493FSJEZ",
+    youtube: "https://www.youtube.com/watch?v=RrGxZV253Gc",
+    soundcloud: ""
+  },
+
+  {
+    id: "leo-silveira-07",
+    title: "Caroline",
+    artist: "Leo Silveira",
+    cover: "/artists/releases/La_Orden_Secreta_Cover.webp",
+    preview: "/discover/previews/Caroline.m4a",
+    releaseDate: "2024-04-06",
+    genre: "Rock instrumental",
+    duration: "5:13",
+    spotify: "https://open.spotify.com/intl-es/track/0PSZSFCJts3y1INycQIdY3",
+    youtube: "https://www.youtube.com/watch?v=XpeUO-X6GQ4",
+    soundcloud: ""
+  },
+
 ];

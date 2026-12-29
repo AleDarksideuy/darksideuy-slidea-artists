@@ -692,13 +692,16 @@ export const artists: Artist[] = [
     youtube: "https://www.youtube.com/@LeoSilveiraGTR",
     spotify: "https://open.spotify.com/intl-es/artist/1etRmPcmqfZFIxoTCrpB9h",
     youtubePlaylist: "https://www.youtube.com/watch?v=7d7AUEeKIx4", // "Awen", video oficial
-    spotifyPicks: [
-      { title: "Awen", duration: "3:30", spotify: "https://open.spotify.com/intl-es/track/3bgpqE6htMkvwjqIdzqJSY", youtube: "https://www.youtube.com/watch?v=7d7AUEeKIx4" },
-      { title: "Jenga", duration: "4:21", spotify: "https://open.spotify.com/intl-es/track/6LHuPqxtPIFoN6h2N0d4f0", youtube: "https://www.youtube.com/watch?v=aLnNB0rm74Q" },
-      { title: "Dream of Saturday", duration: "3:16", spotify: "https://open.spotify.com/intl-es/track/0kWC5KeGN2oyagjBiyDxMW", youtube: "https://www.youtube.com/watch?v=HYoxx3BT1x8" },
-      { title: "La orden secreta", duration: "3:32", spotify: "https://open.spotify.com/intl-es/track/3s39ZXI0lhL6ZaD56RLmej", youtube: "https://www.youtube.com/watch?v=RfUmMumFjp4" },
-      { title: "La fiesta de los locos", duration: "3:54", spotify: "https://open.spotify.com/intl-es/track/6JO6tHWTjuY6ox493FSJEZ", youtube: "https://www.youtube.com/watch?v=RrGxZV253Gc" },
-      { title: "Caroline", duration: "5:13", spotify: "https://open.spotify.com/intl-es/track/0PSZSFCJts3y1INycQIdY3", youtube: "https://www.youtube.com/watch?v=XpeUO-X6GQ4" },
+    releases: [
+      {
+        title: "La orden secreta",
+        type: "Album",
+        status: "Lanzado",
+        cover: "/artists/releases/La_Orden_Secreta_Cover.webp",
+        releaseDate: "Abril 2024",
+        spotify: "https://open.spotify.com/intl-es/album/0KX7MUTJI5ypHpZgCgqfrO",
+        tracks: ["La orden secreta", "Dream of Saturday", "Inclemencias en Yamadera", "Jenga", "Awen", "La fiesta de los locos", "Caroline"],
+      },
     ],
   },
   {
