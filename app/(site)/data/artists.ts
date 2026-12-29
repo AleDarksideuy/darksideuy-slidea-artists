@@ -723,9 +723,25 @@ export const artists: Artist[] = [
     tiktok: "https://www.tiktok.com/@romantic.barrio",
     youtubePlaylist: "https://www.youtube.com/watch?v=01ES27Drp1I", // "Mío y de nadie más", video oficial
     spotify: "https://open.spotify.com/intl-es/artist/26PSg4VS9mbqKqNoKsQuKs",
-    spotifyPicks: [
-      { title: "Mío y de nadie más", duration: "3:14", spotify: "https://open.spotify.com/intl-es/track/4WKkMBAMIO95x0N7bCbRMY", youtube: "https://www.youtube.com/watch?v=01ES27Drp1I" },
-      { title: "El Romántico", duration: "3:40", spotify: "https://open.spotify.com/intl-es/track/0V1PqM8of1Ps1i34246cKN", youtube: "https://www.youtube.com/watch?v=J1DwpEedkzM" },
+    releases: [
+      {
+        title: "El Romántico",
+        type: "Single",
+        status: "Lanzado",
+        cover: "/artists/releases/El_Romantico_Cover.webp",
+        releaseDate: "Octubre 2026",
+        spotify: "https://open.spotify.com/intl-es/album/5g9Uok9KoKkiBra6Gx81Ak",
+        youtube: "https://www.youtube.com/watch?v=J1DwpEedkzM",
+      },
+      {
+        title: "Mío y de nadie más",
+        type: "Single",
+        status: "Lanzado",
+        cover: "/artists/releases/Mio_Y_De_Nadie_Mas_Cover.webp",
+        releaseDate: "Junio 2026",
+        spotify: "https://open.spotify.com/intl-es/album/0nxDtIWCoOHw7Mu8YXL51M",
+        youtube: "https://www.youtube.com/watch?v=01ES27Drp1I",
+      },
     ],
   },
 ];

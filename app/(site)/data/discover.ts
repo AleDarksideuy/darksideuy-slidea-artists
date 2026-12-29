@@ -395,4 +395,32 @@ export const undergroundTracks: Track[] = [
     soundcloud: ""
   },
 
+  {
+    id: "romantic-barrio-01",
+    title: "El Romántico",
+    artist: "Romantic Barrio",
+    cover: "/artists/releases/El_Romantico_Cover.webp",
+    preview: "/discover/previews/El Romantico.mp3",
+    releaseDate: "2026-10-04",
+    genre: "Cumbia",
+    duration: "3:47",
+    spotify: "https://open.spotify.com/intl-es/track/0V1PqM8of1Ps1i34246cKN",
+    youtube: "https://www.youtube.com/watch?v=J1DwpEedkzM",
+    soundcloud: ""
+  },
+
+  {
+    id: "romantic-barrio-02",
+    title: "Mío y de nadie más",
+    artist: "Romantic Barrio",
+    cover: "/artists/releases/Mio_Y_De_Nadie_Mas_Cover.webp",
+    preview: "/discover/previews/Mio y de nadie mas.mp3",
+    releaseDate: "2026-06-12",
+    genre: "Cumbia",
+    duration: "3:55",
+    spotify: "https://open.spotify.com/intl-es/track/4WKkMBAMIO95x0N7bCbRMY",
+    youtube: "https://www.youtube.com/watch?v=01ES27Drp1I",
+    soundcloud: ""
+  },
+
 ];
