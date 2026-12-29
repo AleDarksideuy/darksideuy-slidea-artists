@@ -14,6 +14,7 @@ import {
   Play,
   Quote,
   Share2,
+  Radio,
   Sparkles,
 } from "lucide-react";
 import {
@@ -21,6 +22,7 @@ import {
   FaFacebook,
   FaInstagram,
   FaSpotify,
+  FaTiktok,
   FaYoutube,
 } from "react-icons/fa";
 import type { IconType } from "react-icons";
@@ -239,6 +241,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
               priority
               sizes="(max-width: 768px) 100vw, 72rem"
               className="object-cover object-[center_30%]"
+              style={artist.focus ? { objectPosition: artist.focus } : undefined}
             />
           </motion.div>
           <HeroClip src={artist.heroVideo} />
@@ -259,6 +262,10 @@ export default function ArtistPortal({ slug }: { slug: string }) {
               <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide backdrop-blur-md">
                 <Handshake size={14} className="text-ds-red-soft" /> Colabora
                 con Darkside
+              </span>
+            ) : item.status === "spotlight" ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide backdrop-blur-md">
+                <Radio size={13} className="text-ds-red-soft" /> En Spotlight
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white/75 backdrop-blur-md">
@@ -342,7 +349,7 @@ export default function ArtistPortal({ slug }: { slug: string }) {
           )}
 
           <div
-            className={`grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-8 ${latest ? "mt-10" : ""}`}
+            className={`grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-8 ${latest ? "mt-10" : ""}`}
           >
             <Reveal>
               {tracks.length || picks.length || setlistRelease ? (
@@ -1008,6 +1015,8 @@ function About({
       label: "Darkside",
       value: item.current ? (
         <span className="text-ds-red-soft">Colabora con Darkside</span>
+      ) : item.status === "spotlight" ? (
+        "En Spotlight"
       ) : (
         "Colaboró con Darkside"
       ),
@@ -1036,6 +1045,7 @@ function About({
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover"
+              style={artist.focus ? { objectPosition: artist.focus } : undefined}
             />
             <span
               aria-hidden
@@ -1056,7 +1066,9 @@ function About({
               <span className="block text-[15px] leading-relaxed text-white/75">
                 {item.current
                   ? `${displayName} colabora con Darkside UY.`
-                  : `${displayName} colaboró con Darkside UY.`}{" "}
+                  : item.status === "spotlight"
+                    ? `${displayName} está en Darkside Spotlight.`
+                    : `${displayName} colaboró con Darkside UY.`}{" "}
                 {genres.join(", ")} desde {titleCase(artist.city)}, {country}.
               </span>
             )}
@@ -1173,7 +1185,7 @@ function Booking({
 /* ── Redes ── */
 
 const SOCIALS: {
-  key: "instagram" | "spotify" | "youtube" | "facebook";
+  key: "instagram" | "spotify" | "youtube" | "tiktok" | "facebook";
   label: string;
   icon: IconType;
   bg: string;
@@ -1201,6 +1213,13 @@ const SOCIALS: {
     cta: "Sus videos",
   },
   {
+    key: "tiktok",
+    label: "TikTok",
+    icon: FaTiktok,
+    bg: "bg-black ring-1 ring-white/20",
+    cta: "Sus videos cortos",
+  },
+  {
     key: "facebook",
     label: "Facebook",
     icon: FaFacebook,
@@ -1214,7 +1233,7 @@ function handleOf(url: string, kind: string) {
   try {
     const parts = new URL(url.trim()).pathname.split("/").filter(Boolean);
     if (kind === "instagram" && parts[0]) return `@${parts[0]}`;
-    if (kind === "youtube") return parts.find((p) => p.startsWith("@"));
+    if (kind === "youtube" || kind === "tiktok") return parts.find((p) => p.startsWith("@"));
   } catch {
     /* link mal escrito: se muestra el texto genérico */
   }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { getRadioArtist, radioArtists } from "../../../data/radio";
+import { getRadioArtist, radioArtists, statusLabel } from "../../../data/radio";
 import { ArtistJsonLd } from "../../../components/JsonLd";
 import ArtistPortal from "./ArtistPortal";
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/spotlight/artista
   if (!item) return { title: "Artista no encontrado" };
   const description =
     item.artist.description ||
-    `${item.artist.category} · ${item.artist.city}, ${item.artist.country}. ${item.current ? "Colabora con Darkside" : "Pasó por Darkside"}. Escuchalo en Darkside Spotlight.`;
+    `${item.artist.category} · ${item.artist.city}, ${item.artist.country}. ${statusLabel(item.status)}. Escuchalo en Darkside Spotlight.`;
   return {
     title: item.displayName,
     description,

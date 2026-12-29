@@ -10,8 +10,9 @@ import { shareLink } from "../lib/share";
 
 /* Quiénes aparecen en el lineup de la home (Zonno conserva su ficha, pero no va acá) */
 const HIDDEN = new Set(["zonno"]);
-/* Los que colaboran hoy con Darkside (current) van primero y llevan su marca */
-const lineup = artists.filter((a) => !HIDDEN.has(a.slug)).sort((a, b) => Number(!!b.current) - Number(!!a.current));
+/* Los de Spotlight (llegaron por el formulario) no van acá: solo quienes colaboran o colaboraron.
+   Los que colaboran hoy con Darkside (current) van primero y llevan su marca */
+const lineup = artists.filter((a) => !HIDDEN.has(a.slug) && !a.spotlight).sort((a, b) => Number(!!b.current) - Number(!!a.current));
 
 /* Lo último que publicó (o lo próximo que viene) */
 export function latestRelease(artist: Artist) {

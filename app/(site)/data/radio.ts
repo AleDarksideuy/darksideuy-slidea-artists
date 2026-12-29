@@ -40,6 +40,8 @@ export type RadioRelease = {
   tracks?: string[];
 };
 
+export type ArtistStatus = "current" | "spotlight" | "past";
+
 export type RadioArtist = {
   artist: Artist;
   /* Nombre como se muestra (las fichas lo tienen en mayúsculas) */
@@ -47,8 +49,10 @@ export type RadioArtist = {
   tracks: Track[];
   releases: RadioRelease[];
   genres: string[];
-  /* colabora hoy con Darkside (los demás "pasaron por Darkside") */
+  /* colabora hoy con Darkside */
   current: boolean;
+  /* current: colabora hoy · spotlight: promociona su música acá · past: pasó por Darkside */
+  status: ArtistStatus;
 };
 
 /* "ZONNO" → "Zonno"; deja como está lo que ya trae minúsculas */
@@ -101,16 +105,24 @@ function buildArtist(artist: Artist): RadioArtist {
     .map((g) => g.trim())
     .filter(Boolean);
 
-  return { artist, displayName: titleCase(artist.name.trim()), tracks, releases, genres, current: !!artist.current };
+  const status: ArtistStatus = artist.current ? "current" : artist.spotlight ? "spotlight" : "past";
+  return { artist, displayName: titleCase(artist.name.trim()), tracks, releases, genres, current: status === "current", status };
 }
 
-/* Los que colaboran hoy con Darkside van primero */
-export const radioArtists: RadioArtist[] = artists.map(buildArtist).sort((a, b) => Number(b.current) - Number(a.current));
+/* Primero los que colaboran hoy, después los de Spotlight y al final los que pasaron */
+const ORDER: Record<ArtistStatus, number> = { current: 0, spotlight: 1, past: 2 };
+export const radioArtists: RadioArtist[] = artists.map(buildArtist).sort((a, b) => ORDER[a.status] - ORDER[b.status]);
 export const currentArtists = radioArtists.filter((a) => a.current);
-export const pastArtists = radioArtists.filter((a) => !a.current);
+export const inSpotlight = radioArtists.filter((a) => a.status === "spotlight");
+export const pastArtists = radioArtists.filter((a) => a.status === "past");
 
 /* Cómo se nombra la relación con Darkside */
-export const statusLabel = (current: boolean) => (current ? "Colabora con Darkside" : "Pasó por Darkside");
+const STATUS_LABEL: Record<ArtistStatus, string> = {
+  current: "Colabora con Darkside",
+  spotlight: "En Spotlight",
+  past: "Pasó por Darkside",
+};
+export const statusLabel = (status: ArtistStatus) => STATUS_LABEL[status];
 
 export function getRadioArtist(slug: string) {
   return radioArtists.find((a) => a.artist.slug === slug);

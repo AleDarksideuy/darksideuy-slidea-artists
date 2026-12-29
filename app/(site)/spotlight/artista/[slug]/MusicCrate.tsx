@@ -32,6 +32,7 @@ type SetlistRow = {
   title: string;
   duration?: string;
   spotify?: string;
+  youtube?: string;
   by?: string;
   track?: Track;
 };
@@ -45,7 +46,7 @@ export function Setlist({
 }: {
   tracks: Track[];
   /* Temas elegidos en Spotify, cuando no hay temas para escuchar acá */
-  picks?: { title: string; spotify: string; by?: string; duration?: string }[];
+  picks?: { title: string; spotify: string; youtube?: string; by?: string; duration?: string }[];
   /* Sin temas para escuchar acá: el setlist sale de las canciones de su disco */
   release?: RadioRelease;
   artistSpotify?: string;
@@ -57,7 +58,7 @@ export function Setlist({
   /* Primero los que suenan acá, después los elegidos en Spotify; sin
      ninguno de los dos, las canciones de su disco */
   const own: SetlistRow[] = tracks.map((t) => ({ key: t.id, title: t.title, duration: t.duration, spotify: t.spotify?.trim() || undefined, track: t, by: t.artist.toLowerCase() !== name.toLowerCase() ? t.artist : undefined }));
-  const fromSpotify: SetlistRow[] = picks.map((p, i) => ({ key: `${i}-${p.title}`, title: p.title, duration: p.duration, spotify: p.spotify, by: p.by }));
+  const fromSpotify: SetlistRow[] = picks.map((p, i) => ({ key: `${i}-${p.title}`, title: p.title, duration: p.duration, spotify: p.spotify, youtube: p.youtube, by: p.by }));
   const rows: SetlistRow[] =
     own.length || fromSpotify.length
       ? [...own, ...fromSpotify]
@@ -113,7 +114,7 @@ export function Setlist({
                 >
                   <span className="flex items-center gap-2">
                     <span
-                      className={`truncate font-display text-[1.05rem] font-bold uppercase leading-tight tracking-tight md:text-[1.2rem] ${
+                      className={`line-clamp-2 font-display text-[1.05rem] font-bold uppercase leading-tight tracking-tight md:text-[1.2rem] ${
                         isCurrent ? "text-ds-red underline decoration-ds-red decoration-[3px] underline-offset-4" : play ? "md:group-hover:underline md:group-hover:decoration-2 md:group-hover:underline-offset-4" : ""
                       }`}
                     >
@@ -144,6 +145,17 @@ export function Setlist({
                     <FaSpotify size={18} />
                   </a>
                 )}
+                {r.youtube && (
+                  <a
+                    href={r.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ver ${r.title} en YouTube`}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#151515] text-[#ff3b3b] transition active:scale-90 md:hover:scale-105"
+                  >
+                    <FaYoutube size={18} />
+                  </a>
+                )}
                 {play && (
                   <button
                     type="button"
@@ -172,7 +184,7 @@ export function Setlist({
           </a>
         )}
         <p className="relative mt-2 text-center font-mono text-[10px] uppercase tracking-wider text-[#151515]/50">
-          {tracks.length ? "El verde abre Spotify · el play suena acá" : "Cada tema abre en Spotify"}
+          {tracks.length ? "El verde abre Spotify · el play suena acá" : rows.some((r) => r.youtube) ? "El verde abre Spotify · el rojo, YouTube" : "Cada tema abre en Spotify"}
         </p>
       </div>
     </div>

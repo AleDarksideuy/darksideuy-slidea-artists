@@ -276,7 +276,7 @@ export function ArtistCircle({ item }: { item: RadioArtist }) {
       <span className="mt-2 block truncate text-sm font-semibold">{displayName}</span>
       <span className={`block truncate text-xs ${item.current && !live ? "font-medium text-ds-red-soft" : "text-white/50"}`}>
         {/* la marca roja solo para quien colabora hoy con Darkside; el resto, su ciudad */}
-        {live ? "Sonando ahora" : item.current ? statusLabel(true) : titleCaseCity(artist.city)}
+        {live ? "Sonando ahora" : item.current ? statusLabel("current") : titleCaseCity(artist.city)}
       </span>
     </Link>
   );

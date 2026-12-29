@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { currentArtists, latestReleases, pastArtists, radioArtists, radioGenres, radioPlaylists, radioTracks, type RadioArtist } from "../data/radio";
+import { currentArtists, inSpotlight, latestReleases, pastArtists, radioArtists, radioGenres, radioPlaylists, radioTracks, type RadioArtist } from "../data/radio";
 import { motion } from "framer-motion";
 
 import MonthlyPicks from "./MonthlyPicks";
@@ -113,6 +113,17 @@ export default function RadioHome() {
               <NowInDarkside key={a.artist.slug} item={a} />
             ))}
           </div>
+        </Reveal>
+      )}
+
+      {inSpotlight.length > 0 && (
+        <Reveal className="mt-10">
+          <SectionTitle subtitle="Artistas que promocionan su música acá" title="En Spotlight" />
+          <Rail kind="circle">
+            {inSpotlight.map((a) => (
+              <ArtistCircle key={a.artist.slug} item={a} />
+            ))}
+          </Rail>
         </Reveal>
       )}
 

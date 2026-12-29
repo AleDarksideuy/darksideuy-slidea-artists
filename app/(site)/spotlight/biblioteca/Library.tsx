@@ -28,7 +28,7 @@ export default function Library() {
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium">{a.displayName}</span>
           <span className="block truncate text-[13px] text-white/50">
-            <span className={a.current ? "text-ds-red-soft" : ""}>{statusLabel(a.current)}</span> · {a.artist.city}
+            <span className={a.current ? "text-ds-red-soft" : ""}>{statusLabel(a.status)}</span> · {a.artist.city}
           </span>
         </span>
         <ChevronRight size={18} className="shrink-0 text-white/30" />
@@ -67,9 +67,16 @@ export default function Library() {
         </Reveal>
       )}
 
+      {rest.some((a) => a.status === "spotlight") && (
+        <Reveal className="mt-10">
+          <SectionTitle subtitle="Artistas que promocionan su música acá" title="En Spotlight" />
+          <ul className="md:grid md:grid-cols-2 md:gap-x-6">{rest.filter((a) => a.status === "spotlight").map(row)}</ul>
+        </Reveal>
+      )}
+
       <Reveal className="mt-10">
         <SectionTitle subtitle="Artistas que colaboraron con nosotros" title="Pasaron por Darkside" />
-        <ul className="md:grid md:grid-cols-2 md:gap-x-6">{rest.filter((a) => !a.current).map(row)}</ul>
+        <ul className="md:grid md:grid-cols-2 md:gap-x-6">{rest.filter((a) => a.status === "past").map(row)}</ul>
       </Reveal>
     </div>
   );

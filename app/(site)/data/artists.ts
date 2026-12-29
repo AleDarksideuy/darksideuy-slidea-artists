@@ -72,7 +72,9 @@ export interface Artist {
   facebook?: string;
   youtube?: string;
   spotify?: string;
+  tiktok?: string;
 
+    /* playlist o video que se reproduce en la sección Videos */
     youtubePlaylist?: string;
 
     latestDates?: {
@@ -102,6 +104,16 @@ export interface Artist {
      artista empieza o deja de colaborar con Darkside, se cambia solo esto. */
   current?: boolean;
 
+  /* true = promociona su música en Darkside Spotlight (llegó por el
+     formulario de /spotlight/postulate). No colabora ni colaboró con la
+     productora: va en el grupo "En Spotlight", sin botón de contratar, y
+     no aparece en los artistas de la home. */
+  spotlight?: boolean;
+
+  /* Qué parte de la foto se ve cuando se recorta (object-position), si el
+     encuadre de siempre corta caras. Ej.: "50% 0%" = pegada arriba. */
+  focus?: string;
+
   /* Hasta 3 publicaciones o reels de Instagram para su portal (links
      públicos, el primero va destacado como "Lo último"). Se eligen a mano. */
   instagramPosts?: string[];
@@ -109,7 +121,7 @@ export interface Artist {
   /* Temas de Spotify para su Setlist cuando no tiene temas subidos a
      Spotlight (por ejemplo, de sus distintos proyectos). "by" = el
      proyecto o artista que lo firma, si no es él. */
-  spotifyPicks?: { title: string; spotify: string; by?: string; duration?: string }[];
+  spotifyPicks?: { title: string; spotify: string; youtube?: string; by?: string; duration?: string }[];
   bio?: string[];
   quote?: string;
   members?: { name: string; role?: string }[];
@@ -656,6 +668,59 @@ export const artists: Artist[] = [
           "Mano arriba",
         ],
       },
+    ],
+  },
+  /* ── En Spotlight: artistas que llegaron por el formulario ── */
+  {
+    slug: "leo-silveira",
+    spotlight: true,
+    name: "Leo Silveira",
+    legalName: "Leo Silveira",
+    country: "Uruguay",
+    countryCode: "uy",
+    city: "Salto",
+    category: "Rock instrumental",
+    description: "Rock instrumental melódico, cargado de melodías y cambios rítmicos.",
+    bio: [
+      "Rock instrumental melódico, cargado de melodías y cambios rítmicos.",
+      "Este proyecto se basa en mi necesidad de componer música con un sentido estético y conceptual. En intentar plasmar en melodías y ritmos; ideales, sentimientos y paisajes. Siempre con una impronta volcada hacia lo que es el Rock en sus diferentes vertientes.",
+    ],
+    image: "/artists/leosilveira.webp",
+    avatar: "/artists/leosilveira.webp",
+    instagram: "https://www.instagram.com/leosilveiragtr/",
+    youtube: "https://www.youtube.com/@LeoSilveiraGTR",
+    spotify: "https://open.spotify.com/intl-es/artist/1etRmPcmqfZFIxoTCrpB9h",
+    youtubePlaylist: "https://www.youtube.com/watch?v=7d7AUEeKIx4", // "Awen", video oficial
+    spotifyPicks: [
+      { title: "Awen", duration: "3:30", spotify: "https://open.spotify.com/intl-es/track/3bgpqE6htMkvwjqIdzqJSY", youtube: "https://www.youtube.com/watch?v=7d7AUEeKIx4" },
+      { title: "Jenga", duration: "4:21", spotify: "https://open.spotify.com/intl-es/track/6LHuPqxtPIFoN6h2N0d4f0", youtube: "https://www.youtube.com/watch?v=aLnNB0rm74Q" },
+      { title: "Dream of Saturday", duration: "3:16", spotify: "https://open.spotify.com/intl-es/track/0kWC5KeGN2oyagjBiyDxMW", youtube: "https://www.youtube.com/watch?v=HYoxx3BT1x8" },
+      { title: "La orden secreta", duration: "3:32", spotify: "https://open.spotify.com/intl-es/track/3s39ZXI0lhL6ZaD56RLmej", youtube: "https://www.youtube.com/watch?v=RfUmMumFjp4" },
+      { title: "La fiesta de los locos", duration: "3:54", spotify: "https://open.spotify.com/intl-es/track/6JO6tHWTjuY6ox493FSJEZ", youtube: "https://www.youtube.com/watch?v=RrGxZV253Gc" },
+      { title: "Caroline", duration: "5:13", spotify: "https://open.spotify.com/intl-es/track/0PSZSFCJts3y1INycQIdY3", youtube: "https://www.youtube.com/watch?v=XpeUO-X6GQ4" },
+    ],
+  },
+  {
+    slug: "romantic-barrio",
+    spotlight: true,
+    name: "Romantic Barrio",
+    legalName: "Romantic Barrio",
+    country: "México",
+    countryCode: "mx",
+    city: "Ciudad de México",
+    category: "Cumbia",
+    description: "Somos un dúo conformado por John y Nina que integra los sonidos de la calle con la cumbia y frecuencias sonideras y cadenciosas.",
+    members: [{ name: "John" }, { name: "Nina" }],
+    image: "/artists/romanticbarrio.webp",
+    avatar: "/artists/romanticbarrio.webp",
+    focus: "50% 0%",
+    instagram: "https://www.instagram.com/romanticbarrio/",
+    youtube: "https://www.youtube.com/@romanticbarrio",
+    tiktok: "https://www.tiktok.com/@romantic.barrio",
+    spotify: "https://open.spotify.com/intl-es/artist/26PSg4VS9mbqKqNoKsQuKs",
+    spotifyPicks: [
+      { title: "Mío y de nadie más", duration: "3:14", spotify: "https://open.spotify.com/intl-es/track/4WKkMBAMIO95x0N7bCbRMY" },
+      { title: "El Romántico", duration: "3:40", spotify: "https://open.spotify.com/intl-es/track/0V1PqM8of1Ps1i34246cKN" },
     ],
   },
 ];

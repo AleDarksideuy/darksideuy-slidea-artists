@@ -118,7 +118,7 @@ export function SiteJsonLd() {
 /* Portal del artista: el artista, sus redes y sus lanzamientos */
 export function ArtistJsonLd({ artist }: { artist: Artist }) {
   const url = `${SITE.url}/spotlight/artista/${artist.slug}`;
-  const sameAs = [artist.instagram, artist.spotify, artist.youtube, artist.facebook].filter((v): v is string => !!v);
+  const sameAs = [artist.instagram, artist.spotify, artist.youtube, artist.tiktok, artist.facebook].filter((v): v is string => !!v);
   const albums = (artist.releases ?? [])
     .filter((r) => r.status === "Lanzado")
     .map((r) => ({

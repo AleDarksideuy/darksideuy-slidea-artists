@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-mx" viewBox="0 0 640 480">
+  <path fill="#fff" d="M0 0h640v480H0z"/>
+  <path fill="#006847" d="M0 0h213.3v480H0z"/>
+  <path fill="#ce1126" d="M426.7 0H640v480H426.7z"/>
+  <path fill="#8c5a2b" d="M320 178c-34 0-52 28-46 60 5 26 24 40 46 40s41-14 46-40c6-32-12-60-46-60z"/>
+  <path fill="none" stroke="#3f7d3a" stroke-width="13" stroke-linecap="round" d="M258 250c6 40 32 60 62 60s56-20 62-60"/>
+</svg>
