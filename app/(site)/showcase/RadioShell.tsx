@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Home, Library, Maximize2, Pause, Play, Radio, Search, SkipBack, SkipForward } from "lucide-react";
 import { FaSpotify } from "react-icons/fa";
 
-import { artistSlugForTrack, radioArtists } from "../data/radio";
+import { allArtists, artistSlugForTrack, radioArtists, radioTracks } from "../data/radio";
 import { useCoverColor } from "../lib/color";
 import { useLibrary } from "../lib/library";
 import { useMusic } from "../music/MusicProvider";
@@ -142,7 +142,7 @@ function Brand() {
 /* Barra lateral: artistas que seguís primero, después el resto */
 function SidebarArtists({ pathname }: { pathname: string }) {
   const { following } = useLibrary();
-  const followed = following.map((slug) => radioArtists.find((a) => a.artist.slug === slug)).filter((a) => !!a);
+  const followed = following.map((slug) => allArtists.find((a) => a.artist.slug === slug)).filter((a) => !!a);
   const rest = radioArtists.filter((a) => !following.includes(a.artist.slug));
 
   const row = (a: (typeof radioArtists)[number]) => {
@@ -377,7 +377,7 @@ function NowPlaying() {
     };
   }, [sheetOpen, setSheetOpen]);
 
-  const queue = queueIds ? tracks.filter((t) => queueIds.includes(t.id)) : tracks;
+  const queue = queueIds ? tracks.filter((t) => queueIds.includes(t.id)) : radioTracks;
   const index = current ? queue.findIndex((t) => t.id === current.id) : -1;
   const upNext = index >= 0 ? [...queue.slice(index + 1), ...queue.slice(0, index)] : [];
   const slug = current ? artistSlugForTrack(current.id) : undefined;

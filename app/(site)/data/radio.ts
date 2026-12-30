@@ -111,7 +111,18 @@ function buildArtist(artist: Artist): RadioArtist {
 
 /* Primero los que colaboran hoy, después los de Showcase y al final los que pasaron */
 const ORDER: Record<ArtistStatus, number> = { current: 0, showcase: 1, past: 2 };
-export const radioArtists: RadioArtist[] = artists.map(buildArtist).sort((a, b) => ORDER[a.status] - ORDER[b.status]);
+/* Todos los que tienen portal, estén o no a la vista en Showcase */
+export const allArtists: RadioArtist[] = artists.map(buildArtist).sort((a, b) => ORDER[a.status] - ORDER[b.status]);
+
+/* De los que pasaron por Darkside, solo estos se muestran en Showcase. Los demás
+   conservan su portal (se llega desde "Pasaron por Darkside", en la home), pero
+   no salen en Showcase: ni ellos, ni sus temas, ni sus lanzamientos.
+   Para volver a mostrar a uno: sumar su slug acá. */
+const PAST_IN_SHOWCASE = new Set(["martin-arbelo"]);
+const isListed = (a: RadioArtist) => a.status !== "past" || PAST_IN_SHOWCASE.has(a.artist.slug);
+
+/* Los que se ven en Showcase */
+export const radioArtists = allArtists.filter(isListed);
 export const currentArtists = radioArtists.filter((a) => a.current);
 export const inShowcase = radioArtists.filter((a) => a.status === "showcase");
 export const pastArtists = radioArtists.filter((a) => a.status === "past");
@@ -125,16 +136,17 @@ const STATUS_LABEL: Record<ArtistStatus, string> = {
 export const statusLabel = (status: ArtistStatus) => STATUS_LABEL[status];
 
 export function getRadioArtist(slug: string) {
-  return radioArtists.find((a) => a.artist.slug === slug);
+  return allArtists.find((a) => a.artist.slug === slug);
 }
 
 /* De un tema a su portal (si el artista tiene uno) */
 const trackToArtist = new Map<string, string>();
-for (const a of radioArtists) for (const t of a.tracks) trackToArtist.set(t.id, a.artist.slug);
+for (const a of allArtists) for (const t of a.tracks) trackToArtist.set(t.id, a.artist.slug);
 export const artistSlugForTrack = (trackId: string) => trackToArtist.get(trackId);
 
-/* Todos los temas que suenan en la plataforma */
-export const radioTracks = undergroundTracks;
+/* Los temas que suenan en Showcase: todos menos los de artistas que no se muestran */
+const hiddenTracks = new Set(allArtists.filter((a) => !isListed(a)).flatMap((a) => a.tracks.map((t) => t.id)));
+export const radioTracks = undergroundTracks.filter((t) => !hiddenTracks.has(t.id));
 
 /* ── Playlists ──
    Darkside's Pick (todos los temas), una "Showcase" por género con
@@ -151,21 +163,42 @@ export type RadioPlaylist = {
 const MIX_GENRES = ["Pop", "Rock", "Funk"];
 
 export const radioPlaylists: RadioPlaylist[] = [
-  { id: "darkside-pick", title: "Darkside's Pick", subtitle: "La selección de Darkside", tracks: undergroundTracks },
+  { id: "darkside-pick", title: "Darkside's Pick", subtitle: "La selección de Darkside", tracks: radioTracks },
   ...MIX_GENRES.map((g) => ({
     id: `showcase-${normalize(g)}`,
     title: `Showcase ${g}`,
     subtitle: `Lo más ${g.toLowerCase()} de los artistas Darkside`,
-    tracks: undergroundTracks.filter((t) => normalize(t.genre).includes(normalize(g))),
+    tracks: radioTracks.filter((t) => normalize(t.genre).includes(normalize(g))),
   })).filter((p) => p.tracks.length >= 2),
   ...PLAYLISTS.items.map((p) => ({ id: normalize(p.name), title: p.name, subtitle: p.subtitle, tracks: [], soon: true })),
 ];
 
-/* Lanzamientos para la portada: Showcase, del más nuevo al más viejo */
-export const latestReleases = showcaseArtists.map((s) => {
-  const owner = radioArtists.find((a) => a.artist.name && normalize(a.artist.name) === normalize(s.artist));
-  return { ...s, artistSlug: owner?.artist.slug };
-});
+/* Lanzamientos para la portada: los ya publicados de los artistas que se ven
+   en Showcase, del más nuevo al más viejo */
+const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+/* "Diciembre 2026" → 202612 */
+const dateOrder = (date?: string) =>
+  Number(yearOf(date) ?? 0) * 100 + MONTHS.findIndex((m) => date?.toLowerCase().includes(m)) + 1;
+
+export const latestReleases = radioArtists
+  .flatMap((a) =>
+    a.releases
+      .filter((r) => r.cover && (!r.status || r.status === "Lanzado"))
+      .map((r) => ({
+        id: `${a.artist.slug}-${normalize(r.title)}`,
+        artist: a.displayName,
+        artistSlug: a.artist.slug,
+        release: r.title,
+        type: r.type,
+        year: r.year,
+        genre: a.artist.category,
+        image: r.cover,
+        spotify: r.spotify,
+        youtube: r.youtube,
+        order: dateOrder(r.date ?? r.year),
+      }))
+  )
+  .sort((a, b) => b.order - a.order);
 
 /* Géneros para "Explorar": de los artistas y de los temas */
 export const radioGenres = (() => {
@@ -205,12 +238,12 @@ export function youtubeEmbed(url?: string) {
 export const MONTHLY = {
   month: "Diciembre",
   year: 2026,
-  intro: "Lo que más sonó en Darkside este mes. Cuatro artistas para descubrir.",
+  intro: "Cuatro artistas para descubrir este mes, elegidos por Darkside.",
   picks: [
-    { track: "zonno-06", note: "Funk para arrancar el verano: groove de principio a fin." },
-    { track: "lupretinia-04", note: "Dreampop para bajar un cambio." },
-    { track: "los-espejos-07", note: "Rock de guitarras, directo y sin vueltas." },
-    { track: "johann-heyss-09", note: "Techno para cerrar la noche." },
+    { track: "amys-band-15", note: "El single nuevo de la banda, estrenado este mes." },
+    { track: "romantic-barrio-01", note: "Cumbia sonidera desde Ciudad de México." },
+    { track: "leo-silveira-05", note: "Rock instrumental, con la guitarra al frente." },
+    { track: "la-casa-del-dinosaurio-03", note: "Rock uruguayo, de uno de los proyectos de Martín Arbelo." },
   ],
 };
 

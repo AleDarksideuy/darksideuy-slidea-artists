@@ -7,6 +7,7 @@ import { FaSpotify, FaYoutube } from "react-icons/fa";
 
 import { shareLink } from "../lib/share";
 import { useMusic } from "./MusicProvider";
+import { radioTracks } from "../data/radio";
 import Visualizer from "./Visualizer";
 
 /* ═══════════════════════════════════════════════════════════════
@@ -33,8 +34,10 @@ function parseDuration(text: string) {
 }
 
 export default function Player({ mode = "inline" }: { mode?: "inline" | "sheet" }) {
-  const { tracks, current, isPlaying, toggle, next, prev } = useMusic();
-  const track = current ?? tracks[0];
+  const { tracks: all, current, isPlaying, toggle, next, prev } = useMusic();
+  const track = current ?? radioTracks[0];
+  /* Un tema de un portal que no se muestra en Showcase no está en la selección */
+  const tracks = radioTracks.includes(track) ? radioTracks : all;
   const index = tracks.findIndex((t) => t.id === track.id);
   const loaded = current !== null;
   const playing = isPlaying && loaded;
@@ -292,7 +295,8 @@ function SeekBar({ fallbackDuration, enabled }: { fallbackDuration: number; enab
 
 /* La lista de Darkside's Pick: tocar un tema lo pone */
 function Queue() {
-  const { tracks, current, isPlaying, toggle } = useMusic();
+  const { current, isPlaying, toggle } = useMusic();
+  const tracks = radioTracks;
   return (
     <div className="rounded-[2rem] border border-white/10 bg-black/40 p-3 md:p-4">
       <p className="px-2 pb-2 pt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-white/50">

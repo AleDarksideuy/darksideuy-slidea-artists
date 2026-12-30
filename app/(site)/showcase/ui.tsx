@@ -8,7 +8,7 @@ import { Check, ChevronRight, Lock, Pause, Play, Plus } from "lucide-react";
 import { FaSpotify, FaYoutube } from "react-icons/fa";
 
 import type { Track } from "../data/discover";
-import { artistSlugForTrack, statusLabel, type RadioArtist, type RadioPlaylist, type RadioRelease } from "../data/radio";
+import { artistSlugForTrack, radioTracks, statusLabel, type RadioArtist, type RadioPlaylist, type RadioRelease } from "../data/radio";
 import { useCoverColor } from "../lib/color";
 import { useLibrary } from "../lib/library";
 import { useMusic } from "../music/MusicProvider";
@@ -86,9 +86,9 @@ export function Rail({ kind, children }: { kind: keyof typeof RAIL; children: Re
 
 /* ¿Esta lista es la que está sonando? */
 export function useQueueState(ids: string[]) {
-  const { tracks, current, isPlaying, queueIds } = useMusic();
+  const { current, isPlaying, queueIds } = useMusic();
   /* Sin lista elegida suena la lista general (todos los temas) */
-  const list = queueIds ?? tracks.map((t) => t.id);
+  const list = queueIds ?? radioTracks.map((t) => t.id);
   const active = !!current && list.length === ids.length && ids.every((id) => list.includes(id)) && ids.includes(current.id);
   return { active, playing: active && isPlaying };
 }

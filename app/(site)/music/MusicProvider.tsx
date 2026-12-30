@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { undergroundTracks, type Track } from "../data/discover";
+import { radioTracks } from "../data/radio";
 
 /* ═══════════════════════════════════════════════════════════════
    REPRODUCTOR COMPARTIDO
@@ -105,7 +106,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     (id?: string) => {
       const el = audio.current;
       if (!el) return;
-      const target = id ?? currentId ?? undergroundTracks[0]?.id;
+      const target = id ?? currentId ?? radioTracks[0]?.id;
       if (!target) return;
       const track = undergroundTracks.find((t) => t.id === target);
       if (!track) return;
@@ -143,7 +144,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   /* Cambiar de tema: si ya sonaba algo, el nuevo arranca solo */
   const step = useCallback(
     (dir: number) => {
-      const list = queueIds ? undergroundTracks.filter((t) => queueIds.includes(t.id)) : undergroundTracks;
+      const list = queueIds ? undergroundTracks.filter((t) => queueIds.includes(t.id)) : radioTracks;
       const index = list.findIndex((t) => t.id === currentId);
       const target = list[(index + dir + list.length) % list.length];
       if (!target) return;

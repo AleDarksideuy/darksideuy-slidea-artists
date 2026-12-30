@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
-import { radioArtists, radioPlaylists, statusLabel } from "../../data/radio";
+import { allArtists, radioArtists, radioPlaylists, statusLabel } from "../../data/radio";
 import { useLibrary } from "../../lib/library";
 import { PlaylistCard, Rail, Reveal, SectionTitle } from "../ui";
 
@@ -16,7 +16,7 @@ import { PlaylistCard, Rail, Reveal, SectionTitle } from "../ui";
 
 export default function Library() {
   const { following } = useLibrary();
-  const followed = following.map((slug) => radioArtists.find((a) => a.artist.slug === slug)).filter((a) => !!a);
+  const followed = following.map((slug) => allArtists.find((a) => a.artist.slug === slug)).filter((a) => !!a);
   const rest = radioArtists.filter((a) => !following.includes(a.artist.slug));
 
   const row = (a: (typeof radioArtists)[number]) => (

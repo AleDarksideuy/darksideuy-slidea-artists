@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { getRadioArtist, radioArtists, statusLabel } from "../../../data/radio";
+import { allArtists, getRadioArtist, statusLabel } from "../../../data/radio";
 import { ArtistJsonLd } from "../../../components/JsonLd";
 import ArtistPortal from "./ArtistPortal";
 
 /* Un portal por artista del programa, generado de antemano */
 export function generateStaticParams() {
-  return radioArtists.map((a) => ({ slug: a.artist.slug }));
+  return allArtists.map((a) => ({ slug: a.artist.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/showcase/artista/[slug]">): Promise<Metadata> {
