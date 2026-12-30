@@ -106,7 +106,7 @@ function buildArtist(artist: Artist): RadioArtist {
     .filter(Boolean);
 
   const status: ArtistStatus = artist.current ? "current" : artist.showcase ? "showcase" : "past";
-  return { artist, displayName: titleCase(artist.name.trim()), tracks, releases, genres, current: status === "current", status };
+  return { artist, /* los de Showcase, tal como lo pidieron en el formulario */ displayName: artist.showcase ? artist.name : titleCase(artist.name.trim()), tracks, releases, genres, current: status === "current", status };
 }
 
 /* Primero los que colaboran hoy, después los de Showcase y al final los que pasaron */

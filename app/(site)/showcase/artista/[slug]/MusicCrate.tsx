@@ -31,10 +31,10 @@ export function isPremiere(t: Track) {
 
 /* Reproductor oficial de un tema que no tenemos en el sitio: YouTube si
    hay video (suena entero para todos), si no Spotify */
-function embedOf(p: { spotify: string; youtube?: string }) {
+function embedOf(p: { spotify?: string; youtube?: string }) {
   const video = p.youtube?.match(/[?&]v=([\w-]+)/)?.[1];
   if (video) return { kind: "youtube" as const, src: `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&playsinline=1` };
-  const track = p.spotify.match(/track\/(\w+)/)?.[1];
+  const track = p.spotify?.match(/track\/(\w+)/)?.[1];
   return track ? { kind: "spotify" as const, src: `https://open.spotify.com/embed/track/${track}` } : undefined;
 }
 
@@ -57,7 +57,7 @@ export function Setlist({
 }: {
   tracks: Track[];
   /* Temas elegidos en Spotify, cuando no hay temas para escuchar acá */
-  picks?: { title: string; spotify: string; youtube?: string; by?: string; duration?: string }[];
+  picks?: { title: string; spotify?: string; youtube?: string; by?: string; duration?: string }[];
   /* Sin temas para escuchar acá: el setlist sale de las canciones de su disco */
   release?: RadioRelease;
   artistSpotify?: string;
@@ -89,7 +89,7 @@ export function Setlist({
     : tracks.length
       ? null
       : picks.length
-        ? "Selección de su Spotify"
+        ? picks.some((p) => p.spotify) ? "Selección de su Spotify" : "Selección de su YouTube"
       : release
         ? `Del disco “${release.title}”`
         : null;
@@ -211,7 +211,7 @@ export function Setlist({
           </a>
         )}
         <p className="relative mt-2 text-center font-mono text-[10px] uppercase tracking-wider text-[#151515]/50">
-          {rows.some((r) => r.track || r.embed) ? "El play suena acá · el verde abre Spotify" : "Cada tema abre en Spotify"}
+          {!rows.some((r) => r.spotify) ? "El play suena acá" : rows.some((r) => r.track || r.embed) ? "El play suena acá · el verde abre Spotify" : "Cada tema abre en Spotify"}
         </p>
       </div>
     </div>

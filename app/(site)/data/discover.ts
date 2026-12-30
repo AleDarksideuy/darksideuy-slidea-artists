@@ -423,4 +423,19 @@ export const undergroundTracks: Track[] = [
     soundcloud: ""
   },
 
+  /* Adelanto de un minuto (es lo que autorizó hasta que salga el tema) */
+  {
+    id: "maleva-01",
+    title: "Hidromasaje (adelanto)",
+    artist: "Maleva",
+    cover: "/artists/releases/Hidromasaje_Cover.webp",
+    preview: "/discover/previews/Hidromasaje adelanto.mp3",
+    releaseDate: "2027-01-10",
+    genre: "Folk experimental / Electrónica",
+    duration: "0:59",
+    spotify: "",
+    youtube: "",
+    soundcloud: ""
+  },
+
 ];

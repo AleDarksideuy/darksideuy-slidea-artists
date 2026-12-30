@@ -121,7 +121,7 @@ export interface Artist {
   /* Temas de Spotify para su Setlist cuando no tiene temas subidos a
      Showcase (por ejemplo, de sus distintos proyectos). "by" = el
      proyecto o artista que lo firma, si no es él. */
-  spotifyPicks?: { title: string; spotify: string; youtube?: string; by?: string; duration?: string }[];
+  spotifyPicks?: { title: string; spotify?: string; youtube?: string; by?: string; duration?: string }[];
   bio?: string[];
   quote?: string;
   members?: { name: string; role?: string }[];
@@ -741,6 +741,147 @@ export const artists: Artist[] = [
         releaseDate: "Junio 2026",
         spotify: "https://open.spotify.com/intl-es/album/0nxDtIWCoOHw7Mu8YXL51M",
         youtube: "https://www.youtube.com/watch?v=01ES27Drp1I",
+      },
+    ],
+  },
+  {
+    slug: "lucio",
+    showcase: true,
+    name: "Lucio!",
+    legalName: "Lucio!",
+    country: "Uruguay",
+    countryCode: "uy",
+    city: "Montevideo",
+    category: "Pop / Jazz / Rock",
+    description: "Pop, jazz y rock con mensajes de superación, disciplina y positivismo.",
+    bio: [
+      "Me gusta plasmar mi energía en la música. Por lo general intento transmitir mensajes como la superación, la disciplina y saber mirar con positivismo las cosas que suceden.",
+    ],
+    image: "/artists/lucio.webp",
+    avatar: "/artists/lucio.webp",
+    focus: "50% 38%",
+    instagram: "https://www.instagram.com/lucio.uy/",
+    youtube: "https://www.youtube.com/@lucio_uy",
+    youtubePlaylist: "https://www.youtube.com/watch?v=5ME-xUl831I", // "Antibalas", video oficial
+    instagramPosts: ["https://www.instagram.com/p/DeLHoBHEbxg/"], // show en vivo en Punta del Este
+    spotifyPicks: [
+      { title: "Analógico", youtube: "https://www.youtube.com/watch?v=sNm0YLpLRwg" },
+      { title: "Antibalas", youtube: "https://www.youtube.com/watch?v=5ME-xUl831I" },
+    ],
+  },
+  {
+    slug: "hedone",
+    showcase: true,
+    name: "HEDONÉ",
+    legalName: "HEDONÉ",
+    country: "Argentina",
+    countryCode: "ar",
+    city: "Buenos Aires",
+    category: "Indie rock progresivo",
+    description: "Indie rock progresivo desde Buenos Aires.",
+    bio: [
+      "Hedoné es la diosa griega del deseo, el placer y el goce: una búsqueda de equilibrio entre cuerpo y alma. Acuerpa el ocio, el exceso y la pasión, reflejando cómo saboreamos el vacío en la búsqueda infinita de satisfacción. Un llamado a la comunidad en constante transformación. Esto somos.",
+    ],
+    image: "/artists/hedone.webp",
+    avatar: "/artists/hedone.webp",
+    focus: "50% 35%",
+    instagram: "https://www.instagram.com/hedonebanda/",
+    youtube: "https://www.youtube.com/@hedonebanda",
+    youtubePlaylist: "https://www.youtube.com/watch?v=KpGDWtklq3g", // "Sesión en la terraza", con Chiro
+    spotify: "https://open.spotify.com/intl-es/artist/5hv0lGqR3uvmLzCSRin4bZ",
+    spotifyPicks: [
+      { title: "Mnémica", duration: "2:49", spotify: "https://open.spotify.com/intl-es/track/3D9DcotBuSTIyiF4UwOhqK" },
+      { title: "Yiwil", duration: "4:22", spotify: "https://open.spotify.com/intl-es/track/5pXoDvbISGO31jxMPCPNTm" },
+      { title: "Cruz del ente", duration: "4:01", spotify: "https://open.spotify.com/intl-es/track/3yn0ZD8t1PO8cCQRXnF3bd" },
+      { title: "Vals de mí", duration: "6:18", spotify: "https://open.spotify.com/intl-es/track/4o2S69WVE7XozRlWQMzzr6", youtube: "https://www.youtube.com/watch?v=Bt2Y9v3RHms" },
+      { title: "Vorágine", duration: "3:50", spotify: "https://open.spotify.com/intl-es/track/1UivO3dF9y94Qlus24SXjQ", youtube: "https://www.youtube.com/watch?v=hs_YaE88TXA" },
+    ],
+    releases: [
+      {
+        title: "Ecos de un éxtasis",
+        type: "EP",
+        status: "Lanzado",
+        cover: "/artists/releases/Ecos_De_Un_Extasis_Cover.webp",
+        releaseDate: "Julio 2026",
+        spotify: "https://open.spotify.com/intl-es/album/2PUJdZX1KM14PXTyHUaXNV",
+        tracks: ["Yiwil", "Mnémica", "Cruz del ente", "Vorágine", "Vals de mí"],
+      },
+      {
+        title: "Vorágine",
+        type: "Live Session",
+        status: "Lanzado",
+        cover: "/artists/releases/Voragine_Cover.webp",
+        releaseDate: "Noviembre 2025",
+        spotify: "https://open.spotify.com/intl-es/album/1I8vL9XFdWlseXsIjvCBwr",
+        youtube: "https://www.youtube.com/watch?v=hs_YaE88TXA",
+      },
+      {
+        title: "Vals de mí",
+        type: "Live Session",
+        status: "Lanzado",
+        cover: "/artists/releases/Vals_De_Mi_Cover.webp",
+        releaseDate: "Octubre 2025",
+        spotify: "https://open.spotify.com/intl-es/album/7wwKH7ZEJyt1iEMZb5KJlx",
+        youtube: "https://www.youtube.com/watch?v=Bt2Y9v3RHms",
+      },
+    ],
+  },
+  {
+    slug: "maleva",
+    showcase: true,
+    name: "Maleva",
+    legalName: "Maleva",
+    country: "Argentina",
+    countryCode: "ar",
+    city: "Buenos Aires",
+    category: "Folk experimental / Fusión latinoamericana / Electrónica",
+    description: "Música latinoamericana experimental con tintes electrónicos.",
+    bio: [
+      "Maleva es un proyecto de música latinoamericana experimental con tintes electrónicos. La sensibilidad guía siempre el viaje, con imágenes poéticas que remiten a la naturaleza y se preguntan por el paso del tiempo, la creatividad, los duelos, la luz, la oscuridad y el goce. Una experiencia sensorial.",
+    ],
+    image: "/artists/maleva.webp", // es la portada de "Hidromasaje": la única imagen que mandó
+    avatar: "/artists/maleva.webp",
+    focus: "70% 40%",
+    instagram: "https://www.instagram.com/malevva/",
+    youtube: "https://www.youtube.com/@malevva",
+    youtubePlaylist: "https://www.youtube.com/watch?v=q5zarCaA1BI", // "Lumaré", sesión en vivo
+    spotify: "https://open.spotify.com/intl-es/artist/4dmcBpqZolOPVCfJShX4W5",
+    spotifyPicks: [
+      { title: "Salvación o Delirio", duration: "2:55", spotify: "https://open.spotify.com/intl-es/track/4fWnO1FviGGRF0zm5erNNh" },
+      { title: "Trabado (en vivo)", duration: "3:12", spotify: "https://open.spotify.com/intl-es/track/58yJFzFJKGHZiogqGdhqxY" },
+      { title: "Pierdo", duration: "2:21", spotify: "https://open.spotify.com/intl-es/track/6A0MW2wyh9ZhRhRxbwUlCp" },
+      { title: "Luz", duration: "4:42", spotify: "https://open.spotify.com/intl-es/track/3OjnsRYqWCRbVl9DmpsBc2" },
+      { title: "Sonar", duration: "3:03", spotify: "https://open.spotify.com/intl-es/track/00jgLVyQRolZTaBQeC0MgM" },
+    ],
+    releases: [
+      /* Sale el 10/1/2027: ese día, status "Lanzado" y su link de Spotify */
+      {
+        title: "Hidromasaje",
+        type: "Single",
+        status: "Próximamente",
+        cover: "/artists/releases/Hidromasaje_Cover.webp",
+        releaseDate: "10 de enero de 2027",
+        description: "Composición: Maleva. Producción y mezcla: Sebastián Del Negro. Masterización: Gonzalo Julian Peralta (Dazine).",
+      },
+      {
+        title: "Lumaré",
+        type: "Live Session",
+        status: "Lanzado",
+        cover: "/artists/releases/Lumare_Cover.webp",
+        releaseDate: "Abril 2026",
+        spotify: "https://open.spotify.com/intl-es/album/3pZr3et9yyjAoLPHtL2sA5",
+        youtube: "https://www.youtube.com/watch?v=q5zarCaA1BI",
+        tracks: ["Luz", "Pierdo", "Trabado"],
+      },
+      {
+        title: "¿Dónde está la casa?",
+        type: "Album",
+        status: "Lanzado",
+        cover: "/artists/releases/Donde_Esta_La_Casa_Cover.webp",
+        releaseDate: "Agosto 2023",
+        spotify: "https://open.spotify.com/intl-es/album/5pMOhewNm3jWRyfqtAZpy6",
+        youtube: "https://www.youtube.com/watch?v=orDzlpesTUY",
+        tracks: ["Viajere", "Cómo?", "Salvación o Delirio", "Sonar", "Sonar al Sol"],
       },
     ],
   },
