@@ -236,14 +236,14 @@ export function youtubeEmbed(url?: string) {
    el primero es el destacado). "note" es una línea de por qué lo
    recomendamos. */
 export const MONTHLY = {
-  month: "Enero",
-  year: 2027,
-  intro: "Cuatro artistas para arrancar el año, elegidos por Darkside.",
+  month: "Diciembre",
+  year: 2026,
+  intro: "Cuatro artistas para descubrir este mes, elegidos por Darkside.",
   picks: [
-    { track: "hedone-01", note: "Indie rock progresivo desde Buenos Aires, de su EP “Ecos de un éxtasis”." },
-    { track: "maleva-01", note: "Un minuto de adelanto: el tema completo sale el 10 de enero." },
-    { track: "lucio-01", note: "Pop desde Montevideo, con buena energía para el verano." },
-    { track: "amys-band-12", note: "El nombre lo dice todo para empezar el año." },
+    { track: "amys-band-15", note: "El single nuevo de la banda, estrenado este mes." },
+    { track: "romantic-barrio-01", note: "Cumbia sonidera desde Ciudad de México." },
+    { track: "leo-silveira-05", note: "Rock instrumental, con la guitarra al frente." },
+    { track: "la-casa-del-dinosaurio-03", note: "Rock uruguayo, de uno de los proyectos de Martín Arbelo." },
   ],
 };
 
