@@ -64,17 +64,8 @@ export const EVENTS: CarteleraEvent[] = [
     title: "SkatePark Underfest",
     type: "Festival",
     city: "Mercedes, Soriano",
+    text: "El mismo día fue la final de Skaters del Interior, que premió a todos los que participaron.",
     info: "/#underfest",
-    done: true,
-  },
-  {
-    id: "final-skaters-del-interior",
-    date: "2026-12-12",
-    title: "Final de Skaters del Interior",
-    type: "Skate",
-    city: "Mercedes, Soriano",
-    text: "La final de la liga: premió a todos los que participaron.",
-    info: "/#skaters-del-interior",
     done: true,
   },
 ];
