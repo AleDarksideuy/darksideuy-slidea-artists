@@ -23,10 +23,10 @@ import { Bars, Reveal, SectionTitle, useCoverVars } from "../../ui";
      el vinilo sale de la funda y abajo se ven sus temas y sus links.
    ═══════════════════════════════════════════════════════════════ */
 
-/* Un tema sin link de Spotify (o que sale más adelante) es un estreno */
+/* Un tema que sale más adelante, o que no está en Spotify ni en YouTube, es un estreno */
 export function isPremiere(t: Track) {
   const future = !!t.releaseDate && new Date(`${t.releaseDate}T23:59:59-03:00`).getTime() > Date.now();
-  return !t.spotify?.trim() || future;
+  return future || (!t.spotify?.trim() && !t.youtube?.trim());
 }
 
 /* Reproductor oficial de un tema que no tenemos en el sitio: YouTube si

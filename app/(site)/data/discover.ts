@@ -438,4 +438,172 @@ export const undergroundTracks: Track[] = [
     soundcloud: ""
   },
 
+  {
+    id: "lucio-01",
+    title: "Analógico",
+    artist: "Lucio!",
+    cover: "/artists/lucio.webp",
+    preview: "/discover/previews/Analogico.mp3",
+    releaseDate: "2026-09-23",
+    genre: "Pop",
+    duration: "2:34",
+    spotify: "",
+    youtube: "https://www.youtube.com/watch?v=sNm0YLpLRwg",
+    soundcloud: ""
+  },
+
+  {
+    id: "lucio-02",
+    title: "Antibalas",
+    artist: "Lucio!",
+    cover: "/artists/lucio.webp",
+    preview: "/discover/previews/Antibalas.mp3",
+    releaseDate: "2025-10-10",
+    genre: "Pop",
+    duration: "2:52",
+    spotify: "",
+    youtube: "https://www.youtube.com/watch?v=5ME-xUl831I",
+    soundcloud: ""
+  },
+
+  {
+    id: "hedone-01",
+    title: "Mnémica",
+    artist: "HEDONÉ",
+    cover: "/artists/releases/Ecos_De_Un_Extasis_Cover.webp",
+    preview: "/discover/previews/Mnemica.mp3",
+    releaseDate: "2026-07-09",
+    genre: "Indie rock progresivo",
+    duration: "2:49",
+    spotify: "https://open.spotify.com/intl-es/track/3D9DcotBuSTIyiF4UwOhqK",
+    youtube: "",
+    soundcloud: ""
+  },
+
+  {
+    id: "hedone-02",
+    title: "Yiwil",
+    artist: "HEDONÉ",
+    cover: "/artists/releases/Ecos_De_Un_Extasis_Cover.webp",
+    preview: "/discover/previews/Yiwil.mp3",
+    releaseDate: "2026-07-09",
+    genre: "Indie rock progresivo",
+    duration: "4:22",
+    spotify: "https://open.spotify.com/intl-es/track/5pXoDvbISGO31jxMPCPNTm",
+    youtube: "",
+    soundcloud: ""
+  },
+
+  {
+    id: "hedone-03",
+    title: "Cruz del ente",
+    artist: "HEDONÉ",
+    cover: "/artists/releases/Ecos_De_Un_Extasis_Cover.webp",
+    preview: "/discover/previews/Cruz del ente.mp3",
+    releaseDate: "2026-07-09",
+    genre: "Indie rock progresivo",
+    duration: "4:01",
+    spotify: "https://open.spotify.com/intl-es/track/3yn0ZD8t1PO8cCQRXnF3bd",
+    youtube: "",
+    soundcloud: ""
+  },
+
+  {
+    id: "hedone-04",
+    title: "Vals de mí",
+    artist: "HEDONÉ",
+    cover: "/artists/releases/Vals_De_Mi_Cover.webp",
+    preview: "/discover/previews/Vals de mi.mp3",
+    releaseDate: "2025-10-30",
+    genre: "Indie rock progresivo",
+    duration: "5:55",
+    spotify: "https://open.spotify.com/intl-es/track/4o2S69WVE7XozRlWQMzzr6",
+    youtube: "https://www.youtube.com/watch?v=Bt2Y9v3RHms",
+    soundcloud: ""
+  },
+
+  {
+    id: "hedone-05",
+    title: "Vorágine",
+    artist: "HEDONÉ",
+    cover: "/artists/releases/Voragine_Cover.webp",
+    preview: "/discover/previews/Voragine.mp3",
+    releaseDate: "2025-11-21",
+    genre: "Indie rock progresivo",
+    duration: "3:50",
+    spotify: "https://open.spotify.com/intl-es/track/1UivO3dF9y94Qlus24SXjQ",
+    youtube: "https://www.youtube.com/watch?v=hs_YaE88TXA",
+    soundcloud: ""
+  },
+
+  {
+    id: "maleva-02",
+    title: "Salvación o Delirio",
+    artist: "Maleva",
+    cover: "/artists/releases/Donde_Esta_La_Casa_Cover.webp",
+    preview: "/discover/previews/Salvacion o Delirio.mp3",
+    releaseDate: "2023-08-26",
+    genre: "Folk experimental / Electrónica",
+    duration: "2:55",
+    spotify: "https://open.spotify.com/intl-es/track/4fWnO1FviGGRF0zm5erNNh",
+    youtube: "",
+    soundcloud: ""
+  },
+
+  {
+    id: "maleva-03",
+    title: "Trabado (en vivo)",
+    artist: "Maleva",
+    cover: "/artists/releases/Lumare_Cover.webp",
+    preview: "/discover/previews/Trabado.mp3",
+    releaseDate: "2026-04-20",
+    genre: "Folk experimental / Electrónica",
+    duration: "3:12",
+    spotify: "https://open.spotify.com/intl-es/track/58yJFzFJKGHZiogqGdhqxY",
+    youtube: "",
+    soundcloud: ""
+  },
+
+  {
+    id: "maleva-04",
+    title: "Pierdo",
+    artist: "Maleva",
+    cover: "/artists/releases/Lumare_Cover.webp",
+    preview: "/discover/previews/Pierdo.mp3",
+    releaseDate: "2026-04-20",
+    genre: "Folk experimental / Electrónica",
+    duration: "2:21",
+    spotify: "https://open.spotify.com/intl-es/track/6A0MW2wyh9ZhRhRxbwUlCp",
+    youtube: "",
+    soundcloud: ""
+  },
+
+  {
+    id: "maleva-05",
+    title: "Luz",
+    artist: "Maleva",
+    cover: "/artists/releases/Lumare_Cover.webp",
+    preview: "/discover/previews/Luz.mp3",
+    releaseDate: "2026-04-20",
+    genre: "Folk experimental / Electrónica",
+    duration: "4:42",
+    spotify: "https://open.spotify.com/intl-es/track/3OjnsRYqWCRbVl9DmpsBc2",
+    youtube: "",
+    soundcloud: ""
+  },
+
+  {
+    id: "maleva-06",
+    title: "Sonar",
+    artist: "Maleva",
+    cover: "/artists/releases/Donde_Esta_La_Casa_Cover.webp",
+    preview: "/discover/previews/Sonar.mp3",
+    releaseDate: "2023-08-26",
+    genre: "Folk experimental / Electrónica",
+    duration: "3:03",
+    spotify: "https://open.spotify.com/intl-es/track/00jgLVyQRolZTaBQeC0MgM",
+    youtube: "",
+    soundcloud: ""
+  },
+
 ];

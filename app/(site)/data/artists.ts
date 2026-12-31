@@ -764,10 +764,6 @@ export const artists: Artist[] = [
     youtube: "https://www.youtube.com/@lucio_uy",
     youtubePlaylist: "https://www.youtube.com/watch?v=5ME-xUl831I", // "Antibalas", video oficial
     instagramPosts: ["https://www.instagram.com/p/DeLHoBHEbxg/"], // show en vivo en Punta del Este
-    spotifyPicks: [
-      { title: "Analógico", youtube: "https://www.youtube.com/watch?v=sNm0YLpLRwg" },
-      { title: "Antibalas", youtube: "https://www.youtube.com/watch?v=5ME-xUl831I" },
-    ],
   },
   {
     slug: "hedone",
@@ -789,13 +785,6 @@ export const artists: Artist[] = [
     youtube: "https://www.youtube.com/@hedonebanda",
     youtubePlaylist: "https://www.youtube.com/watch?v=KpGDWtklq3g", // "Sesión en la terraza", con Chiro
     spotify: "https://open.spotify.com/intl-es/artist/5hv0lGqR3uvmLzCSRin4bZ",
-    spotifyPicks: [
-      { title: "Mnémica", duration: "2:49", spotify: "https://open.spotify.com/intl-es/track/3D9DcotBuSTIyiF4UwOhqK" },
-      { title: "Yiwil", duration: "4:22", spotify: "https://open.spotify.com/intl-es/track/5pXoDvbISGO31jxMPCPNTm" },
-      { title: "Cruz del ente", duration: "4:01", spotify: "https://open.spotify.com/intl-es/track/3yn0ZD8t1PO8cCQRXnF3bd" },
-      { title: "Vals de mí", duration: "6:18", spotify: "https://open.spotify.com/intl-es/track/4o2S69WVE7XozRlWQMzzr6", youtube: "https://www.youtube.com/watch?v=Bt2Y9v3RHms" },
-      { title: "Vorágine", duration: "3:50", spotify: "https://open.spotify.com/intl-es/track/1UivO3dF9y94Qlus24SXjQ", youtube: "https://www.youtube.com/watch?v=hs_YaE88TXA" },
-    ],
     releases: [
       {
         title: "Ecos de un éxtasis",
@@ -846,13 +835,6 @@ export const artists: Artist[] = [
     youtube: "https://www.youtube.com/@malevva",
     youtubePlaylist: "https://www.youtube.com/watch?v=q5zarCaA1BI", // "Lumaré", sesión en vivo
     spotify: "https://open.spotify.com/intl-es/artist/4dmcBpqZolOPVCfJShX4W5",
-    spotifyPicks: [
-      { title: "Salvación o Delirio", duration: "2:55", spotify: "https://open.spotify.com/intl-es/track/4fWnO1FviGGRF0zm5erNNh" },
-      { title: "Trabado (en vivo)", duration: "3:12", spotify: "https://open.spotify.com/intl-es/track/58yJFzFJKGHZiogqGdhqxY" },
-      { title: "Pierdo", duration: "2:21", spotify: "https://open.spotify.com/intl-es/track/6A0MW2wyh9ZhRhRxbwUlCp" },
-      { title: "Luz", duration: "4:42", spotify: "https://open.spotify.com/intl-es/track/3OjnsRYqWCRbVl9DmpsBc2" },
-      { title: "Sonar", duration: "3:03", spotify: "https://open.spotify.com/intl-es/track/00jgLVyQRolZTaBQeC0MgM" },
-    ],
     releases: [
       /* Sale el 10/1/2027: ese día, status "Lanzado" y su link de Spotify */
       {
