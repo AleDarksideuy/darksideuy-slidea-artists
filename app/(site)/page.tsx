@@ -15,7 +15,7 @@ import { PowerProvider, PoweredSections } from "./home/power";
 import { SiteJsonLd } from "./components/JsonLd";
 
 /* El recorrido de la home, pensado para quien llega desde Instagram:
-   portada (tocar la D prende la página) → las siete cuentas → cartelera (las fechas del mes) → Juan Maidana → artistas → Skaters del Interior (la liga) →
+   portada (tocar la D prende la página) → cartelera (las fechas del mes) → Juan Maidana → las siete cuentas → artistas → Skaters del Interior (la liga) →
    música → sumarse → eventos → trabajos → infoproducto → la productora → contacto. */
 export default function Home() {
   return (
@@ -25,9 +25,9 @@ export default function Home() {
         <Hero />
         {/* Se muestran al tocar la D (o al bajar, usar el menú o entrar por un link) */}
         <PoweredSections>
-          <Cuentas />
           <Cartelera />
           <JuanMaidana />
+          <Cuentas />
           <Lineup />
           <LigaSkaters />
           <Musica />
